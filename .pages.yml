@@ -211,4 +211,4 @@ content:
         label: Code of Conduct URL
         type: string
         required: true
-        default: 'http://confcodeofconduct.com'
+        default: 'https://confcodeofconduct.com'
