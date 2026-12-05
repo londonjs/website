@@ -146,7 +146,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - [Join our Meetup Group](https://www.meetup.com/london-js/)
 - [LinkedIn](https://www.linkedin.com/company/london-js/)
-- [Conference Code of Conduct](http://confcodeofconduct.com)
+- [Conference Code of Conduct](https://confcodeofconduct.com)
 
 ## 🙏 Acknowledgments
 
