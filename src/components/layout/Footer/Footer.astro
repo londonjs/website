@@ -1,11 +1,51 @@
 ---
+import Container from '../../common/Container.astro';
+
 const currentYear = new Date().getFullYear();
+
+const linkClass =
+  'inline-flex items-center min-h-11 underline underline-offset-4 decoration-brand-rule-on-ink hover:decoration-brand-yellow';
+const newTab = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 
-<footer class="mt-12 bg-white border-t-4 border-[#333333]">
-  <div class="container mx-auto px-4 py-8">
-    <div class="text-center text-gray-600">
-      <p>&copy; {currentYear} London.js Community ❤</p>
+<footer class="mt-16 border-t border-brand-rule-on-ink">
+  <Container>
+    <div class="py-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <p class="kicker text-brand-mute-on-ink">&copy; {currentYear} London.js Community</p>
+      <nav aria-label="Footer">
+        <ul class="flex flex-wrap gap-x-6 gap-y-1">
+          <li>
+            <a href="/events" class={linkClass}>
+              Events
+            </a>
+          </li>
+          <li>
+            <a href="/about" class={linkClass}>
+              About
+            </a>
+          </li>
+          <li>
+            <a href="https://confcodeofconduct.com/" class={linkClass} {...newTab}>
+              Code of Conduct<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/londonjs" class={linkClass} {...newTab}>
+              GitHub<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/company/london-js" class={linkClass} {...newTab}>
+              LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.meetup.com/london-js" class={linkClass} {...newTab}>
+              Meetup<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
     </div>
-  </div>
+  </Container>
 </footer>
