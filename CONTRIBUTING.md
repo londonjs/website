@@ -149,6 +149,13 @@ AI coding tools and agents are welcome here. If you use one:
 - **Keep it clean.** Never paste secrets, personal data or code you don't have the right to share into an AI tool or a PR.
 - **Agents follow the same rules.** An agent working for you must follow this guide, the PR template and [AGENTS.md](AGENTS.md).
 
+### How we review AI-assisted PRs
+
+We review by risk, so what we need from you depends on what the change touches.
+
+- **Lower risk:** docs, content, styling, and components that add no dependency, for example a new meetup file or a CSS tweak. We review these on their merits. If the description lacks a statement that you read and tested every line, a maintainer will ask you to include it next time. It does not block the merge.
+- **Higher risk:** changes to `package.json`, any lockfile, `.github/`, build or CI configuration, or anything security-relevant, for example a dependency bump or a workflow edit. The PR description must state that you read and tested every line before we merge.
+
 Maintainers may ask for changes, or close a PR that looks generated without review.
 
 ## Code Review
