@@ -15,7 +15,7 @@ interface Run {
 }
 
 function row(cells: (string | number)[]): string {
-  return `| ${cells.map((c) => String(c).replace(/\|/g, '\\|')).join(' | ')} |`;
+  return `| ${cells.map((c) => String(c).replace(/\\/g, '\\\\').replace(/\|/g, '\\|')).join(' | ')} |`;
 }
 
 function table(headers: string[], rows: (string | number)[][]): string {
