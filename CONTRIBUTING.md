@@ -119,7 +119,7 @@ cp src/templates/meetup.json src/content/meetups/meetup-jan-26.json
     "items": ["Bring photo ID for building security.", "The talks will be recorded."],
     "markdown": false
   },
-  "codeOfConductUrl": "http://confcodeofconduct.com"
+  "codeOfConductUrl": "https://confcodeofconduct.com"
 }
 ```
 
