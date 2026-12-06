@@ -17,7 +17,7 @@ const { events, emptyMessage = 'No events to show yet. Stay tuned!' } = Astro.pr
 </div>
 
 {events.length === 0 && (
-  <div class="bg-white text-brand-ink border-4 border-[#333333] rounded-3xl shadow-[4px_4px_0_#333333] p-6 text-center">
-    <p class="text-gray-600">{emptyMessage}</p>
+  <div class="bg-brand-surface text-brand-cream rounded-xl p-6 text-center">
+    <p class="text-brand-mute-on-ink">{emptyMessage}</p>
   </div>
 )}

@@ -48,10 +48,6 @@
   letter-spacing: 0.02em;
 }
 
-.countdown-item {
-  @apply bg-brand-yellow p-4 rounded-xl border-2 border-brand-ink;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -49,6 +49,8 @@ try {
 </header>
 
 <script>
+  import { nextFocusIndex } from '../../../lib/focusTrap';
+
   function setupMobileMenu() {
     const menuButton = document.getElementById('menu-button');
     const closeButton = document.getElementById('close-menu');
@@ -75,7 +77,23 @@ try {
     menuButton.addEventListener('click', openMenu);
     closeButton.addEventListener('click', closeMenu);
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && isOpen()) closeMenu();
+      if (!isOpen()) return;
+      if (event.key === 'Escape') {
+        closeMenu();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const focusable = Array.from(
+        mobileMenu.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      if (focusable.length === 0) return;
+
+      event.preventDefault();
+      const current = focusable.indexOf(document.activeElement as HTMLElement);
+      focusable[nextFocusIndex(focusable.length, current, event.shiftKey)].focus();
     });
   }
 
