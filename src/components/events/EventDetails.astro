@@ -24,7 +24,6 @@ const {
   sponsors,
   refreshments,
   thingsToNote,
-  codeOfConductUrl,
   meetupUrl,
   status,
 } = meetup.data;
@@ -143,12 +142,10 @@ const refreshmentsHtml = refreshments.markdown
     We are committed to providing a friendly, safe and welcoming environment for all. Please read
     our{' '}
     <a
-      href={codeOfConductUrl}
-      target="_blank"
-      rel="noopener noreferrer"
+      href="/code-of-conduct/"
       class="inline-flex items-center min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
     >
-      Code of Conduct<span class="sr-only"> (opens in a new tab)</span>
+      Code of Conduct
     </a>
   </p>
 </EventSection>
