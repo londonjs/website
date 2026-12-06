@@ -5,5 +5,5 @@
     "MD033": false,
   },
   "globs": ["**/*.md"],
-  "ignores": ["node_modules", "dist"],
+  "ignores": ["node_modules", "dist", "test-results", "playwright-report"],
 }
