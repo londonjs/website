@@ -1,72 +1,53 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { format } from 'date-fns';
 import Sponsors from '../sponsors/Sponsors.astro';
-import Calendar from '../icons/Calendar.astro';
-import Clock from '../icons/Clock.astro';
-import Location from '../icons/Location.astro';
 
 interface Props {
   meetup: CollectionEntry<'meetups'>;
 }
 
 const { meetup } = Astro.props;
+const { title, date, location, talks, sponsors, description, slug } = meetup.data;
+const hosts = sponsors ?? [];
 ---
 
-<article class="bg-brand-surface text-brand-cream rounded-xl relative p-6 md:p-8">
-  <div class="mb-6">
-    <p class="text-brand-mute-on-ink mt-2">{meetup.data.description.markdown}</p>
-  </div>
-
-  <div class="space-y-4">
-    <div class="flex items-center gap-2">
-      <Calendar />
-      <time class="text-brand-mute-on-ink">
-        {meetup.data.date.toLocaleDateString('en-GB', {
-          weekday: 'long',
-          day: 'numeric',
-          month: 'long',
-        })}
-      </time>
-    </div>
-
-    <div class="flex items-center gap-2">
-      <Clock />
-      <span class="text-brand-mute-on-ink">
-        {meetup.data.startTime} - {meetup.data.endTime}
-      </span>
-    </div>
-
-    <div class="flex items-center gap-2">
-      <Location />
-      <span class="text-brand-mute-on-ink">
-        {meetup.data.location.venue}, {meetup.data.location.address}
-      </span>
-    </div>
-
-    {meetup.data.talks && (
-      <div class="space-y-2">
-        <h2 class="font-medium">Speakers:</h2>
-        <ul class="space-y-1">
-          {meetup.data.talks.map((talk) => (
-            <li class="text-brand-mute-on-ink">
-              {talk.speaker.name}
-              {talk.speaker.role && (
-                <span class="text-brand-mute-on-ink text-sm"> - {talk.speaker.role}</span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
-    )}
-  </div>
-
-  <div class="mt-6">
+<article class="h-full rounded-xl bg-brand-surface p-6">
+  <p class="kicker text-brand-yellow">
+    <time datetime={format(date, 'yyyy-MM-dd')}>{format(date, 'EEE d MMM yyyy')}</time>
+    &middot; {location.venue}
+  </p>
+  <h3 class="mt-2 text-2xl font-bold tracking-tight">
     <a
-      href={`/events/${meetup.data.slug}`}
-      class="inline-flex items-center min-h-11 font-bold text-brand-yellow underline underline-offset-4"
+      href={`/events/${slug}`}
+      class="inline-flex items-center min-h-11 underline underline-offset-4 hover:text-brand-yellow"
     >
-      View Event Details →
+      {title}
     </a>
-    {meetup.data.sponsors && <Sponsors showSponsoredBy={true} sponsors={meetup.data.sponsors} />}
-  </div>
+  </h3>
+
+  {hosts.length > 0 && (
+    <>
+      <p class="mt-2 text-brand-mute-on-ink">
+        Hosted by {hosts.map((sponsor) => sponsor.name).join(', ')}
+      </p>
+      <Sponsors sponsors={hosts} class="mt-3" />
+    </>
+  )}
+
+  {talks.length > 0 && (
+    <ul class="mt-6 space-y-4">
+      {talks.map((talk) => (
+        <li>
+          <p class="font-semibold leading-snug">{talk.title}</p>
+          <p class="text-brand-mute-on-ink">
+            {talk.speaker.name}
+            {talk.speaker.role && <span>, {talk.speaker.role}</span>}
+          </p>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  <p class="mt-6 text-brand-mute-on-ink">{description.markdown}</p>
 </article>

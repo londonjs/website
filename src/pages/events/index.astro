@@ -1,32 +1,80 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Container from '../../components/common/Container.astro';
-import Card from '../../components/common/Card.astro';
+import Arrow from '../../components/icons/Arrow.astro';
 import EventList from '../../components/events/EventList.astro';
 import { getCollection } from 'astro:content';
 
 const allMeetups = await getCollection('meetups');
+const upcomingMeetups = allMeetups
+  .filter((meetup) => meetup.data.status === 'upcoming')
+  .sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
 const pastMeetups = allMeetups
   .filter((meetup) => meetup.data.status === 'past')
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
-<Base title="Past Events | London.js">
-  <Container>
-    <Card padding="p-6" class="mb-8">
-      <h1 class="text-3xl sm:text-4xl font-black text-center">Past Events</h1>
-      <p class="text-brand-mute-on-ink text-center mt-4">
-        Looking for our next event? Check out our{' '}
-        <a href="/" class="text-brand-yellow font-bold underline underline-offset-4">
-          {' '}
-          homepage →{' '}
-        </a>
-      </p>
-    </Card>
+<Base title="Events | London.js" flush>
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="events-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <h1 id="events-title" class="text-4xl md:text-5xl font-bold tracking-tight">
+          Events
+        </h1>
+      </div>
+    </Container>
+  </section>
 
-    <EventList
-      events={pastMeetups}
-      emptyMessage="No past events to show yet. Stay tuned for our upcoming events!"
-    />
-  </Container>
+  {upcomingMeetups.length > 0 ? (
+    <section class="border-b border-brand-rule-on-ink" aria-labelledby="next-event-title">
+      <Container>
+        <div class="py-10 md:py-14">
+          <p class="kicker text-brand-yellow">// next_event</p>
+          <h2 id="next-event-title" class="mt-2 text-3xl md:text-4xl font-bold tracking-tight">
+            Next event
+          </h2>
+          <div class="mt-6">
+            <EventList events={upcomingMeetups} />
+          </div>
+        </div>
+      </Container>
+    </section>
+  ) : (
+    <section class="border-b border-brand-rule-on-ink">
+      <Container>
+        <div class="py-10 md:py-14">
+          <p class="text-lg max-w-prose">
+            Join our Meetup group to be notified when we announce our next event.
+          </p>
+          <a
+            href="https://www.meetup.com/london-js"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
+          >
+            Join on Meetup
+            <Arrow />
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </Container>
+    </section>
+  )}
+
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="past-events-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <p class="kicker text-brand-yellow">// past_events</p>
+        <h2 id="past-events-title" class="mt-2 text-3xl md:text-4xl font-bold tracking-tight">
+          Past events
+        </h2>
+        <div class="mt-6">
+          <EventList
+            events={pastMeetups}
+            emptyMessage="No past events to show yet. Stay tuned for our upcoming events!"
+          />
+        </div>
+      </div>
+    </Container>
+  </section>
 </Base>

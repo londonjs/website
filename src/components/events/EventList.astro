@@ -10,14 +10,14 @@ interface Props {
 const { events, emptyMessage = 'No events to show yet. Stay tuned!' } = Astro.props;
 ---
 
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-  {events.map((meetup) => (
-    <EventCard meetup={meetup} />
-  ))}
-</div>
-
-{events.length === 0 && (
-  <div class="bg-brand-surface text-brand-cream rounded-xl p-6 text-center">
-    <p class="text-brand-mute-on-ink">{emptyMessage}</p>
-  </div>
+{events.length > 0 ? (
+  <ul class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+    {events.map((meetup) => (
+      <li>
+        <EventCard meetup={meetup} />
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="rounded-xl bg-brand-surface p-6 text-brand-mute-on-ink">{emptyMessage}</p>
 )}
