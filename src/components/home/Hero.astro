@@ -3,16 +3,11 @@ import { getCollection } from 'astro:content';
 import { format } from 'date-fns';
 import Container from '../common/Container.astro';
 import Arrow from '../icons/Arrow.astro';
+import { pickHeroEvents } from '@/lib/homeHero.ts';
 
 const meetups = await getCollection('meetups');
 
-const upcoming = meetups
-  .filter((meetup) => meetup.data.status === 'upcoming')
-  .sort((a, b) => a.data.date.getTime() - b.data.date.getTime())[0];
-
-const lastEvent = meetups
-  .filter((meetup) => meetup.data.status === 'past')
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())[0];
+const { upcoming, lastEvent } = pickHeroEvents(meetups);
 
 const longDate = (date: Date) => format(date, 'EEEE d MMMM yyyy');
 
