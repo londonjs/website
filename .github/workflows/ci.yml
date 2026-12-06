@@ -46,6 +46,22 @@ jobs:
         with:
           name: sbom
           path: sbom.spdx.json
+  a11y:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm install --global npm@11.21.3
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Run accessibility checks (report only)
+        env:
+          A11Y_ENFORCE: 'false'
+        run: npm run test:a11y
   secret-scan:
     runs-on: ubuntu-latest
     permissions:
