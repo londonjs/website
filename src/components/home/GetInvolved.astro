@@ -1,0 +1,48 @@
+---
+import Container from '../common/Container.astro';
+import Arrow from '../icons/Arrow.astro';
+
+const ways = [
+  {
+    title: 'Speak at London.js',
+    body: 'Pitch a JavaScript talk to the organisers.',
+    action: 'Message us on LinkedIn',
+    href: 'https://www.linkedin.com/company/london-js',
+  },
+  {
+    title: 'Host London.js',
+    body: 'Offer your venue for an evening.',
+    action: 'Message us on Meetup',
+    href: 'https://www.meetup.com/london-js',
+  },
+];
+---
+
+<section class="border-b border-brand-rule-on-ink" aria-labelledby="involved-title">
+  <Container>
+    <div class="py-10 md:py-14">
+      <p class="kicker text-brand-yellow">// get_involved</p>
+      <h2 id="involved-title" class="mt-2 text-3xl md:text-4xl font-bold tracking-tight">
+        Get involved
+      </h2>
+      <ul class="mt-6 grid gap-4 md:grid-cols-2">
+        {ways.map((way) => (
+          <li class="flex flex-col rounded-xl bg-brand-surface p-6">
+            <h3 class="text-2xl font-bold tracking-tight">{way.title}</h3>
+            <p class="mt-2 text-lg text-brand-mute-on-ink">{way.body}</p>
+            <a
+              href={way.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
+            >
+              {way.action}
+              <Arrow />
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Container>
+</section>

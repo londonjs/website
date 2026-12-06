@@ -13,44 +13,44 @@ try {
 }
 ---
 
-<header class="py-8">
+<header class="bg-brand-yellow text-brand-ink">
   <Container>
-    <div class="bg-white border-4 border-brand-ink rounded-3xl shadow-[4px_4px_0_var(--color-brand-ink)] p-6">
-      <div class="flex gap-6 items-center">
-        <div class="flex flex-col">
-          <a href="/" class="text-3xl font-black font-arial">
-            London.js
-          </a>
-          {members && (
-            <p class="text-sm font-medium" role="status">
-              <span class="sr-only">London.js meetup membership:</span>
-              Join{' '}
-              <span class="font-semibold" aria-hidden="true">
-                {members.toLocaleString()}
-              </span>{' '}
-              members
-            </p>
-          )}
-        </div>
-        <div class="flex flex-1">
-          <Navigation class="hidden md:flex" />
-        </div>
-        <button
-          id="menu-button"
-          class="md:hidden p-2 hover:text-brand-yellow transition-colors"
-          aria-label="Toggle menu"
-          aria-controls="mobile-menu"
-          aria-expanded="false"
-        >
-          <Menu />
-        </button>
+    <div class="flex items-center gap-6 py-4 border-b border-brand-rule-on-yellow">
+      <div class="flex flex-col">
+        <a href="/" class="inline-flex items-center min-h-11 text-2xl font-bold tracking-tight">
+          London.js
+        </a>
+        {members && (
+          <p class="kicker" role="status">
+            <span class="sr-only">London.js meetup membership:</span>
+            Join{' '}
+            <span class="font-semibold" aria-hidden="true">
+              {members.toLocaleString()}
+            </span>{' '}
+            members
+          </p>
+        )}
       </div>
+      <div class="flex flex-1 justify-end">
+        <Navigation class="hidden md:flex" />
+      </div>
+      <button
+        id="menu-button"
+        class="md:hidden inline-flex items-center justify-center min-h-11 min-w-11 rounded-lg"
+        aria-label="Open menu"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <Menu />
+      </button>
     </div>
   </Container>
   <MobileMenu />
 </header>
 
 <script>
+  import { nextFocusIndex } from '../../../lib/focusTrap';
+
   function setupMobileMenu() {
     const menuButton = document.getElementById('menu-button');
     const closeButton = document.getElementById('close-menu');
@@ -77,7 +77,23 @@ try {
     menuButton.addEventListener('click', openMenu);
     closeButton.addEventListener('click', closeMenu);
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && isOpen()) closeMenu();
+      if (!isOpen()) return;
+      if (event.key === 'Escape') {
+        closeMenu();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const focusable = Array.from(
+        mobileMenu.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      if (focusable.length === 0) return;
+
+      event.preventDefault();
+      const current = focusable.indexOf(document.activeElement as HTMLElement);
+      focusable[nextFocusIndex(focusable.length, current, event.shiftKey)].focus();
     });
   }
 
@@ -87,9 +103,9 @@ try {
       const href = link.getAttribute('href');
 
       if (href && (href === currentPath || (href !== '/' && currentPath.startsWith(href)))) {
-        link.classList.add('underline', 'underline-offset-8');
+        link.setAttribute('aria-current', 'page');
       } else {
-        link.classList.remove('underline', 'underline-offset-8');
+        link.removeAttribute('aria-current');
       }
     });
   }

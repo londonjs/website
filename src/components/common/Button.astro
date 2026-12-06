@@ -10,11 +10,12 @@ export interface Props {
 const { variant = 'primary', href, external, size = 'md', class: className } = Astro.props;
 
 const baseStyles =
-  'inline-flex items-center justify-center gap-2 font-bold border-2 border-[#333333] rounded-xl shadow-[4px_4px_0_#333333] hover:-translate-y-0.5 hover:-translate-x-0.5 hover:shadow-[6px_6px_0_#333333] transition-all duration-200';
+  'inline-flex items-center justify-center gap-2 min-h-11 rounded-xl font-semibold transition-colors';
 
 const variantStyles = {
-  primary: 'bg-brand-yellow hover:bg-brand-yellow/90',
-  secondary: 'bg-white hover:bg-gray-50',
+  primary: 'bg-brand-yellow text-brand-ink hover:bg-brand-cream',
+  secondary:
+    'border-2 border-brand-cream text-brand-cream hover:bg-brand-cream hover:text-brand-ink',
 };
 
 const sizeStyles = {
@@ -31,6 +32,7 @@ const externalProps = external ? { target: '_blank', rel: 'noopener noreferrer' 
 {href ? (
   <a href={href} class={classes} {...externalProps}>
     <slot />
+    {external && <span class="sr-only"> (opens in a new tab)</span>}
   </a>
 ) : (
   <button class={classes}>
