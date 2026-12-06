@@ -1,13 +1,9 @@
 ---
 import Container from '../common/Container.astro';
 import { getMeetupMembers } from '@/lib/getMeetupMembers.ts';
+import { stats as figures } from '@/data/stats.ts';
 
-// Figures other than the live member count are taken from the November 2026
-// event deck. Update them here when the deck is updated.
-const FIGURES_AS_OF = 'November 2026';
-const FALLBACK_MEMBERS = 4574;
-
-let members = FALLBACK_MEMBERS;
+let members = figures.fallbackMembers;
 try {
   members = await getMeetupMembers();
 } catch {
@@ -16,8 +12,11 @@ try {
 
 const stats = [
   { value: members.toLocaleString('en-GB'), label: 'Meetup members' },
-  { value: '24', label: 'events since the relaunch' },
-  { value: '4.7', label: 'stars from 517 Meetup reviews' },
+  { value: String(figures.eventsSinceRelaunch), label: 'events since the relaunch' },
+  {
+    value: String(figures.rating),
+    label: `stars from ${figures.reviews} Meetup reviews`,
+  },
 ];
 ---
 
@@ -38,7 +37,7 @@ const stats = [
           </div>
         ))}
       </dl>
-      <p class="kicker mt-4 text-brand-mute-on-ink">figures as of {FIGURES_AS_OF}</p>
+      <p class="kicker mt-4 text-brand-mute-on-ink">figures as of {figures.asOf}</p>
     </div>
   </Container>
 </section>
