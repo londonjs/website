@@ -3,30 +3,9 @@ import Container from '../common/Container.astro';
 import Card from '../common/Card.astro';
 import Button from '../common/Button.astro';
 import OrganizerCard from './OrganiserCard.astro';
+import { organisers } from '@/data/organisers';
 
-const organizers = [
-  {
-    name: 'James McLeod',
-    role: 'Open Source Program Lead',
-    company: 'NatWest Group',
-    linkedin: 'https://www.linkedin.com/in/jamesmcleod/',
-    image: '/organisers/james.jpg',
-  },
-  {
-    name: 'Jordan Potts',
-    role: 'Head of Contract',
-    company: 'Albany Growth',
-    linkedin: 'https://www.linkedin.com/in/jordan-potts-numi/',
-    image: '/organisers/jordan.jpg',
-  },
-  {
-    name: 'Will Laing',
-    role: 'Co-Founder',
-    company: 'Plan:it',
-    linkedin: 'https://www.linkedin.com/in/willhlaing/',
-    image: '/organisers/will.jpg',
-  },
-];
+const organizers = organisers;
 ---
 
 <Container>

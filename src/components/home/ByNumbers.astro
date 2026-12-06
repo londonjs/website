@@ -1,0 +1,44 @@
+---
+import Container from '../common/Container.astro';
+import { getMeetupMembers } from '@/lib/getMeetupMembers.ts';
+
+// Figures other than the live member count are taken from the November 2026
+// event deck. Update them here when the deck is updated.
+const FIGURES_AS_OF = 'November 2026';
+const FALLBACK_MEMBERS = 4574;
+
+let members = FALLBACK_MEMBERS;
+try {
+  members = await getMeetupMembers();
+} catch {
+  // Keep the fallback when Meetup cannot be reached at build time.
+}
+
+const stats = [
+  { value: members.toLocaleString('en-GB'), label: 'Meetup members' },
+  { value: '24', label: 'events since the relaunch' },
+  { value: '4.7', label: 'stars from 517 Meetup reviews' },
+];
+---
+
+<section class="border-b border-brand-rule-on-ink" aria-labelledby="numbers-title">
+  <Container>
+    <div class="py-10 md:py-14">
+      <p class="kicker text-brand-yellow">// london_js.by_numbers</p>
+      <h2 id="numbers-title" class="mt-2 text-3xl md:text-4xl font-bold tracking-tight">
+        London.js by numbers
+      </h2>
+      <dl class="mt-6 grid gap-4 sm:grid-cols-3">
+        {stats.map((stat) => (
+          <div class="flex flex-col-reverse rounded-xl bg-brand-surface p-5">
+            <dt class="mt-1 text-brand-mute-on-ink">{stat.label}</dt>
+            <dd class="text-5xl md:text-6xl font-bold tracking-tight text-brand-yellow">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="kicker mt-4 text-brand-mute-on-ink">figures as of {FIGURES_AS_OF}</p>
+    </div>
+  </Container>
+</section>
