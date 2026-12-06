@@ -11,7 +11,7 @@ const { isOpen } = Astro.props;
 
 <div
   id="mobile-menu"
-  class={`fixed inset-0 bg-brand-ink text-brand-cream transform ${isOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out md:hidden z-100 overflow-y-auto`}
+  class={`fixed inset-0 bg-brand-ink text-brand-cream transform ${isOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out lg:hidden z-100 overflow-y-auto`}
   inert={!isOpen}
 >
   <div class="p-6">

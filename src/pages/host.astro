@@ -1,0 +1,95 @@
+---
+import Base from '@/layouts/Base.astro';
+import Container from '@/components/common/Container.astro';
+import Button from '@/components/common/Button.astro';
+import PastHosts from '@/components/home/PastHosts.astro';
+---
+
+<Base
+  title="Host | London.js"
+  description="Offer your venue for a London.js evening. London.js is a JavaScript meetup in London."
+  flush
+>
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="host-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <p class="kicker text-brand-yellow">// host</p>
+        <h1 id="host-title" class="mt-2 text-4xl md:text-5xl font-bold tracking-tight">
+          Host a London.js evening
+        </h1>
+        <div class="mt-4 space-y-4">
+          <p class="text-lg max-w-prose">
+            London.js is a JavaScript meetup in London. Our events are held at host companies'
+            venues.
+          </p>
+          <p class="text-lg max-w-prose">
+            If your company has a venue, you can offer it for an evening.
+          </p>
+        </div>
+        <a
+          href="#get-in-touch"
+          class="mt-4 inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
+        >
+          Get in touch
+        </a>
+      </div>
+    </Container>
+  </section>
+
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="hosting-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <h2 id="hosting-title" class="text-3xl md:text-4xl font-bold tracking-tight">
+          What hosting means
+        </h2>
+        <div class="mt-6 rounded-xl bg-brand-surface p-6">
+          <p class="text-lg max-w-prose">
+            A host offers its venue for an evening. London.js events are in-person evening meetups
+            with several talks. All levels are welcome.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="benefits-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <h2 id="benefits-title" class="text-3xl md:text-4xl font-bold tracking-tight">
+          What you get
+        </h2>
+        <div class="mt-6 rounded-xl bg-brand-surface p-6">
+          <p class="text-lg max-w-prose">
+            Hosts and sponsors appear with their logo and a link on the event page and on the
+            homepage.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <PastHosts />
+
+  <section
+    id="get-in-touch"
+    class="border-b border-brand-rule-on-ink"
+    aria-labelledby="contact-title"
+  >
+    <Container>
+      <div class="py-10 md:py-14">
+        <h2 id="contact-title" class="text-3xl md:text-4xl font-bold tracking-tight">
+          Get in touch
+        </h2>
+        <p class="mt-4 text-lg max-w-prose">Want to host? Message us on LinkedIn or on Meetup.</p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <Button href="https://www.linkedin.com/company/london-js" external>
+            Message us on LinkedIn
+          </Button>
+          <Button href="https://www.meetup.com/london-js" variant="secondary" external>
+            Message us on Meetup
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</Base>

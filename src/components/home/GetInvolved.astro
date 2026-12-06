@@ -6,14 +6,14 @@ const ways = [
   {
     title: 'Speak at London.js',
     body: 'Pitch a JavaScript talk to the organisers.',
-    action: 'Message us on LinkedIn',
-    href: 'https://www.linkedin.com/company/london-js',
+    action: 'Go to the Speak page',
+    href: '/speak/',
   },
   {
     title: 'Host London.js',
     body: 'Offer your venue for an evening.',
-    action: 'Message us on Meetup',
-    href: 'https://www.meetup.com/london-js',
+    action: 'Go to the Host page',
+    href: '/host/',
   },
 ];
 ---
@@ -32,13 +32,10 @@ const ways = [
             <p class="mt-2 text-lg text-brand-mute-on-ink">{way.body}</p>
             <a
               href={way.href}
-              target="_blank"
-              rel="noopener noreferrer"
               class="mt-4 inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
             >
               {way.action}
               <Arrow />
-              <span class="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
         ))}
