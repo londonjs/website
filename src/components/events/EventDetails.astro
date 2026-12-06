@@ -22,11 +22,11 @@ const refreshmentsHtml = meetup.data.refreshments.markdown
 <Container>
   <article class="space-y-8">
     <!-- Event Header -->
-    <div class="flex flex-col gap-6 mb-6 sm:flex-row sm:items-center sm:justify-between bg-white text-brand-ink border-4 border-brand-ink rounded-3xl shadow-[4px_4px_0_var(--color-brand-ink)] p-6">
+    <div class="flex flex-col gap-6 mb-6 sm:flex-row sm:items-center sm:justify-between bg-brand-surface text-brand-cream rounded-xl p-6">
       <h1 class="text-3xl font-bold text-center sm:text-left">{meetup.data.title}</h1>
 
       <div class="flex flex-col sm:flex-row items-center gap-4">
-        <time class="text-gray-600 flex items-center gap-2 whitespace-nowrap">
+        <time class="text-brand-mute-on-ink flex items-center gap-2 whitespace-nowrap">
           <Calendar class="h-5 w-5 flex-shrink-0" />
           {meetup.data.date.toLocaleDateString('en-GB', {
             weekday: 'long',
@@ -34,7 +34,7 @@ const refreshmentsHtml = meetup.data.refreshments.markdown
             month: 'long',
           })}
         </time>
-        <span class="text-gray-600 flex items-center gap-2 whitespace-nowrap">
+        <span class="text-brand-mute-on-ink flex items-center gap-2 whitespace-nowrap">
           <Clock class="h-5 w-5 flex-shrink-0" />
           {meetup.data.startTime} - {meetup.data.endTime}
         </span>
@@ -44,7 +44,7 @@ const refreshmentsHtml = meetup.data.refreshments.markdown
         href={meetup.data.meetupUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-block px-8 py-4 bg-brand-ink text-white font-bold rounded-xl hover:bg-brand-ink-soft transition-colors shadow-[4px_4px_0_var(--color-brand-ink-mute)] hover:shadow-[6px_6px_0_var(--color-brand-ink-mute)] hover:-translate-y-0.5"
+        class="inline-flex items-center justify-center gap-2 min-h-11 rounded-xl font-semibold transition-colors bg-brand-yellow text-brand-ink hover:bg-brand-cream px-6 py-3"
       >
         RSVP on Meetup →
       </a>
@@ -55,14 +55,16 @@ const refreshmentsHtml = meetup.data.refreshments.markdown
   <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
     <!-- Speakers -->
     {meetup.data.talks && (
-      <div class="bg-white text-brand-ink border-4 border-brand-ink rounded-3xl shadow-[4px_4px_0_var(--color-brand-ink)] p-6">
+      <div class="bg-brand-surface text-brand-cream rounded-xl p-6">
         <h2 class="text-2xl font-semibold mb-4">Speakers</h2>
         <ul class="space-y-6">
           {meetup.data.talks.map((talk) => (
-            <li class="border-b border-gray-200 last:border-0 pb-6 last:pb-0">
+            <li class="border-b border-brand-rule-on-ink last:border-0 pb-6 last:pb-0">
               <h3 class="font-medium text-lg">{talk.speaker.name}</h3>
-              {talk.speaker.role && <p class="text-gray-600 text-sm">{talk.speaker.role}</p>}
-              <p class="mt-2 text-gray-800">{talk.title}</p>
+              {talk.speaker.role && (
+                <p class="text-brand-mute-on-ink text-sm">{talk.speaker.role}</p>
+              )}
+              <p class="mt-2">{talk.title}</p>
             </li>
           ))}
         </ul>
@@ -85,28 +87,28 @@ const refreshmentsHtml = meetup.data.refreshments.markdown
 
     <!-- Refreshments -->
     <CardSection title="Refreshments">
-      <div class="prose prose-sm" set:html={refreshmentsHtml} />
+      <div class="prose prose-invert max-w-none" set:html={refreshmentsHtml} />
     </CardSection>
 
     <!-- Things to note -->
     <CardSection title="Things to Note">
       <ul class="list-disc ml-4 space-y-2">
         {meetup.data.thingsToNote.items.map((item) => (
-          <li class="text-gray-800">{item}</li>
+          <li>{item}</li>
         ))}
       </ul>
     </CardSection>
 
     <!-- Code of Conduct -->
     <CardSection title="Code of Conduct">
-      <p class="text-gray-800">
+      <p>
         We are committed to providing a friendly, safe and welcoming environment for all. Please
         read our
         <a
           href={meetup.data.codeOfConductUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-brand-ink font-bold hover:underline"
+          class="text-brand-yellow font-bold underline underline-offset-4"
         >
           Code of Conduct →
         </a>

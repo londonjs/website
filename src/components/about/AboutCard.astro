@@ -9,19 +9,14 @@ const organizers = organisers;
 ---
 
 <Container>
-  <Card
-    border="border-4 border-[#333333]"
-    rounded="rounded-3xl"
-    shadow="shadow-[4px_4px_0_#333333]"
-    padding="p-8 md:p-12"
-  >
+  <Card padding="p-8 md:p-12">
     <div class="grid md:grid-cols-2 gap-8 items-start">
       <section class="min-w-0 w-full">
         <h1 class="text-[1.8rem] sm:text-[2.3rem] md:text-[1.5rem] lg:text-[1.9rem] xl:text-[2.3rem] font-black leading-tight text-center">
           What is London.js? 🤔
         </h1>
 
-        <div class="mt-6 space-y-4 text-gray-900 text-center">
+        <div class="mt-6 space-y-4 text-center">
           <p>
             Great question! London.js is a vibrant community where JavaScript developers of all
             levels come together to learn, share, and build with JavaScript.
@@ -48,13 +43,7 @@ const organizers = organisers;
         </div>
       </section>
       <section class="min-w-0 w-full">
-        <Card
-          padding="p-6"
-          border="border-2 border-[#333333]"
-          rounded="rounded-2xl"
-          shadow="shadow-none"
-          class="bg-gray-50"
-        >
+        <Card padding="p-6">
           <h2 class="text-2xl font-bold mb-6 text-center">Meet the Organisers</h2>
           <div class="space-y-6">
             {organizers.map((organizer) => (

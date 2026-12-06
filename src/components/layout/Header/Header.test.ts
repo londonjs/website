@@ -42,10 +42,10 @@ vi.mock('astro/runtime/server/index.js', () => ({
       return `
         <header class="py-8">
           <div class="container-mock">
-            <div class="bg-white border-4 border-[#333333] rounded-3xl shadow-[4px_4px_0_#333333] p-6">
+            <div class="p-6">
               <div class="flex justify-between items-center">
                 <div class="flex flex-col">
-                  <a href="/" class="text-3xl font-black font-arial">London.js</a>
+                  <a href="/" class="text-3xl font-black">London.js</a>
                   <p class="text-sm font-medium" role="status">
                     <span class="sr-only">London.js meetup membership:</span>
                     Join <span class="font-semibold" aria-hidden="true">${(props.members as number).toLocaleString()}</span> members
@@ -61,10 +61,10 @@ vi.mock('astro/runtime/server/index.js', () => ({
       return `
         <header class="py-8">
           <div class="container-mock">
-            <div class="bg-white border-4 border-[#333333] rounded-3xl shadow-[4px_4px_0_#333333] p-6">
+            <div class="p-6">
               <div class="flex justify-between items-center">
                 <div class="flex flex-col">
-                  <a href="/" class="text-3xl font-black font-arial">London.js</a>
+                  <a href="/" class="text-3xl font-black">London.js</a>
                 </div>
                 <nav class="hidden md:flex">Navigation</nav>
               </div>
