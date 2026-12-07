@@ -16,6 +16,9 @@ const {
   members,
   flush = false,
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const isNotFound = Astro.url.pathname.startsWith('/404');
 ---
 
 <!doctype html>
@@ -30,10 +33,15 @@ const {
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="London.js Community" />
+    <meta property="og:site_name" content="London.js" />
+    <meta property="og:locale" content="en_GB" />
+    {!isNotFound && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#ffd93d" />
+    {!isNotFound && <link rel="canonical" href={canonical} />}
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
 
     <!-- Fonts are self-hosted; preload the one every page uses first -->
     <link
