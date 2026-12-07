@@ -19,6 +19,8 @@ const {
   date,
   startTime,
   endTime,
+  doorsTime,
+  host,
   location,
   talks,
   sponsors,
@@ -29,6 +31,7 @@ const {
 } = meetup.data;
 
 const hosts = sponsors ?? [];
+const hostedBy = host ? host.name : hosts.map((sponsor) => sponsor.name).join(', ');
 const refreshmentsHtml = refreshments.markdown
   ? await markdownToHtml(refreshments.description)
   : refreshments.description;
@@ -54,18 +57,22 @@ const refreshmentsHtml = refreshments.markdown
             {startTime} to {endTime}
           </dd>
         </div>
+        {doorsTime && (
+          <div>
+            <dt class="sr-only">Doors</dt>
+            <dd>Doors {doorsTime}</dd>
+          </div>
+        )}
         <div>
           <dt class="sr-only">Venue</dt>
           <dd>
             {location.venue}, {location.address}
           </dd>
         </div>
-        {hosts.length > 0 && (
+        {hostedBy && (
           <div>
             <dt class="sr-only">Hosts</dt>
-            <dd class="text-brand-mute-on-ink">
-              Hosted by {hosts.map((sponsor) => sponsor.name).join(', ')}
-            </dd>
+            <dd class="text-brand-mute-on-ink">Hosted by {hostedBy}</dd>
           </div>
         )}
       </dl>
@@ -96,6 +103,12 @@ const refreshmentsHtml = refreshments.markdown
             {talk.speaker.name}
             {talk.speaker.role && <span>, {talk.speaker.role}</span>}
           </p>
+          {talk.coSpeakers?.map((coSpeaker) => (
+            <p class="text-brand-mute-on-ink">
+              {coSpeaker.name}
+              {coSpeaker.role && <span>, {coSpeaker.role}</span>}
+            </p>
+          ))}
         </li>
       ))}
     </ul>

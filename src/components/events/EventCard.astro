@@ -8,8 +8,9 @@ interface Props {
 }
 
 const { meetup } = Astro.props;
-const { title, date, location, talks, sponsors, description, slug } = meetup.data;
+const { title, date, location, talks, sponsors, host, description, slug } = meetup.data;
 const hosts = sponsors ?? [];
+const hostedBy = host ? host.name : hosts.map((sponsor) => sponsor.name).join(', ');
 ---
 
 <article class="h-full rounded-xl bg-brand-surface p-6">
@@ -26,14 +27,8 @@ const hosts = sponsors ?? [];
     </a>
   </h3>
 
-  {hosts.length > 0 && (
-    <>
-      <p class="mt-2 text-brand-mute-on-ink">
-        Hosted by {hosts.map((sponsor) => sponsor.name).join(', ')}
-      </p>
-      <Sponsors sponsors={hosts} class="mt-3" />
-    </>
-  )}
+  {hostedBy && <p class="mt-2 text-brand-mute-on-ink">Hosted by {hostedBy}</p>}
+  {hosts.length > 0 && <Sponsors sponsors={hosts} class="mt-3" />}
 
   {talks.length > 0 && (
     <ul class="mt-6 space-y-4">
@@ -44,6 +39,12 @@ const hosts = sponsors ?? [];
             {talk.speaker.name}
             {talk.speaker.role && <span>, {talk.speaker.role}</span>}
           </p>
+          {talk.coSpeakers?.map((coSpeaker) => (
+            <p class="text-brand-mute-on-ink">
+              {coSpeaker.name}
+              {coSpeaker.role && <span>, {coSpeaker.role}</span>}
+            </p>
+          ))}
         </li>
       ))}
     </ul>
