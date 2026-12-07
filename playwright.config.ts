@@ -18,6 +18,10 @@ export default defineConfig({
   projects: [
     { name: 'mobile-375', use: { browserName: 'chromium', viewport: { width: 375, height: 800 } } },
     {
+      name: 'tablet-768',
+      use: { browserName: 'chromium', viewport: { width: 768, height: 1024 } },
+    },
+    {
       name: 'desktop-1280',
       use: { browserName: 'chromium', viewport: { width: 1280, height: 800 } },
     },
