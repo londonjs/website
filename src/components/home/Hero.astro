@@ -11,6 +11,12 @@ const { upcoming, lastEvent } = pickHeroEvents(meetups);
 
 const longDate = (date: Date) => format(date, 'EEEE d MMMM yyyy');
 
+const upcomingHostedBy = upcoming
+  ? upcoming.data.host
+    ? upcoming.data.host.name
+    : (upcoming.data.sponsors ?? []).map((sponsor) => sponsor.name).join(', ')
+  : '';
+
 const primaryButton =
   'inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-xl bg-brand-ink text-brand-cream font-semibold text-lg hover:bg-brand-ink-soft transition-colors';
 const secondaryButton =
@@ -41,6 +47,12 @@ const secondaryButton =
                   {upcoming.data.endTime}
                 </dd>
               </div>
+              {upcoming.data.doorsTime && (
+                <div>
+                  <dt class="sr-only">Doors</dt>
+                  <dd>Doors {upcoming.data.doorsTime}</dd>
+                </div>
+              )}
               <div>
                 <dt class="sr-only">Venue</dt>
                 <dd>
@@ -48,11 +60,7 @@ const secondaryButton =
                 </dd>
               </div>
             </dl>
-            {upcoming.data.sponsors && upcoming.data.sponsors.length > 0 && (
-              <p class="kicker mt-4">
-                hosted by {upcoming.data.sponsors.map((sponsor) => sponsor.name).join(', ')}
-              </p>
-            )}
+            {upcomingHostedBy && <p class="kicker mt-4">hosted by {upcomingHostedBy}</p>}
           </div>
           <div class="flex flex-col gap-3 sm:flex-row md:flex-col">
             <a
@@ -115,6 +123,12 @@ const secondaryButton =
                 {talk.speaker.name}
                 {talk.speaker.role && <span>, {talk.speaker.role}</span>}
               </p>
+              {talk.coSpeakers?.map((coSpeaker) => (
+                <p class="text-brand-mute-on-ink">
+                  {coSpeaker.name}
+                  {coSpeaker.role && <span>, {coSpeaker.role}</span>}
+                </p>
+              ))}
             </li>
           ))}
         </ul>

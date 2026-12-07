@@ -78,6 +78,11 @@ cp src/templates/meetup.json src/content/meetups/meetup-jan-26.json
   "date": "2026-01-28",
   "startTime": "18:30",
   "endTime": "20:30",
+  "doorsTime": "18:00",
+  "host": {
+    "name": "Example Corp",
+    "url": "https://www.example.com/"
+  },
   "location": {
     "venue": "Example Corp",
     "address": "1 Example Street, London, EC1A 1AA",
@@ -93,6 +98,7 @@ cp src/templates/meetup.json src/content/meetups/meetup-jan-26.json
         "name": "Jane Doe",
         "role": "Senior Engineer at Example Corp"
       },
+      "coSpeakers": [{ "name": "Sam Roe", "role": "Engineer at Example Corp" }],
       "title": "Shipping TypeScript Without Fear"
     }
   ],
@@ -122,6 +128,8 @@ cp src/templates/meetup.json src/content/meetups/meetup-jan-26.json
   "codeOfConductUrl": "https://confcodeofconduct.com"
 }
 ```
+
+All of the following fields are optional. `doorsTime` is a 24 hour `HH:mm` time and shows as "Doors 18:00". `host` names who hosts the event and replaces the sponsor names after "Hosted by". `coSpeakers` lists further people giving a talk and shows after the speaker. `speaker.photo`, each co-speaker `photo` and `host.logo` are stored but not shown yet, because we need permission from the people and companies concerned first.
 
 ## Pull Request Process
 
