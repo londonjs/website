@@ -1,25 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import Container from '../components/common/Container.astro';
-import Card from '../components/common/Card.astro';
 import Button from '../components/common/Button.astro';
 ---
 
-<Base title="Page not found | London.js">
-  <Container>
-    <Card class="mb-8">
-      <div class="text-center">
-        <h1 class="text-4xl sm:text-5xl font-black mb-6">Page not found</h1>
-        <p class="text-xl mb-8">
+<Base title="Page not found | London.js" flush>
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="not-found-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <p class="kicker text-brand-yellow">// 404</p>
+        <h1 id="not-found-title" class="mt-2 text-3xl md:text-4xl font-bold tracking-tight">
+          Page not found
+        </h1>
+        <p class="mt-4 text-xl">
           Sorry, we could not find that page. It may have moved, or the link may be wrong.
         </p>
-        <div class="flex flex-wrap gap-4 justify-center">
+        <div class="mt-6 flex flex-col gap-4 sm:flex-row">
           <Button href="/">Back to the homepage</Button>
-          <Button variant="secondary" href="/events">
-            View Past Events
+          <Button variant="secondary" href="/events/">
+            See all events
           </Button>
         </div>
       </div>
-    </Card>
-  </Container>
+    </Container>
+  </section>
 </Base>
