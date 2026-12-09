@@ -40,8 +40,8 @@ build` and checking the generated CSS in `dist/`: there is no
 
 ### 1.3 Website logo and brand assets
 
-- `public/logo.avif` was removed. It was not referenced anywhere under `src/`.
-  It appears to be an unused, dead asset.
+- `public/logo.avif` was removed. It was not referenced anywhere under `src/`,
+  so it was an unused, dead asset.
 - The visible "London.js" brand mark in the header is plain styled text
   (see 1.2), not an image or SVG.
 - `public/favicon.ico` is the only brand image actually wired up, via
