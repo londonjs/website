@@ -7,7 +7,7 @@ interface Props {
   emptyMessage?: string;
 }
 
-const { events, emptyMessage = 'No events to show yet. Stay tuned!' } = Astro.props;
+const { events, emptyMessage = 'No events to show yet.' } = Astro.props;
 ---
 
 {events.length > 0 ? (
