@@ -12,7 +12,7 @@ interface Props {
 
 const {
   title,
-  description = 'London.js Community - A vibrant community where JavaScript developers of all levels come together to learn, share, and build with JavaScript.',
+  description = 'London.js is a JavaScript meetup in London. All levels are welcome. Learn, Share, Use JavaScript.',
   members,
   flush = false,
 } = Astro.props;
@@ -22,7 +22,7 @@ const isNotFound = Astro.url.pathname.startsWith('/404');
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />

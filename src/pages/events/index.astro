@@ -14,7 +14,11 @@ const pastMeetups = allMeetups
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
-<Base title="Events | London.js" flush>
+<Base
+  title="Events | London.js"
+  description="Upcoming and past London.js events. London.js is a JavaScript meetup in London."
+  flush
+>
   <section class="border-b border-brand-rule-on-ink" aria-labelledby="events-title">
     <Container>
       <div class="py-10 md:py-14">
@@ -69,10 +73,7 @@ const pastMeetups = allMeetups
           Past events
         </h2>
         <div class="mt-6">
-          <EventList
-            events={pastMeetups}
-            emptyMessage="No past events to show yet. Stay tuned for our upcoming events!"
-          />
+          <EventList events={pastMeetups} emptyMessage="No past events to show yet." />
         </div>
       </div>
     </Container>

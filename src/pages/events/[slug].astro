@@ -14,6 +14,10 @@ export async function getStaticPaths() {
 const { meetup } = Astro.props;
 ---
 
-<Base title={`${meetup.data.title} | London.js`} flush>
+<Base
+  title={`${meetup.data.title} | London.js`}
+  description={meetup.data.description.markdown}
+  flush
+>
   <EventDetails meetup={meetup} />
 </Base>

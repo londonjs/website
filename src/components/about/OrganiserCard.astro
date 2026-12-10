@@ -11,7 +11,7 @@ const { organiser } = Astro.props;
 <li class="flex items-center gap-4 rounded-xl bg-brand-surface p-5">
   <img
     src={organiser.image}
-    alt={organiser.name}
+    alt=""
     width="64"
     height="64"
     loading="lazy"
@@ -28,8 +28,8 @@ const { organiser } = Astro.props;
       rel="noopener noreferrer"
       class="inline-flex items-center min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
     >
-      {organiser.name} on LinkedIn
-      <span class="sr-only"> (opens in a new tab)</span>
+      LinkedIn
+      <span class="sr-only"> profile of {organiser.name} (opens in a new tab)</span>
     </a>
   </div>
 </li>
