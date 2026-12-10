@@ -24,6 +24,7 @@ const { sponsors, class: className = '' } = Astro.props;
           src={sponsor.logo}
           alt={`${sponsor.name} logo`}
           loading="lazy"
+          decoding="async"
           class="h-full w-auto max-w-40 object-contain"
         />
         <span class="sr-only"> (opens in a new tab)</span>

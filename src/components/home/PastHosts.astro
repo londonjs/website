@@ -39,6 +39,7 @@ const hostList = [...hosts.values()];
                   src={host.logo}
                   alt={`${host.name} logo`}
                   loading="lazy"
+                  decoding="async"
                   class="max-h-full max-w-full object-contain"
                 />
                 <span class="sr-only"> (opens in a new tab)</span>
