@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { publishedPosts, typesInUse } from '../lib/blog';
 
 const pageFiles = Object.keys(import.meta.glob('./**/*.astro'));
 
@@ -20,7 +21,17 @@ export const GET: APIRoute = async ({ site }) => {
   }
 
   const meetups = await getCollection('meetups');
-  const paths = [...staticPaths, ...meetups.map((meetup) => `/events/${meetup.data.slug}/`)].sort();
+  const allPosts = await getCollection('blog');
+  const posts = publishedPosts(allPosts);
+  const blogPaths = [
+    ...posts.filter((post) => post.data.type !== 'link').map((post) => `/blog/${post.id}/`),
+    ...typesInUse(allPosts).map((type) => `/blog/type/${type}/`),
+  ];
+  const paths = [
+    ...staticPaths.filter((path) => path !== '/blog/' || posts.length > 0),
+    ...meetups.map((meetup) => `/events/${meetup.data.slug}/`),
+    ...blogPaths,
+  ].sort();
 
   const entries = paths
     .map((path) => `  <url><loc>${escapeXml(new URL(path, site).href)}</loc></url>`)
