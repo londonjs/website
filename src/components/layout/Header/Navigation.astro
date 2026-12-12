@@ -2,12 +2,16 @@
 import GitHubLogo from '@/components/icons/GitHub.astro';
 import LinkedInLogo from '@/components/icons/LinkedIn.astro';
 import MeetupLogo from '@/components/icons/Meetup.astro';
+import { getCollection } from 'astro:content';
+import { publishedPosts } from '@/lib/blog';
 
 interface Props {
   class?: string;
 }
 
 const { class: className } = Astro.props;
+
+const hasPosts = publishedPosts(await getCollection('blog')).length > 0;
 
 const linkClass =
   'nav-link inline-flex items-center min-h-11 font-semibold text-lg underline-offset-8 decoration-2 hover:underline aria-[current=page]:underline';
@@ -19,6 +23,11 @@ const iconClass = 'inline-flex items-center justify-center min-h-11 min-w-11 rou
     <a href="/events" class={linkClass}>
       Events
     </a>
+    {hasPosts && (
+      <a href="/blog/" class={linkClass}>
+        Blog
+      </a>
+    )}
     <a href="/speak/" class={linkClass}>
       Speak
     </a>

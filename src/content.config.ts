@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { isBefore, parse } from 'date-fns';
 import { generateSlug } from './utils/slug';
 import { meetupSchema } from './lib/meetupSchema';
+import { blogSchema } from './lib/blog';
 
 const meetups = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/meetups' }),
@@ -22,4 +23,9 @@ const meetups = defineCollection({
   }),
 });
 
-export const collections = { meetups };
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: blogSchema,
+});
+
+export const collections = { meetups, blog };
