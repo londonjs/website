@@ -11,7 +11,7 @@ event: 2026-11-23-londonjs-slack
 draft: false
 ---
 
-On 23 November 2026 we gathered at Salesforce Tower, 110 Bishopsgate, London, EC2N 4AY, for London.js @ Slack. Slack hosted and sponsored the evening, and we heard four talks.
+On 23 November 2026 we gathered at Slack's London office in Salesforce Tower for London.js @ Slack. Slack hosted and sponsored the evening, and we heard four talks.
 
 ## The talks
 
