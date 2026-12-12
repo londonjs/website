@@ -105,6 +105,38 @@ export function postHref(post: PostLike): string {
     : `/blog/${post.id}/`;
 }
 
+export interface FeedPost extends PostLike {
+  data: PostLike['data'] & { summary: string };
+}
+
+const feedLimit = 20;
+
+const escapeXml = (value: string) =>
+  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+export function rssItems(posts: FeedPost[], site: string): string {
+  return publishedPosts(posts)
+    .slice(0, feedLimit)
+    .map((post) => {
+      const link = escapeXml(
+        post.data.type === 'link' && post.data.externalUrl
+          ? post.data.externalUrl
+          : new URL(`/blog/${post.id}/`, site).href
+      );
+      const pubDate = new Date(`${post.data.date}T00:00:00Z`).toUTCString();
+      return [
+        '    <item>',
+        `      <title>${escapeXml(post.data.title)}</title>`,
+        `      <link>${link}</link>`,
+        `      <guid>${link}</guid>`,
+        `      <pubDate>${pubDate}</pubDate>`,
+        `      <description>${escapeXml(post.data.summary)}</description>`,
+        '    </item>',
+      ].join('\n');
+    })
+    .join('\n');
+}
+
 const unsafePattern = /<\s*(script|iframe|object|embed|style|form)\b|\son[a-z]+\s*=|javascript:/gi;
 const topHeadingPattern = /^#\s/gm;
 
