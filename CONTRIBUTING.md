@@ -78,6 +78,11 @@ cp src/templates/meetup.json src/content/meetups/meetup-jan-26.json
   "date": "2026-01-28",
   "startTime": "18:30",
   "endTime": "20:30",
+  "doorsTime": "18:00",
+  "host": {
+    "name": "Example Corp",
+    "url": "https://www.example.com/"
+  },
   "location": {
     "venue": "Example Corp",
     "address": "1 Example Street, London, EC1A 1AA",
@@ -93,6 +98,7 @@ cp src/templates/meetup.json src/content/meetups/meetup-jan-26.json
         "name": "Jane Doe",
         "role": "Senior Engineer at Example Corp"
       },
+      "coSpeakers": [{ "name": "Sam Roe", "role": "Engineer at Example Corp" }],
       "title": "Shipping TypeScript Without Fear"
     }
   ],
@@ -122,6 +128,18 @@ cp src/templates/meetup.json src/content/meetups/meetup-jan-26.json
   "codeOfConductUrl": "https://confcodeofconduct.com"
 }
 ```
+
+All of the following fields are optional. `doorsTime` is a 24 hour `HH:mm` time and shows as "Doors 18:00". `host` names who hosts the event and replaces the sponsor names after "Hosted by". `coSpeakers` lists further people giving a talk and shows after the speaker. `speaker.photo`, each co-speaker `photo` and `host.logo` are stored but not shown yet, because we need permission from the people and companies concerned first.
+
+### Adding a blog post
+
+1. Copy the [template](src/templates/blog-post.md) to `src/content/blog/`
+2. Name the file `YYYY-MM-DD-short-title.md`, for example `2026-11-23-november-recap.md`. The file name without `.md` becomes the post's address, `/blog/<name>/`.
+3. Fill in the front matter: `title` (up to 100 characters), `date` (written as `YYYY-MM-DD`, without quotes), `type` (`recap`, `announcement`, `article` or `link`), `summary` (up to 200 characters), and `author` (`name`, and optionally `role` and `linkedin`). Optional fields are `cover` (`src` and `alt`), `event` (the slug of a meetup), and `draft`. A `link` post also needs `externalUrl`, starting `https://`, and no other type may have one.
+4. Write the body in Markdown, starting at `##` headings. Do not use raw HTML or a `#` heading: the build refuses both.
+5. Open a pull request. Posts are added by pull request, like events, and the [AI-assisted contributions](#ai-assisted-contributions) rules apply, so say in the description if an AI tool helped.
+
+The Blog link appears in the site header only once at least one post is published.
 
 ## Pull Request Process
 

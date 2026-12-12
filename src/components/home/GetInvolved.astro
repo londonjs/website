@@ -1,0 +1,45 @@
+---
+import Container from '../common/Container.astro';
+import Arrow from '../icons/Arrow.astro';
+
+const ways = [
+  {
+    title: 'Give a talk at London.js',
+    body: 'Have something to share about JavaScript? Message us.',
+    action: 'Go to the Speak page',
+    href: '/speak/',
+  },
+  {
+    title: 'Host a London.js evening',
+    body: 'Offer your venue for an evening.',
+    action: 'Go to the Host page',
+    href: '/host/',
+  },
+];
+---
+
+<section class="border-b border-brand-rule-on-ink" aria-labelledby="involved-title">
+  <Container>
+    <div class="py-10 md:py-14">
+      <p class="kicker text-brand-yellow">// get_involved</p>
+      <h2 id="involved-title" class="mt-2 text-3xl md:text-4xl font-bold tracking-tight">
+        Get involved
+      </h2>
+      <ul class="mt-6 grid gap-4 md:grid-cols-2">
+        {ways.map((way) => (
+          <li class="flex flex-col rounded-xl bg-brand-surface p-6">
+            <h3 class="text-2xl font-bold tracking-tight">{way.title}</h3>
+            <p class="mt-2 text-lg text-brand-mute-on-ink">{way.body}</p>
+            <a
+              href={way.href}
+              class="mt-4 inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
+            >
+              {way.action}
+              <Arrow />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Container>
+</section>

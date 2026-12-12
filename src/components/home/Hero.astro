@@ -1,21 +1,143 @@
 ---
 import { getCollection } from 'astro:content';
+import { format } from 'date-fns';
 import Container from '../common/Container.astro';
-import HeroEvent from './HeroEvent.astro';
-import HeroEnded from './HeroEnded.astro';
-import HeroEmpty from './HeroEmpty.astro';
+import Arrow from '../icons/Arrow.astro';
+import { pickHeroEvents } from '@/lib/homeHero.ts';
 
 const meetups = await getCollection('meetups');
-const nextMeetup = meetups
-  .filter((meetup) => meetup.data.status === 'upcoming')
-  .sort((a, b) => a.data.date.getTime() - b.data.date.getTime())[0];
 
-const isEventEnded = nextMeetup
-  ? new Date() >
-    new Date(`${nextMeetup.data.date.toISOString().split('T')[0]}T${nextMeetup.data.endTime}`)
-  : true;
+const { upcoming, lastEvent } = pickHeroEvents(meetups);
+
+const longDate = (date: Date) => format(date, 'EEEE d MMMM yyyy');
+
+const upcomingHostedBy = upcoming
+  ? upcoming.data.host
+    ? upcoming.data.host.name
+    : (upcoming.data.sponsors ?? []).map((sponsor) => sponsor.name).join(', ')
+  : '';
+
+const primaryButton =
+  'inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-xl bg-brand-ink text-brand-cream font-semibold text-lg hover:bg-brand-ink-soft transition-colors';
+const secondaryButton =
+  'inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-xl border-2 border-brand-ink text-brand-ink font-semibold text-lg hover:bg-brand-ink hover:text-brand-cream transition-colors';
 ---
 
-<Container>
-  {nextMeetup ? isEventEnded ? <HeroEnded /> : <HeroEvent meetup={nextMeetup} /> : <HeroEmpty />}
-</Container>
+<section class="bg-brand-yellow text-brand-ink" aria-labelledby="hero-title">
+  <Container>
+    <div class="pt-8 pb-10 md:pt-14 md:pb-16">
+      <p class="kicker">// {upcoming ? 'next_event' : 'between_events'}</p>
+      <h1
+        id="hero-title"
+        class="mt-3 font-bold leading-[0.9] tracking-[-0.04em] text-[clamp(3.75rem,19vw,11rem)]"
+      >
+        London.js
+      </h1>
+      <p class="mt-4 text-xl md:text-2xl font-medium">Learn, Share, Use JavaScript.</p>
+
+      {upcoming ? (
+        <div class="mt-8 pt-6 border-t border-brand-rule-on-yellow grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-bold tracking-tight">{upcoming.data.title}</h2>
+            <dl class="mt-3 grid gap-1 text-lg">
+              <div>
+                <dt class="sr-only">Date and time</dt>
+                <dd>
+                  {longDate(upcoming.data.date)}, {upcoming.data.startTime} to{' '}
+                  {upcoming.data.endTime}
+                </dd>
+              </div>
+              {upcoming.data.doorsTime && (
+                <div>
+                  <dt class="sr-only">Doors</dt>
+                  <dd>Doors {upcoming.data.doorsTime}</dd>
+                </div>
+              )}
+              <div>
+                <dt class="sr-only">Venue</dt>
+                <dd>
+                  {upcoming.data.location.venue}, {upcoming.data.location.address}
+                </dd>
+              </div>
+            </dl>
+            {upcomingHostedBy && <p class="kicker mt-4">hosted by {upcomingHostedBy}</p>}
+          </div>
+          <div class="flex flex-col gap-3 sm:flex-row md:flex-col">
+            <a
+              href={upcoming.data.meetupUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={primaryButton}
+            >
+              RSVP on Meetup
+              <Arrow />
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a href={`/events/${upcoming.data.slug}`} class={secondaryButton}>
+              Event details
+            </a>
+          </div>
+        </div>
+      ) : (
+        <div class="mt-8 pt-6 border-t border-brand-rule-on-yellow grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+          <p class="text-lg max-w-prose">Join our Meetup group to hear about our next event.</p>
+          <div class="flex flex-col gap-3 sm:flex-row md:flex-col">
+            <a
+              href="https://www.meetup.com/london-js"
+              target="_blank"
+              rel="noopener noreferrer"
+              class={primaryButton}
+            >
+              Join on Meetup
+              <Arrow />
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a href="/events" class={secondaryButton}>
+              Past events
+            </a>
+          </div>
+        </div>
+      )}
+    </div>
+  </Container>
+</section>
+
+{!upcoming && lastEvent && (
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="last-event-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <p class="kicker text-brand-yellow">// last_event</p>
+        <h2 id="last-event-title" class="mt-2 text-3xl md:text-4xl font-bold tracking-tight">
+          {lastEvent.data.title}
+        </h2>
+        <p class="mt-2 text-lg text-brand-mute-on-ink">
+          {longDate(lastEvent.data.date)} &middot; {lastEvent.data.location.venue}
+        </p>
+        <ul class="mt-6 grid gap-4 md:grid-cols-2">
+          {lastEvent.data.talks.map((talk) => (
+            <li class="rounded-xl bg-brand-surface p-5">
+              <p class="text-lg font-semibold leading-snug">{talk.title}</p>
+              <p class="mt-2 text-brand-mute-on-ink">
+                {talk.speaker.name}
+                {talk.speaker.role && <span>, {talk.speaker.role}</span>}
+              </p>
+              {talk.coSpeakers?.map((coSpeaker) => (
+                <p class="text-brand-mute-on-ink">
+                  {coSpeaker.name}
+                  {coSpeaker.role && <span>, {coSpeaker.role}</span>}
+                </p>
+              ))}
+            </li>
+          ))}
+        </ul>
+        <a
+          href={`/events/${lastEvent.data.slug}`}
+          class="mt-6 inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
+        >
+          See the full event
+          <Arrow />
+        </a>
+      </div>
+    </Container>
+  </section>
+)}

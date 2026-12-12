@@ -7,43 +7,63 @@ interface Props {
   title: string;
   description?: string;
   members?: number;
+  flush?: boolean;
 }
 
 const {
   title,
-  description = 'London.js Community - A vibrant community where JavaScript developers of all levels come together to learn, share, and build with JavaScript.',
+  description = 'London.js is a JavaScript meetup in London. All levels are welcome. Learn, Share, Use JavaScript.',
   members,
+  flush = false,
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const isNotFound = Astro.url.pathname.startsWith('/404');
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="London.js Community" />
+    <meta property="og:site_name" content="London.js" />
+    <meta property="og:locale" content="en_GB" />
+    {!isNotFound && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#ffd93d" />
+    {!isNotFound && <link rel="canonical" href={canonical} />}
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="alternate" type="application/rss+xml" title="London.js blog" href="/blog/rss.xml" />
 
-    <!-- Fonts -->
+    <!-- Fonts are self-hosted; preload the one every page uses first -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/fonts/inter-tight-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
 
     <title>{title}</title>
   </head>
-  <body class="font-poppins text-brand-ink bg-brand-yellow leading-relaxed min-h-screen flex flex-col">
+  <body class="font-sans text-brand-cream bg-brand-ink leading-relaxed min-h-screen flex flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-brand-ink focus:text-brand-cream focus:px-4 focus:py-3 focus:rounded-lg"
+    >
+      Skip to content
+    </a>
     <Header members={members} />
-    <main class="flex-grow">
+    <main id="main" class={`flex-grow ${flush ? '' : 'py-8'}`}>
       <slot />
     </main>
     <Footer />

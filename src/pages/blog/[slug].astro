@@ -1,0 +1,90 @@
+---
+import Base from '@/layouts/Base.astro';
+import Container from '@/components/common/Container.astro';
+import JoinMeetup from '@/components/blog/JoinMeetup.astro';
+import { getCollection, render } from 'astro:content';
+import { formatPostDate, publishedPosts, typeLabel, unsafeBody } from '@/lib/blog';
+
+export async function getStaticPaths() {
+  const [allPosts, meetups] = await Promise.all([getCollection('blog'), getCollection('meetups')]);
+  const posts = publishedPosts(allPosts).filter((post) => post.data.type !== 'link');
+
+  return posts.map((post) => {
+    const file = post.filePath ?? post.id;
+    const unsafe = unsafeBody(post.body ?? '');
+    if (unsafe.length > 0) {
+      throw new Error(
+        `${file}: the body has content that is not allowed (${unsafe.map((match) => JSON.stringify(match.trim())).join(', ')}). Use Markdown only, starting at ## headings.`
+      );
+    }
+    const { event } = post.data;
+    if (event && !meetups.some((meetup) => meetup.data.slug === event)) {
+      throw new Error(`${file}: the event "${event}" does not match any meetup.`);
+    }
+    return { params: { slug: post.id }, props: { post } };
+  });
+}
+
+const { post } = Astro.props;
+const { title, date, type, summary, author, cover, event } = post.data;
+const { Content } = await render(post);
+
+const linkClass =
+  'inline-flex items-center min-h-11 font-semibold text-brand-yellow underline underline-offset-4';
+---
+
+<Base title={`${title} | London.js`} description={summary} flush>
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="post-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <p class="kicker text-brand-yellow">
+          <time datetime={date}>{formatPostDate(date)}</time> &middot; {typeLabel(type)}
+        </p>
+        <h1 id="post-title" class="mt-2 max-w-3xl text-4xl md:text-5xl font-bold tracking-tight">
+          {title}
+        </h1>
+        <p class="mt-4 text-brand-mute-on-ink">
+          By {author.name}
+          {author.role && <span>, {author.role}</span>}
+        </p>
+        {author.linkedin && (
+          <a href={author.linkedin} target="_blank" rel="noopener noreferrer" class={linkClass}>
+            LinkedIn
+            <span class="sr-only"> profile of {author.name} (opens in a new tab)</span>
+          </a>
+        )}
+        {cover && (
+          <img
+            src={cover.src}
+            alt={cover.alt}
+            loading="lazy"
+            decoding="async"
+            class="mt-6 w-full max-w-3xl rounded-lg"
+          />
+        )}
+      </div>
+    </Container>
+  </section>
+
+  <section aria-label="The post">
+    <Container>
+      <div class="py-10 md:py-14">
+        <div class="rounded-xl bg-brand-cream text-brand-ink break-words p-6 md:p-10 prose max-w-prose prose-headings:text-brand-ink prose-p:text-brand-ink prose-strong:text-brand-ink prose-a:text-brand-ink prose-a:underline prose-a:underline-offset-4 marker:text-brand-ink-soft">
+          <Content />
+        </div>
+        <div class="mt-6 flex flex-col items-start">
+          {event && (
+            <a href={`/events/${event}/`} class={linkClass}>
+              See the event page
+            </a>
+          )}
+          <a href="/blog/" class={linkClass}>
+            All posts
+          </a>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <JoinMeetup />
+</Base>

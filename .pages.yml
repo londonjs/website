@@ -40,6 +40,12 @@ content:
         type: string
         required: true
 
+      - name: doorsTime
+        label: Doors Open (HH:MM, Optional)
+        type: string
+        required: false
+        description: 'Use 24 hour time, for example 17:30. Shown as "Doors 17:30".'
+
       - name: location
         label: Location
         type: object
@@ -62,6 +68,25 @@ content:
         label: Meetup.com URL (or similar)
         type: string
         required: true
+
+      - name: host
+        label: Host (Optional)
+        type: object
+        required: false
+        description: 'The company or group hosting the event. When set, its name is shown after "Hosted by" instead of the sponsor names.'
+        fields:
+          - name: name
+            label: Host Name
+            type: string
+            required: true
+          - name: logo
+            label: Host Logo (Optional, not shown yet)
+            type: string
+            required: false
+          - name: url
+            label: Host Website URL (Optional)
+            type: string
+            required: false
 
       - name: description
         label: Event Description
@@ -102,6 +127,28 @@ content:
                 required: true
               - name: role
                 label: Speaker Role (Optional)
+                type: string
+                required: false
+              - name: photo
+                label: Speaker Photo (Optional, not shown yet)
+                type: string
+                required: false
+          - name: coSpeakers
+            label: Co-speakers (Optional)
+            type: object
+            list: true
+            required: false
+            fields:
+              - name: name
+                label: Co-speaker Name
+                type: string
+                required: true
+              - name: role
+                label: Co-speaker Role (Optional)
+                type: string
+                required: false
+              - name: photo
+                label: Co-speaker Photo (Optional, not shown yet)
                 type: string
                 required: false
           - name: title

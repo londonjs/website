@@ -1,0 +1,60 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { organisers } from '@/data/organisers';
+import { formatPostDate, postHref, typeLabel } from '@/lib/blog';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  headingLevel?: 2 | 3;
+}
+
+const { post, headingLevel = 2 } = Astro.props;
+const { title, date, type, summary, author, cover } = post.data;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const isLink = type === 'link';
+const organiser = organisers.find((person) => person.name === author.name);
+---
+
+<article class="rounded-xl bg-brand-surface p-5">
+  {cover && (
+    <img
+      src={cover.src}
+      alt={cover.alt}
+      loading="lazy"
+      decoding="async"
+      class="mb-4 w-full rounded-lg"
+    />
+  )}
+  <p class="kicker text-brand-yellow">
+    <time datetime={date}>{formatPostDate(date)}</time> &middot; {typeLabel(type)}
+  </p>
+  <Heading class="mt-2 text-2xl font-bold tracking-tight">
+    <a
+      href={postHref(post)}
+      target={isLink ? '_blank' : undefined}
+      rel={isLink ? 'noopener noreferrer' : undefined}
+      class="inline-flex items-center min-h-11 underline underline-offset-4 hover:text-brand-yellow"
+    >
+      {title}
+      {isLink && <span class="sr-only"> (opens in a new tab)</span>}
+    </a>
+  </Heading>
+  <p class="mt-2 text-brand-mute-on-ink">{summary}</p>
+  <div class="mt-4 flex items-center gap-3">
+    {organiser && (
+      <img
+        src={organiser.image}
+        alt=""
+        width="40"
+        height="40"
+        loading="lazy"
+        decoding="async"
+        class="h-10 w-10 shrink-0 rounded-full object-cover"
+      />
+    )}
+    <p class="min-w-0">
+      By {author.name}
+      {author.role && <span>, {author.role}</span>}
+    </p>
+  </div>
+</article>

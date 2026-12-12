@@ -40,8 +40,8 @@ build` and checking the generated CSS in `dist/`: there is no
 
 ### 1.3 Website logo and brand assets
 
-- `public/logo.avif` exists but is not referenced anywhere under `src/`.
-  It appears to be an unused, dead asset.
+- `public/logo.avif` was removed. It was not referenced anywhere under `src/`,
+  so it was an unused, dead asset.
 - The visible "London.js" brand mark in the header is plain styled text
   (see 1.2), not an image or SVG.
 - `public/favicon.ico` is the only brand image actually wired up, via
@@ -126,14 +126,17 @@ website-focused analysis.
 
 ### 1.7 Sibling: assets/
 
-The brand mark exists as proper vector assets in the sibling, unlike
-the website (see 1.3):
+London.js has no logo file. The name is set in type (Inter Tight; see
+1.3). The sibling's `assets/` folder holds another organisation's marks,
+so those SVG files are not London.js marks and must not be used for
+London.js:
 
-- `icon-dark.svg`, `icon-light.svg`, `icon-alarmalade.svg`: standalone
-  mark in three colour treatments.
+- `icon-dark.svg`, `icon-light.svg`, `icon-alarmalade.svg`: that
+  organisation's standalone mark in three colour treatments.
 - `wordmark-colour-dark.svg`, `wordmark-colour-light.svg`,
-  `wordmark-mono-dark.svg`, `wordmark-mono-light.svg`: full wordmark in
-  colour and mono, each with a light and dark background variant.
+  `wordmark-mono-dark.svg`, `wordmark-mono-light.svg`: that
+  organisation's wordmark in colour and mono, each with a light and dark
+  background variant.
 - Third-party sponsor and partner marks: `slack-logo-full-colour.svg`,
   `slack-logo-white.svg`, `natwestgroup-logo-white.svg`,
   `planit-logo-white.svg`, `albany-logo-white.svg`,
@@ -177,14 +180,14 @@ sibling accent-ink as hardcoded in slides.jsx (#7C4A00), on sibling cream backgr
 
 ## 3. Mapping table
 
-| Website value                                                                                 | Nearest sibling value and where it lives                                                                                                                | Proposed change                                                                                                                                                         | Contrast ratio(s)                                                                                                                                                                                                                                                                                                       |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `#f0db4e` (brand yellow, 13 locations, see 1.1)                                               | `#FFD93D` "motorway yellow" (`tokens.css:13,19`, `slides.jsx:25,31`)                                                                                    | Replace the hardcoded hex with a shared yellow token matching the sibling's value.                                                                                      | Ink-on-yellow stays well clear of AA either way: `#333333`/`#F0DB4E` 8.99:1 to `#333333`/`#FFD93D` 9.17:1. The existing yellow-text-on-white nav hover state fails AA now (1.40:1) and keeps failing after the swap (1.38:1): the token change is contrast-neutral here, it does not fix or worsen an existing failure. |
-| `#333333` (ink, used throughout, see 1.1)                                                     | `#161514` `--ink` / `C.ink` (`tokens.css:14`, `slides.jsx:26`)                                                                                          | Replace the hardcoded ink hex with a shared ink token matching the sibling's value.                                                                                     | On white: `#333333`/`#FFFFFF` 12.63:1 to `#161514`/`#FFFFFF` 18.24:1. On yellow: `#333333`/`#F0DB4E` 8.99:1 to `#161514`/`#FFD93D` 13.24:1. Both pass AA before and after.                                                                                                                                              |
-| `#333333` as a button background, with `#444444` as its hover shade (`EventDetails.astro:47`) | `--ink` `#161514` and `--ink-soft` `#3A3631` (`tokens.css:14-15`, `slides.jsx:26-27`)                                                                   | Map the button's base and hover backgrounds onto `--ink` and `--ink-soft` respectively.                                                                                 | White text stays well clear of AA: `#FFFFFF`/`#333333` 12.63:1 and `#FFFFFF`/`#444444` 9.74:1 today, versus `#FFFFFF`/`#161514` 18.24:1 and `#FFFFFF`/`#3A3631` 11.99:1 after the swap.                                                                                                                                 |
-| `#666666` (button shadow colour only, `EventDetails.astro:47`)                                | `--ink-mute` `#7A726A` (`tokens.css:16`)                                                                                                                | Map the shadow colour onto `--ink-mute`. It is a decorative drop-shadow, not text, so no contrast ratio applies.                                                        | n/a                                                                                                                                                                                                                                                                                                                     |
-| Poppins, loaded but unused (see 1.2); `font-arial` for the wordmark text                      | `"Inter Tight"` for body and UI text (`slides.jsx:53` and others; entry HTML line 8); `"Fraunces"` for display/heading treatments (`tokens.css:95,113`) | Fix the broken font utilities first (see 4), then adopt Inter Tight for body text and consider Fraunces for large display headings, matching the sibling's type system. | n/a, a font-family change does not alter text contrast.                                                                                                                                                                                                                                                                 |
-| `public/logo.avif`, unused; plain text wordmark in the header                                 | `icon-dark.svg` / `icon-light.svg` and `wordmark-colour-dark.svg` / `wordmark-colour-light.svg` (sibling `assets/`)                                     | Adopt the sibling's SVG wordmark and icon as the website's brand mark, replacing the plain text header and the unused `.avif` file.                                     | n/a, this is a graphic asset, not text; WCAG text contrast does not apply.                                                                                                                                                                                                                                              |
+| Website value                                                                                 | Nearest sibling value and where it lives                                                                                                                                         | Proposed change                                                                                                                                                         | Contrast ratio(s)                                                                                                                                                                                                                                                                                                       |
+| --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `#f0db4e` (brand yellow, 13 locations, see 1.1)                                               | `#FFD93D` "motorway yellow" (`tokens.css:13,19`, `slides.jsx:25,31`)                                                                                                             | Replace the hardcoded hex with a shared yellow token matching the sibling's value.                                                                                      | Ink-on-yellow stays well clear of AA either way: `#333333`/`#F0DB4E` 8.99:1 to `#333333`/`#FFD93D` 9.17:1. The existing yellow-text-on-white nav hover state fails AA now (1.40:1) and keeps failing after the swap (1.38:1): the token change is contrast-neutral here, it does not fix or worsen an existing failure. |
+| `#333333` (ink, used throughout, see 1.1)                                                     | `#161514` `--ink` / `C.ink` (`tokens.css:14`, `slides.jsx:26`)                                                                                                                   | Replace the hardcoded ink hex with a shared ink token matching the sibling's value.                                                                                     | On white: `#333333`/`#FFFFFF` 12.63:1 to `#161514`/`#FFFFFF` 18.24:1. On yellow: `#333333`/`#F0DB4E` 8.99:1 to `#161514`/`#FFD93D` 13.24:1. Both pass AA before and after.                                                                                                                                              |
+| `#333333` as a button background, with `#444444` as its hover shade (`EventDetails.astro:47`) | `--ink` `#161514` and `--ink-soft` `#3A3631` (`tokens.css:14-15`, `slides.jsx:26-27`)                                                                                            | Map the button's base and hover backgrounds onto `--ink` and `--ink-soft` respectively.                                                                                 | White text stays well clear of AA: `#FFFFFF`/`#333333` 12.63:1 and `#FFFFFF`/`#444444` 9.74:1 today, versus `#FFFFFF`/`#161514` 18.24:1 and `#FFFFFF`/`#3A3631` 11.99:1 after the swap.                                                                                                                                 |
+| `#666666` (button shadow colour only, `EventDetails.astro:47`)                                | `--ink-mute` `#7A726A` (`tokens.css:16`)                                                                                                                                         | Map the shadow colour onto `--ink-mute`. It is a decorative drop-shadow, not text, so no contrast ratio applies.                                                        | n/a                                                                                                                                                                                                                                                                                                                     |
+| Poppins, loaded but unused (see 1.2); `font-arial` for the wordmark text                      | `"Inter Tight"` for body and UI text (`slides.jsx:53` and others; entry HTML line 8); `"Fraunces"` for display/heading treatments (`tokens.css:95,113`)                          | Fix the broken font utilities first (see 4), then adopt Inter Tight for body text and consider Fraunces for large display headings, matching the sibling's type system. | n/a, a font-family change does not alter text contrast.                                                                                                                                                                                                                                                                 |
+| `public/logo.avif`, unused; plain text wordmark in the header                                 | None: London.js has no logo file and the name is set in type (Inter Tight). The sibling `assets/` SVG files are another organisation's marks and must not be used for London.js. | Keep the plain text wordmark in the header, set in Inter Tight, and remove the unused `.avif` file.                                                                     | n/a, this is a graphic asset, not text; WCAG text contrast does not apply.                                                                                                                                                                                                                                              |
 
 Note: `--accent-ink` is not represented in the mapping table above
 because the website does not currently use this colour at all. It is
@@ -235,11 +238,13 @@ layout or spacing utility needs to change for this.
    `font-poppins`/`font-arial` usages together with a visual check,
    more than a one-line swap, and worth confirming the chosen typeface
    renders acceptably at the site's existing type scale before merging.
-5. Adopt the sibling's SVG icon and wordmark assets in place of the
-   unused `public/logo.avif` and the plain text "London.js" wordmark in
-   the header. **FOLLOW-ON**: needs a decision on which wordmark
-   variant suits the yellow background, and a visual/layout check in
-   the header component, so it is not a same-day swap.
+5. Keep the plain text "London.js" wordmark in the header, set in
+   Inter Tight, and remove the unused `public/logo.avif`. London.js has
+   no logo file, and the sibling's SVG icon and wordmark assets are
+   another organisation's marks that must not be used for London.js.
+   **FOLLOW-ON**: if London.js later wants a logo, it needs a new mark
+   made for London.js, and a visual/layout check in the header
+   component.
 6. Fix the yellow-text-on-white nav hover state (1.40:1 today, still
    1.38:1 with the proposed yellow), which fails AA for both normal and
    large text regardless of which yellow is chosen. **FOLLOW-ON**: this

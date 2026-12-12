@@ -1,0 +1,59 @@
+---
+import Base from '@/layouts/Base.astro';
+import Container from '@/components/common/Container.astro';
+import PostCard from '@/components/blog/PostCard.astro';
+import TypeFilter from '@/components/blog/TypeFilter.astro';
+import JoinMeetup from '@/components/blog/JoinMeetup.astro';
+import { getCollection } from 'astro:content';
+import { publishedPosts, typesInUse } from '@/lib/blog';
+
+const allPosts = await getCollection('blog');
+const posts = publishedPosts(allPosts);
+const types = typesInUse(allPosts);
+---
+
+<Base
+  title="Blog | London.js"
+  description="News, event recaps and writing from London.js, a JavaScript meetup in London."
+  flush
+>
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="blog-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <p class="kicker text-brand-yellow">// blog</p>
+        <h1 id="blog-title" class="mt-2 text-4xl md:text-5xl font-bold tracking-tight">
+          Blog
+        </h1>
+      </div>
+    </Container>
+  </section>
+
+  <section class="border-b border-brand-rule-on-ink" aria-label="Posts">
+    <Container>
+      <div class="py-10 md:py-14 max-w-3xl">
+        {posts.length === 0 ? (
+          <p class="text-lg">No posts yet.</p>
+        ) : (
+          <>
+            <TypeFilter types={types} />
+            <div class="mt-6 flex flex-col gap-6">
+              {posts.map((post) => (
+                <PostCard post={post} />
+              ))}
+            </div>
+            <p class="mt-6">
+              <a
+                href="/blog/rss.xml"
+                class="inline-flex items-center min-h-11 underline underline-offset-4 hover:text-brand-yellow"
+              >
+                RSS feed
+              </a>
+            </p>
+          </>
+        )}
+      </div>
+    </Container>
+  </section>
+
+  <JoinMeetup />
+</Base>

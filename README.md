@@ -4,156 +4,134 @@
 [![CodeQL](https://github.com/londonjs/website/actions/workflows/codeql.yml/badge.svg)](https://github.com/londonjs/website/actions/workflows/codeql.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/londonjs/website/badge)](https://scorecard.dev/viewer/?uri=github.com/londonjs/website)
 
-The official website for the London.js Community. We host regular meetups featuring talks, networking, and discussions about all things JavaScript.
+The official website for the London.js Community. London.js is a community-driven meetup group for JavaScript and related technologies. The site lists upcoming and past events, the organisers and how to speak or host.
 
-## 🚀 Quick Start
+## Quick start
+
+Prerequisites:
+
+- Node.js 22 or later (set in `package.json`; CI also uses 22)
+- npm, which comes with Node.js
+- gitleaks, for pre-commit secret scanning (see [CONTRIBUTING.md](CONTRIBUTING.md))
 
 ```bash
 # Clone the repository
 git clone https://github.com/londonjs/website.git
+cd website
 
-# Install dependencies
+# Install dependencies (also sets up the pre-commit hooks)
 npm install
 
-# Start development server
+# Start the development server
 npm run dev
 
-# Build for production
-npm run build
-```
-
-### Prerequisites
-
-- **Node.js 22** or later
-- **npm 10** or later (comes with Node.js 22)
-- **gitleaks** (for pre-commit secret scanning - see [CONTRIBUTING.md](CONTRIBUTING.md))
-
-## 📖 About
-
-London.js is a community-driven meetup group focused on JavaScript and related technologies. This website serves as our digital home, providing information about upcoming and past events.
-
-## 🛠 Tech Stack
-
-- [Astro](https://astro.build) - Static Site Generator
-- [Tailwind CSS](https://tailwindcss.com) - Styling
-- [React 19](https://react.dev) - UI components
-- [Vitest](https://vitest.dev) - Testing
-- Astro Content Collections - JSON files
-
-## 📜 Available Scripts
-
-Key commands for development. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full list.
-
-| Command         | Description              |
-| --------------- | ------------------------ |
-| `npm run dev`   | Start development server |
-| `npm run build` | Build for production     |
-| `npm test`      | Run tests                |
-
-## 🔒 Security & Quality
-
-This project follows OpenSSF best practices for supply chain security:
-
-- **SHA-pinned GitHub Actions** - All workflow actions pinned to immutable SHA hashes
-- **Pre-commit hooks** - Automatic linting, formatting, and secret detection
-- **CI/CD pipeline** - Automated testing, linting, and security scanning
-- **CodeQL SAST** - Static analysis for security vulnerabilities
-- **Dependabot** - Automated dependency updates for npm and GitHub Actions
-- **Secret scanning** - gitleaks prevents secrets from being committed
-
-For vulnerability disclosure, see [SECURITY.md](SECURITY.md).
-
-## 📝 Adding a New Meetup
-
-1. Copy the template from [`src/templates/meetup.json`](src/templates/meetup.json)
-2. Create a new file in `src/content/meetups/` with the format `meetup-month-year.json`
-3. Fill in the event details following the template structure
-4. Add any sponsor logos to the `public/sponsors/` directory
-5. Test locally before committing
-
-You can use this command to create a new meetup:
-
-```bash
-# From project root
-cp src/templates/meetup.json src/content/meetups/meetup-month-year.json
-```
-
-### Required Fields
-
-- All fields in the template are required except those marked (optional)
-- Dates must be in YYYY-MM-DD format
-- Times must be in 24-hour HH:MM format
-- URLs must be valid and include http(s)://
-
-## 🤝 Contributing
-
-We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
-
-### Quick Contributing Guide
-
-1. Fork the repository
-2. Install dependencies: `npm install` (sets up pre-commit hooks)
-3. Create a feature branch
-4. Make your changes
-5. Run tests: `npm test`
-6. Build: `npm run build`
-7. Submit a pull request
-
-### Future Development Goals
-
-- Admin dashboard for easier event management
-- Enhanced speaker profiles
-- Event photo galleries
-- Community showcase section
-
-## 🔧 Local Development
-
-```bash
-# Install dependencies (also sets up pre-commit hooks)
-npm install
-
-# Start development server
-npm run dev
-
-# Run all quality checks
+# Run the quality checks
 npm run lint && npm run format:check && npm run lint:md && npm test
 
-# Build for production
+# Build for production, then preview the build
 npm run build
-
-# Preview production build
 npm run preview
 ```
 
-## 📁 Project Structure
+## Tech stack
 
-```text
-├── src/
-│   ├── components/    # Reusable components
-│   ├── content/       # Content collections
-│   ├── layouts/       # Page layouts
-│   ├── pages/         # Route components
-│   └── utils/         # Utility functions
-├── public/            # Static assets
-└── astro.config.mjs   # Astro configuration
-```
+- [Astro](https://astro.build) for the static site
+- [Tailwind CSS](https://tailwindcss.com) 4 for styling, with the typography plugin
+- [React](https://react.dev) 19 for interactive components
+- TypeScript
+- Astro content collections, loading meetups from JSON files
+- [Vitest](https://vitest.dev) for unit tests
+- [Playwright](https://playwright.dev) with axe-core for accessibility tests
+- ESLint, Prettier and markdownlint-cli2 for linting and formatting
+- Husky and lint-staged for pre-commit hooks
 
-## 📄 License
+## Available scripts
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+| Command                | Description                                                   |
+| ---------------------- | ------------------------------------------------------------- |
+| `npm run dev`          | Start the development server                                  |
+| `npm run vite`         | Start the development server on the network, on port 5173     |
+| `npm run build`        | Build the site into `dist/`                                   |
+| `npm run preview`      | Serve the production build locally                            |
+| `npm run astro`        | Run the Astro command line                                    |
+| `npm test`             | Run the unit tests once                                       |
+| `npm run test:a11y`    | Run the accessibility tests (build the site first)            |
+| `npm run prepare`      | Install the Husky pre-commit hooks (runs after `npm install`) |
+| `npm run lint`         | Lint the code with ESLint                                     |
+| `npm run format:check` | Check formatting with Prettier                                |
+| `npm run lint:md`      | Lint Markdown files with markdownlint-cli2                    |
 
-## 🤝 Community
+## Project structure
+
+- `src/pages/`: one file per route (home, about, host, speak, code of conduct, 404) and the events pages
+- `src/layouts/`: the page layout shared by every page
+- `src/components/`: Astro components, grouped by use
+  - `about/`: cards for the about page
+  - `common/`: buttons, cards, containers and links
+  - `events/`: event cards, lists and details
+  - `home/`: sections of the home page
+  - `icons/`: inline SVG icons
+  - `layout/`: the header (with navigation and mobile menu) and the footer
+  - `maps/`: the venue map
+  - `sponsors/`: the sponsors section
+- `src/content/`: content collections; meetups live in `src/content/meetups/` as JSON
+- `src/data/`: organiser and statistics data
+- `src/lib/`: shared helpers, with their tests beside them
+- `src/styles/`: global CSS, including the Tailwind theme tokens
+- `src/templates/`: the meetup template
+- `src/types/`: TypeScript types
+- `src/utils/`: small utilities for Markdown and slugs
+- `src/test/`: test setup
+- `e2e/`: the Playwright accessibility test and its reporter
+- `public/fonts/`: the self-hosted fonts
+
+## How changes are checked
+
+Every pull request runs the CI workflow in `.github/workflows/ci.yml`. It has four jobs:
+
+- `audit`: runs `npm audit` and fails on high-severity issues.
+- `ci`: runs ESLint, the Prettier check (pull requests only), markdownlint, the unit tests, `astro check` and the build, then generates and uploads an SBOM.
+- `a11y`: builds the site and runs axe on every built page against WCAG 2.2 AA. Any violation fails the a11y check. The screen widths are set in `playwright.config.ts`.
+- `secret-scan`: runs gitleaks, but only when the repository has a gitleaks licence configured.
+
+The CodeQL workflow in `.github/workflows/codeql.yml` analyses the JavaScript and TypeScript code separately.
+
+Run the same checks locally before you open a pull request. Build the site, then run `npm run test:a11y` for the accessibility check.
+
+## House style for contributors
+
+- Design mobile first. Utilities without a breakpoint prefix are the phone layout; add `sm:`, `md:` or `lg:` for larger screens.
+- Take colours from the theme tokens in `src/styles/global.css`: `brand-yellow`, `brand-ink`, `brand-ink-soft`, `brand-ink-mute`, `brand-paper`, `brand-cream`, `brand-surface`, `brand-mute-on-ink`, `brand-rule-on-ink` and `brand-rule-on-yellow`. Do not write hex values in components.
+- Use the self-hosted fonts in `public/fonts/`: Inter Tight and JetBrains Mono. Do not load fonts from another site.
+- Keep one visible focus style. It is the `:focus-visible` rule in `src/styles/global.css`; do not override it per component.
+- Make links and buttons at least 44 px high. The components use `min-h-11`.
+- Keep motion calm. `src/styles/global.css` honours `prefers-reduced-motion`.
+- Do not add a custom cursor, hidden scrollbars or a background wallpaper.
+
+## Adding a meetup
+
+Follow [CONTRIBUTING.md](CONTRIBUTING.md) and start from the template in [`src/templates/meetup.json`](src/templates/meetup.json). Meetup files go in `src/content/meetups/`.
+
+## Security and quality
+
+- GitHub Actions in every workflow are pinned to commit SHAs.
+- Pre-commit hooks run linting, formatting and gitleaks secret scanning on staged files.
+- CodeQL analyses the code, and the OpenSSF Scorecard workflow runs weekly.
+- Dependabot opens weekly updates for npm packages and GitHub Actions.
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
+## Contributing
+
+We welcome contributions. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the full guidelines.
+Open a pull request when your changes are ready.
+
+## Licence
+
+This project is licensed under the MIT Licence. See the [LICENSE](LICENSE.md) file for details.
+
+## Community
 
 - [Join our Meetup Group](https://www.meetup.com/london-js/)
 - [LinkedIn](https://www.linkedin.com/company/london-js/)
 - [Conference Code of Conduct](https://confcodeofconduct.com)
-
-## 🙏 Acknowledgments
-
-- The organisers that made it happen!
-- The generous sponsors that make it happen!
-- The London.js community that join us!
-
----
-
-Built with ❤️ by the London.js Community

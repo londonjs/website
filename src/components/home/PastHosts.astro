@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Container from '../common/Container.astro';
+
+const meetups = await getCollection('meetups');
+
+// One entry per host, most recent event first.
+const hosts = new Map<string, { name: string; logo: string; url: string }>();
+meetups
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .forEach((meetup) => {
+    (meetup.data.sponsors ?? []).forEach((sponsor) => {
+      const key = sponsor.name.trim().toLowerCase();
+      if (!hosts.has(key)) hosts.set(key, sponsor);
+    });
+  });
+
+const hostList = [...hosts.values()];
+---
+
+{hostList.length > 0 && (
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="hosts-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <p class="kicker text-brand-yellow">// hosts_and_sponsors</p>
+        <h2 id="hosts-title" class="mt-2 text-3xl md:text-4xl font-bold tracking-tight">
+          Hosted and sponsored by
+        </h2>
+        <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {hostList.map((host) => (
+            <li>
+              <a
+                href={host.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex h-20 items-center justify-center rounded-xl bg-brand-cream p-4 text-brand-ink"
+              >
+                <img
+                  src={host.logo}
+                  alt={`${host.name} logo`}
+                  loading="lazy"
+                  decoding="async"
+                  class="max-h-full max-w-full object-contain"
+                />
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Container>
+  </section>
+)}

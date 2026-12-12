@@ -1,0 +1,141 @@
+---
+import Container from '../common/Container.astro';
+import { getMeetupMembers } from '@/lib/getMeetupMembers.ts';
+import { stats as figures } from '@/data/stats.ts';
+
+let members = figures.fallbackMembers;
+try {
+  members = await getMeetupMembers();
+} catch {
+  // Keep the fallback when Meetup cannot be reached at build time.
+}
+
+const stats = [
+  {
+    value: members.toLocaleString('en-GB'),
+    count: members,
+    decimals: 0,
+    label: 'Meetup members',
+  },
+  {
+    value: String(figures.eventsSinceRelaunch),
+    count: figures.eventsSinceRelaunch,
+    decimals: 0,
+    label: 'events since the relaunch',
+  },
+  {
+    value: String(figures.rating),
+    count: figures.rating,
+    decimals: 1,
+    label: `stars from ${figures.reviews} Meetup reviews`,
+  },
+];
+---
+
+<section class="border-b border-brand-rule-on-ink" aria-labelledby="numbers-title">
+  <Container>
+    <div class="py-10 md:py-14">
+      <p class="kicker text-brand-yellow">// by_numbers</p>
+      <h2 id="numbers-title" class="mt-2 text-3xl md:text-4xl font-bold tracking-tight">
+        London.js by numbers
+      </h2>
+      <dl class="mt-6 grid gap-4 sm:grid-cols-3">
+        {stats.map((stat) => (
+          <div class="flex flex-col-reverse rounded-xl bg-brand-surface p-5">
+            <dt class="mt-1 text-brand-mute-on-ink">{stat.label}</dt>
+            <dd class="text-5xl md:text-6xl font-bold tracking-tight tabular-nums text-brand-yellow">
+              <span class="sr-only">{stat.value}</span>
+              <span
+                aria-hidden="true"
+                class="select-none"
+                data-count-to={stat.count}
+                data-count-decimals={stat.decimals}
+              >
+                {stat.value}
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="kicker mt-4 text-brand-mute-on-ink">figures as of {figures.asOf}</p>
+    </div>
+  </Container>
+</section>
+
+<script>
+  import { formatCount, frameValue, shouldAnimate } from '@/lib/countUp.ts';
+
+  const DURATION_MS = 1600;
+
+  function setupCountUp() {
+    const spans = Array.from(document.querySelectorAll<HTMLElement>('[data-count-to]'));
+    const dl = spans[0]?.closest('dl');
+    if (!dl) return;
+
+    const originals = spans.map((span) => span.textContent ?? '');
+    const restore = () => {
+      spans.forEach((span, index) => {
+        span.textContent = originals[index];
+      });
+    };
+
+    try {
+      const animate = shouldAnimate({
+        reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        hasObserver: 'IntersectionObserver' in window,
+      });
+      if (!animate) return;
+
+      const rect = dl.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) return;
+
+      const figures = spans.map((span) => ({
+        span,
+        target: Number(span.dataset.countTo),
+        decimals: Number(span.dataset.countDecimals),
+      }));
+      figures.forEach(({ span, decimals }) => {
+        span.textContent = formatCount(0, decimals);
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          try {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            observer.disconnect();
+
+            let start: number | undefined;
+            const frame = (now: number) => {
+              try {
+                start ??= now;
+                const elapsed = now - start;
+                if (elapsed >= DURATION_MS) {
+                  restore();
+                  return;
+                }
+                figures.forEach(({ span, target, decimals }) => {
+                  span.textContent = formatCount(
+                    frameValue(target, decimals, elapsed / DURATION_MS),
+                    decimals
+                  );
+                });
+                requestAnimationFrame(frame);
+              } catch {
+                restore();
+              }
+            };
+            requestAnimationFrame(frame);
+          } catch {
+            restore();
+          }
+        },
+        { threshold: 0, rootMargin: '0px 0px -25% 0px' }
+      );
+      observer.observe(dl);
+    } catch {
+      restore();
+    }
+  }
+
+  setupCountUp();
+</script>

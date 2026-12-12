@@ -1,8 +1,98 @@
 ---
-import Base from '../layouts/Base.astro';
-import AboutCard from '../components/about/AboutCard.astro';
+import Base from '@/layouts/Base.astro';
+import Container from '@/components/common/Container.astro';
+import Button from '@/components/common/Button.astro';
+import AboutCard from '@/components/about/AboutCard.astro';
+import OrganiserCard from '@/components/about/OrganiserCard.astro';
+import { organisers } from '@/data/organisers';
 ---
 
-<Base title="About | London.js Community">
-  <AboutCard />
+<Base
+  title="About | London.js"
+  description="London.js is a JavaScript meetup in London. Learn, Share, Use JavaScript."
+  flush
+>
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="about-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <p class="kicker text-brand-yellow">// about</p>
+        <h1 id="about-title" class="mt-2 text-4xl md:text-5xl font-bold tracking-tight">
+          A JavaScript meetup in London
+        </h1>
+        <p class="mt-4 text-lg max-w-prose">
+          Learn, Share, Use JavaScript. That is what London.js is for.
+        </p>
+        <a
+          href="#get-in-touch"
+          class="mt-4 inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
+        >
+          Get in touch
+        </a>
+      </div>
+    </Container>
+  </section>
+
+  <AboutCard id="what-title" title="What London.js is">
+    <p class="max-w-prose">
+      We run in-person evening meetups. Each event has one or more talks about JavaScript and the
+      tools and practices around it. Events take place at a venue provided by our host.
+    </p>
+  </AboutCard>
+
+  <AboutCard id="who-title" title="Who it is for">
+    <p class="max-w-prose">
+      All levels are welcome. London.js is for anyone working with or learning JavaScript. Come as
+      you are, and bring your questions, your projects and your curiosity. Our{' '}
+      <a
+        href="/code-of-conduct/"
+        class="font-semibold text-brand-yellow underline underline-offset-4"
+      >
+        Code of Conduct
+      </a>{' '}
+      sets out what we expect from everyone who takes part.
+    </p>
+  </AboutCard>
+
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="organisers-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <h2 id="organisers-title" class="text-3xl md:text-4xl font-bold tracking-tight">
+          Meet the organisers
+        </h2>
+        <p class="mt-4 text-lg max-w-prose">
+          The organisers put the line-up together and publish each event on Meetup.
+        </p>
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">
+          {organisers.map((organiser) => (
+            <OrganiserCard organiser={organiser} />
+          ))}
+        </ul>
+      </div>
+    </Container>
+  </section>
+
+  <section
+    id="get-in-touch"
+    class="border-b border-brand-rule-on-ink"
+    aria-labelledby="contact-title"
+  >
+    <Container>
+      <div class="py-10 md:py-14">
+        <h2 id="contact-title" class="text-3xl md:text-4xl font-bold tracking-tight">
+          Get in touch
+        </h2>
+        <p class="mt-4 text-lg max-w-prose">
+          Questions about London.js? Message us on LinkedIn or on Meetup.
+        </p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <Button href="https://www.linkedin.com/company/london-js" external>
+            Message us on LinkedIn
+          </Button>
+          <Button href="https://www.meetup.com/london-js" variant="secondary" external>
+            Message us on Meetup
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
 </Base>
