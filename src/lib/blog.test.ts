@@ -4,9 +4,11 @@ import {
   formatPostDate,
   postHref,
   publishedPosts,
+  rssItems,
   typeLabel,
   typesInUse,
   unsafeBody,
+  type FeedPost,
   type PostLike,
   type PostType,
 } from './blog';
@@ -199,5 +201,82 @@ describe('blogSchema', () => {
 
   test('rejects an unknown type', () => {
     expect(blogSchema.safeParse({ ...valid, type: 'podcast' }).success).toBe(false);
+  });
+});
+
+describe('rssItems', () => {
+  const site = 'https://london.js.org';
+  const feedPost = (
+    id: string,
+    date: string,
+    type: PostType = 'article',
+    extra: Partial<FeedPost['data']> = {}
+  ): FeedPost => ({
+    id,
+    data: { title: id, date, type, draft: false, summary: `About ${id}.`, ...extra },
+  });
+  const links = (xml: string) => [...xml.matchAll(/<link>(.*?)<\/link>/g)].map((m) => m[1]);
+
+  test('lists posts newest first with absolute addresses', () => {
+    const xml = rssItems([feedPost('old', '2026-01-01'), feedPost('new', '2026-03-01')], site);
+    expect(links(xml)).toEqual([
+      'https://london.js.org/blog/new/',
+      'https://london.js.org/blog/old/',
+    ]);
+    expect(xml).toContain('<guid>https://london.js.org/blog/new/</guid>');
+  });
+
+  test('formats the date as RFC 822 at midnight UTC', () => {
+    const xml = rssItems([feedPost('a', '2026-11-23')], site);
+    expect(xml).toContain('<pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>');
+  });
+
+  test('includes the summary as the description', () => {
+    const xml = rssItems([feedPost('a', '2026-11-23')], site);
+    expect(xml).toContain('<description>About a.</description>');
+  });
+
+  test('leaves out drafts', () => {
+    const xml = rssItems(
+      [feedPost('a', '2026-01-01'), feedPost('b', '2026-01-02', 'article', { draft: true })],
+      site
+    );
+    expect(links(xml)).toEqual(['https://london.js.org/blog/a/']);
+  });
+
+  test('limits the feed to 20 items', () => {
+    const many = Array.from({ length: 25 }, (_, i) =>
+      feedPost(`p${i}`, `2026-01-${String(i + 1).padStart(2, '0')}`)
+    );
+    const xml = rssItems(many, site);
+    expect(xml.match(/<item>/g)).toHaveLength(20);
+    expect(links(xml)[0]).toBe('https://london.js.org/blog/p24/');
+  });
+
+  test('escapes ampersands and angle brackets', () => {
+    const xml = rssItems(
+      [
+        feedPost('a', '2026-01-01', 'article', {
+          title: 'Tea & <b>biscuits</b>',
+          summary: 'A > B',
+        }),
+      ],
+      site
+    );
+    expect(xml).toContain('<title>Tea &amp; &lt;b&gt;biscuits&lt;/b&gt;</title>');
+    expect(xml).toContain('<description>A &gt; B</description>');
+  });
+
+  test('uses the external address for a link post', () => {
+    const xml = rssItems(
+      [feedPost('a', '2026-01-01', 'link', { externalUrl: 'https://example.com/a?x=1&y=2' })],
+      site
+    );
+    expect(xml).toContain('<link>https://example.com/a?x=1&amp;y=2</link>');
+    expect(xml).toContain('<guid>https://example.com/a?x=1&amp;y=2</guid>');
+  });
+
+  test('returns an empty string for no posts', () => {
+    expect(rssItems([], site)).toBe('');
   });
 });
