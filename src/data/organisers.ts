@@ -18,9 +18,9 @@ export const organisers: Organiser[] = [
   },
   {
     name: 'Jordan Potts',
-    role: 'Head of Contract',
+    role: 'Head of Technology',
     company: 'Albany Growth',
-    linkedin: 'https://www.linkedin.com/in/jordan-potts-numi/',
+    linkedin: 'https://www.linkedin.com/in/jordan-potts-albany/',
     image: '/organisers/jordan.jpg',
   },
   {
