@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { format } from 'date-fns';
+import { formatInTimeZone } from 'date-fns-tz';
 import Sponsors from '../sponsors/Sponsors.astro';
 
 interface Props {
@@ -15,7 +15,9 @@ const hostedBy = host ? host.name : hosts.map((sponsor) => sponsor.name).join(',
 
 <article class="h-full rounded-xl bg-brand-surface p-6">
   <p class="kicker text-brand-yellow">
-    <time datetime={format(date, 'yyyy-MM-dd')}>{format(date, 'EEE d MMM yyyy')}</time>
+    <time datetime={formatInTimeZone(date, 'UTC', 'yyyy-MM-dd')}>
+      {formatInTimeZone(date, 'UTC', 'EEE d MMM yyyy')}
+    </time>
     &middot; {location.venue}
   </p>
   <h3 class="mt-2 text-2xl font-bold tracking-tight">
