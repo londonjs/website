@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { formatInTimeZone } from 'date-fns-tz';
 import Base from '../../layouts/Base.astro';
 import EventDetails from '../../components/events/EventDetails.astro';
 
@@ -12,10 +13,11 @@ export async function getStaticPaths() {
 }
 
 const { meetup } = Astro.props;
+const eventDate = formatInTimeZone(meetup.data.date, 'UTC', 'd MMMM yyyy');
 ---
 
 <Base
-  title={`${meetup.data.title} | London.js`}
+  title={`${meetup.data.title}, ${eventDate} | London.js`}
   description={meetup.data.description.markdown}
   flush
 >
