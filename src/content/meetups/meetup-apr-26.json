@@ -1,0 +1,92 @@
+{
+  "title": "London.js @ Motorway",
+  "date": "2026-04-30",
+  "startTime": "18:00",
+  "endTime": "20:30",
+  "location": {
+    "venue": "Motorway",
+    "address": "12 Wells Mews, London, W1T 3HE"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/314087777/",
+  "description": {
+    "markdown": "London.js on Thursday 30 April 2026, hosted by Motorway and sponsored by Omnea, with three talks."
+  },
+  "filename_convention": "meetup-apr-26",
+  "host": {
+    "name": "Motorway"
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Ed Cooper",
+        "role": "Senior Engineer, Omnea"
+      },
+      "title": "How to Tame Your AI Feature"
+    },
+    {
+      "speaker": {
+        "name": "Ryan Cormack",
+        "role": "Principal Engineer, Motorway"
+      },
+      "coSpeakers": [
+        {
+          "name": "Jamie Toloui",
+          "role": "Senior Back End Engineer, Motorway"
+        }
+      ],
+      "title": "APIs in the Fastlane - How Motorway are building new, and evolving existing APIs with a design first approach"
+    },
+    {
+      "speaker": {
+        "name": "Johannes Stein",
+        "role": "Head of Engineering & CTO"
+      },
+      "title": "What I've learned building a JavaScript engine with AI"
+    }
+  ],
+  "sponsors": [
+    {
+      "name": "Motorway",
+      "logo": "/sponsors/motorway.svg",
+      "url": "https://motorway.co.uk/"
+    },
+    {
+      "name": "Omnea",
+      "logo": "/sponsors/omnea.png",
+      "url": "https://www.omnea.co/"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    },
+    {
+      "name": "Jordan Potts",
+      "role": "Head of Technology, Albany Growth",
+      "linkedin": "https://www.linkedin.com/in/jordan-potts-albany/"
+    },
+    {
+      "name": "Will Laing",
+      "role": "Co-Founder, Plan:it",
+      "linkedin": "https://www.linkedin.com/in/willhlaing/"
+    }
+  ],
+  "refreshments": {
+    "description": "A variety of food & drink will be served. We will endeavour to cater for allergies & dietary requirements. This won't just be pizza & beer either...",
+    "markdown": true
+  },
+  "thingsToNote": {
+    "items": [
+      "A desire to explore JavaScript from different points of view is absolutely recommended",
+      "Feel free to bring your JS projects along",
+      "All engineering levels are welcome",
+      "Please RSVP to secure a place",
+      "Please ask plus 1's to sign up to the group & RSVP",
+      "Spaces are limited so techies get priority"
+    ],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}
