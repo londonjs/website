@@ -17,14 +17,14 @@
     {
       "speaker": {
         "name": "Craig Aspinall",
-        "role": "Product Engineer at PortSwigger"
+        "role": "Product Engineer, PortSwigger"
       },
       "title": "How Not to Get Hacked by Job Applicants"
     },
     {
       "speaker": {
         "name": "Paweł Bacza",
-        "role": "Senior Software Engineer at Zoopla"
+        "role": "Senior Software Engineer, Zoopla"
       },
       "title": "Let's build an Agent. How hard it could be?"
     }
@@ -39,7 +39,7 @@
   "organizers": [
     {
       "name": "James McLeod",
-      "role": "Open Source Lead @ NatWest Group",
+      "role": "Open Source Program Lead, NatWest Group",
       "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
     },
     {

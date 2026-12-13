@@ -17,21 +17,21 @@
     {
       "speaker": {
         "name": "Vahid Mohammadi",
-        "role": "Lead Frontend Engineer at Accurx"
+        "role": "Lead Frontend Engineer, Accurx"
       },
       "title": "Visualising and Enabling Code Migrations at Scale"
     },
     {
       "speaker": {
         "name": "Kyle Johnson",
-        "role": "Co-Founder at Flagsmith"
+        "role": "Co-Founder, Flagsmith"
       },
       "title": "Feature Flags: A Safety Net in the AI Era"
     },
     {
       "speaker": {
         "name": "Elena Calvo Carazo",
-        "role": "Software Engineer at TryHackMe"
+        "role": "Software Engineer, TryHackMe"
       },
       "title": "Models Gone Rogue: Securing AI Integrations"
     }
@@ -51,7 +51,7 @@
   "organizers": [
     {
       "name": "James McLeod",
-      "role": "Open Source Lead at NatWest Group",
+      "role": "Open Source Program Lead, NatWest Group",
       "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
     },
     {

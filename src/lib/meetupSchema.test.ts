@@ -15,7 +15,7 @@ const todaysShape = () => ({
   description: { markdown: 'Three talks on JavaScript in production.' },
   talks: [
     {
-      speaker: { name: 'Jane Doe', role: 'Senior Engineer at Example Corp' },
+      speaker: { name: 'Jane Doe', role: 'Senior Engineer, Example Corp' },
       title: 'Shipping TypeScript Without Fear',
     },
   ],
@@ -89,5 +89,70 @@ describe('meetupSchema', () => {
       talks: [{ ...event.talks[0], coSpeakers: [{ role: 'Engineer' }] }],
     });
     expect(result.success).toBe(false);
+  });
+
+  test('rejects a speaker role written as "Title at Employer"', () => {
+    const event = todaysShape();
+    const result = meetupSchema.safeParse({
+      ...event,
+      talks: [
+        {
+          ...event.talks[0],
+          speaker: { name: 'Jane Doe', role: 'Senior Engineer at Example Corp' },
+        },
+      ],
+    });
+    expect(result.success).toBe(false);
+  });
+
+  test('rejects an organiser role written as "Title @ Employer"', () => {
+    const result = meetupSchema.safeParse({
+      ...todaysShape(),
+      organizers: [
+        {
+          name: 'John Smith',
+          role: 'Organiser @ London.js',
+          linkedin: 'https://www.linkedin.com/in/example/',
+        },
+      ],
+    });
+    expect(result.success).toBe(false);
+  });
+
+  test('rejects a co-speaker role with a space at the end', () => {
+    const event = todaysShape();
+    const result = meetupSchema.safeParse({
+      ...event,
+      talks: [
+        {
+          ...event.talks[0],
+          coSpeakers: [{ name: 'Sam Roe', role: 'Engineer, Example Corp ' }],
+        },
+      ],
+    });
+    expect(result.success).toBe(false);
+  });
+
+  test('accepts a role that contains the word "of" and a comma', () => {
+    const event = todaysShape();
+    const result = meetupSchema.safeParse({
+      ...event,
+      talks: [
+        {
+          ...event.talks[0],
+          speaker: { name: 'Jane Doe', role: 'Member of Technical Staff, Example Corp' },
+        },
+      ],
+    });
+    expect(result.success).toBe(true);
+  });
+
+  test('accepts a talk whose speaker has no role', () => {
+    const event = todaysShape();
+    const result = meetupSchema.safeParse({
+      ...event,
+      talks: [{ ...event.talks[0], speaker: { name: 'Jane Doe' } }],
+    });
+    expect(result.success).toBe(true);
   });
 });

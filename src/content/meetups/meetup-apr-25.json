@@ -16,21 +16,21 @@
     {
       "speaker": {
         "name": "Sam Larsen-Disney",
-        "role": "Founder @ HackathonParty & Senior Design Engineer @ Clarify"
+        "role": "Founder, HackathonParty & Senior Design Engineer, Clarify"
       },
       "title": "From Chaos to Clicks: What HackathonParty taught us about productionising a side project"
     },
     {
       "speaker": {
         "name": "Shane Osbourne",
-        "role": "Senior Software Engineer at DuckDuckGo "
+        "role": "Senior Software Engineer, DuckDuckGo"
       },
       "title": "3 steps towards faster deployments"
     },
     {
       "speaker": {
         "name": "Craig Bates & Alex Kharlanovskyi",
-        "role": "Engineering at Checkatrade"
+        "role": "Engineering, Checkatrade"
       },
       "title": "Search Unchained: How Checkatrade Replaced Elasticsearch with a Custom, AI-Ready Stack"
     }
