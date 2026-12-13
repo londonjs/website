@@ -1,5 +1,12 @@
 import { z } from 'astro/zod';
 
+const roleString = z
+  .string()
+  .refine((value) => value === value.trim() && !/\s(at|@)\s/.test(value), {
+    message:
+      'Write a role as "Title, Employer", for example "Senior Engineer, Example Corp", with no space at either end.',
+  });
+
 export const meetupSchema = z.object({
   title: z.string(),
   date: z.string(),
@@ -31,14 +38,14 @@ export const meetupSchema = z.object({
     z.object({
       speaker: z.object({
         name: z.string(),
-        role: z.string().optional(),
+        role: roleString.optional(),
         photo: z.string().optional(),
       }),
       coSpeakers: z
         .array(
           z.object({
             name: z.string(),
-            role: z.string().optional(),
+            role: roleString.optional(),
             photo: z.string().optional(),
           })
         )
@@ -58,7 +65,7 @@ export const meetupSchema = z.object({
   organizers: z.array(
     z.object({
       name: z.string(),
-      role: z.string(),
+      role: roleString,
       linkedin: z.url(),
       website: z.url().optional(),
     })
