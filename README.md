@@ -11,7 +11,7 @@ The official website for the London.js Community. London.js is a community-drive
 Prerequisites:
 
 - Node.js 22 or later (set in `package.json`; CI also uses 22)
-- npm, which comes with Node.js
+- npm 11 or later. Node.js 22 ships an older npm; CI installs npm 11 before `npm ci`, so update yours with `npm install --global npm@11` if the lockfile looks out of date.
 - gitleaks, for pre-commit secret scanning (see [CONTRIBUTING.md](CONTRIBUTING.md))
 
 ```bash
@@ -63,7 +63,7 @@ npm run preview
 
 ## Project structure
 
-- `src/pages/`: one file per route (home, about, host, speak, code of conduct, 404) and the events pages
+- `src/pages/`: one file per route (home, about, host, speak, code of conduct, 404), the events pages, the blog pages (list, post, type pages and the feed at `src/pages/blog/rss.xml.ts`) and the sitemap (`src/pages/sitemap.xml.ts`)
 - `src/layouts/`: the page layout shared by every page
 - `src/components/`: Astro components, grouped by use
   - `about/`: cards for the about page
@@ -74,16 +74,18 @@ npm run preview
   - `layout/`: the header (with navigation and mobile menu) and the footer
   - `maps/`: the venue map
   - `sponsors/`: the sponsors section
-- `src/content/`: content collections; meetups live in `src/content/meetups/` as JSON
+- `src/content/`: content collections; meetups live in `src/content/meetups/` as JSON, and blog posts in `src/content/blog/` as Markdown
 - `src/data/`: organiser and statistics data
 - `src/lib/`: shared helpers, with their tests beside them
 - `src/styles/`: global CSS, including the Tailwind theme tokens
-- `src/templates/`: the meetup template
+- `src/templates/`: the meetup template and the blog post template
 - `src/types/`: TypeScript types
 - `src/utils/`: small utilities for Markdown and slugs
 - `src/test/`: test setup
 - `e2e/`: the Playwright accessibility test and its reporter
 - `public/fonts/`: the self-hosted fonts
+
+To add a blog post, see [Adding a blog post](CONTRIBUTING.md#adding-a-blog-post).
 
 ## How changes are checked
 
@@ -102,6 +104,7 @@ Run the same checks locally before you open a pull request. Build the site, then
 
 - Design mobile first. Utilities without a breakpoint prefix are the phone layout; add `sm:`, `md:` or `lg:` for larger screens.
 - Take colours from the theme tokens in `src/styles/global.css`: `brand-yellow`, `brand-ink`, `brand-ink-soft`, `brand-ink-mute`, `brand-paper`, `brand-cream`, `brand-surface`, `brand-mute-on-ink`, `brand-rule-on-ink` and `brand-rule-on-yellow`. Do not write hex values in components.
+- Two literals are allowed: the `theme-color` meta tag in `src/layouts/Base.astro`, which cannot read a CSS variable, and the white fill in `src/components/icons/LinkedIn.astro`. `brand-ink-mute` and `brand-paper` are reserved and not used yet.
 - Use the self-hosted fonts in `public/fonts/`: Inter Tight and JetBrains Mono. Do not load fonts from another site.
 - Keep one visible focus style. It is the `:focus-visible` rule in `src/styles/global.css`; do not override it per component.
 - Make links and buttons at least 44 px high. The components use `min-h-11`.
