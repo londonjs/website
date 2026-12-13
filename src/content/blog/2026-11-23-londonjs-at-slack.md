@@ -5,7 +5,7 @@ type: recap
 summary: Our last event of 2026, hosted by Slack at Salesforce Tower, with four talks on APIs, AI support, open source agents and Slack for communities.
 author:
   name: James McLeod
-  role: Open Source Program Lead
+  role: Open Source Program Lead, NatWest Group
   linkedin: https://www.linkedin.com/in/jamesmcleod/
 event: 2026-11-23-londonjs-slack
 draft: false
