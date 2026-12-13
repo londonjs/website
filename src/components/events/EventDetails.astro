@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { format } from 'date-fns';
+import { formatInTimeZone } from 'date-fns-tz';
 import Sponsors from '../sponsors/Sponsors.astro';
 import Container from '../common/Container.astro';
 import Button from '../common/Button.astro';
@@ -48,7 +48,9 @@ const refreshmentsHtml = refreshments.markdown
         <div>
           <dt class="sr-only">Date</dt>
           <dd>
-            <time datetime={format(date, 'yyyy-MM-dd')}>{format(date, 'EEEE d MMMM yyyy')}</time>
+            <time datetime={formatInTimeZone(date, 'UTC', 'yyyy-MM-dd')}>
+              {formatInTimeZone(date, 'UTC', 'EEEE d MMMM yyyy')}
+            </time>
           </dd>
         </div>
         <div>

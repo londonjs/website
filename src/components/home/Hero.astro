@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { format } from 'date-fns';
+import { formatInTimeZone } from 'date-fns-tz';
 import Container from '../common/Container.astro';
 import Arrow from '../icons/Arrow.astro';
 import { pickHeroEvents } from '@/lib/homeHero.ts';
@@ -9,7 +9,7 @@ const meetups = await getCollection('meetups');
 
 const { upcoming, lastEvent } = pickHeroEvents(meetups);
 
-const longDate = (date: Date) => format(date, 'EEEE d MMMM yyyy');
+const longDate = (date: Date) => formatInTimeZone(date, 'UTC', 'EEEE d MMMM yyyy');
 
 const upcomingHostedBy = upcoming
   ? upcoming.data.host
