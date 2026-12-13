@@ -7,7 +7,7 @@ Thank you for your interest in contributing to the London.js website! This docum
 ### Prerequisites
 
 - **Node.js 22** or later
-- **npm** (comes with Node.js)
+- **npm 11** or later (Node.js 22 ships an older one; CI uses npm 11)
 - **gitleaks** (for pre-commit secret scanning)
 
 ### Installing gitleaks
@@ -63,7 +63,7 @@ If you need to bypass hooks (not recommended), use `git commit --no-verify`.
 ### Adding a New Meetup
 
 1. Create a new JSON file in `src/content/meetups/`
-2. Name it `meetup-{month}-{year}.json` (e.g., `meetup-jan-26.json`)
+2. Name it `meetup-{month}-{year}.json` (e.g., `meetup-jan-26.json`) Use the three-letter month (`jan`, `feb`, `mar` and so on). Two existing files, `meetup-march-25.json` and `meetup-july-26.json`, use the full word; leave them as they are.
 3. Use the [template](src/templates/meetup.json) as a starting point
 
 ```bash
@@ -90,15 +90,15 @@ cp src/templates/meetup.json src/content/meetups/meetup-jan-26.json
   },
   "meetupUrl": "https://www.meetup.com/london-js/events/123456789/",
   "description": {
-    "markdown": "Three talks on JavaScript in production.\n\nDoors open at 18:30."
+    "markdown": "Three talks on JavaScript in production.\n\nDoors open at 18:00."
   },
   "talks": [
     {
       "speaker": {
         "name": "Jane Doe",
-        "role": "Senior Engineer at Example Corp"
+        "role": "Senior Engineer, Example Corp"
       },
-      "coSpeakers": [{ "name": "Sam Roe", "role": "Engineer at Example Corp" }],
+      "coSpeakers": [{ "name": "Sam Roe", "role": "Engineer, Example Corp" }],
       "title": "Shipping TypeScript Without Fear"
     }
   ],

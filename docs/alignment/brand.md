@@ -1,5 +1,7 @@
 # Brand and design alignment analysis
 
+**Status, December 2026.** This note records the plan made before the site was rebuilt. Sections 1 to 3 and 5 describe the site and the sibling repository as they were then and are kept as history. The values the site uses now are in `src/styles/global.css`, and section 4 below lists them.
+
 This document compares the colours, fonts and brand assets used on the
 website against the sibling slide deck repository, and proposes how the
 website could hold brand tokens so the two stay in sync.
@@ -195,24 +197,27 @@ recorded in 1.5 and measured in section 2 purely to satisfy the "record
 both" instruction for the one value that differs between `tokens.css`
 and `slides.jsx`; there is no website value to map it from.
 
-## 4. Proposed token holding (fenced, no source files changed)
+## 4. Token holding (as built)
 
 ```css
 @theme {
-  /* Core palette, named to mirror the sibling's tokens.css custom
-     properties so values and names can be kept in sync. */
   --color-brand-yellow: #ffd93d;
   --color-brand-ink: #161514;
   --color-brand-ink-soft: #3a3631;
   --color-brand-ink-mute: #7a726a;
   --color-brand-paper: #ffffff;
+  --color-brand-cream: #f2eee4;
+  --color-brand-surface: #232120;
+  --color-brand-mute-on-ink: #b8b0a6;
+  --color-brand-rule-on-ink: #f2eee433;
+  --color-brand-rule-on-yellow: #16151433;
 
-  /* Fonts, once the broken font-poppins/font-arial utilities are fixed
-     (see the QUICK WIN below). */
-  --font-brand-sans: 'Inter Tight', system-ui, sans-serif;
-  --font-brand-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 ```
+
+The plan proposed a display font, Fraunces. It was not adopted; the site uses Inter Tight and JetBrains Mono only.
 
 With this in place, the current `bg-[#f0db4e]`, `text-[#333333]` and
 similar bracketed-hex utilities across the components listed in 1.1
