@@ -20,3 +20,4 @@
 - [ ] I have run `npm test` and all tests pass
 - [ ] I have installed pre-commit hooks (`npm install` activates them)
 - [ ] If I used an AI tool, I've named it and what it did in the description (if this touches dependencies, lockfiles, `.github/`, build or CI config, or security, I've also stated that I reviewed and tested every change myself)
+- [ ] If this adds photos, I took them or have the photographer's agreement, they are published under CC BY 4.0, no one in them asked not to be photographed, and no attendee is named

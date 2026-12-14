@@ -1,9 +1,10 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { isBefore, parse } from 'date-fns';
 import { generateSlug } from './utils/slug';
 import { meetupSchema } from './lib/meetupSchema';
 import { blogSchema } from './lib/blog';
+import { photoFields } from './lib/photos';
 
 const meetups = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/meetups' }),
@@ -28,4 +29,13 @@ const blog = defineCollection({
   schema: blogSchema,
 });
 
-export const collections = { meetups, blog };
+const photos = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/photos' }),
+  schema: ({ image }) =>
+    photoFields.extend({
+      image: image(),
+      event: reference('meetups').optional(),
+    }),
+});
+
+export const collections = { meetups, blog, photos };

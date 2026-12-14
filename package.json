@@ -16,7 +16,8 @@
     "prepare": "husky",
     "lint": "eslint .",
     "format:check": "prettier --check .",
-    "lint:md": "markdownlint-cli2"
+    "lint:md": "markdownlint-cli2",
+    "photos:prepare": "node scripts/prepare-photos.mjs"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,astro}": [
@@ -68,6 +69,7 @@
     "markdownlint-cli2": "^0.24.2",
     "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
+    "sharp": "0.35.5",
     "typescript": "^6",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2"

@@ -37,15 +37,16 @@ Pre-commit hooks use gitleaks to prevent secrets from being committed. Install i
 
 ## Available Scripts
 
-| Command                | Description                    |
-| ---------------------- | ------------------------------ |
-| `npm run dev`          | Start development server       |
-| `npm run build`        | Build for production           |
-| `npm run preview`      | Preview production build       |
-| `npm test`             | Run tests                      |
-| `npm run lint`         | Run ESLint                     |
-| `npm run format:check` | Check formatting with Prettier |
-| `npm run lint:md`      | Lint markdown files            |
+| Command                  | Description                    |
+| ------------------------ | ------------------------------ |
+| `npm run dev`            | Start development server       |
+| `npm run build`          | Build for production           |
+| `npm run preview`        | Preview production build       |
+| `npm test`               | Run tests                      |
+| `npm run lint`           | Run ESLint                     |
+| `npm run format:check`   | Check formatting with Prettier |
+| `npm run lint:md`        | Lint markdown files            |
+| `npm run photos:prepare` | Prepare photos for the gallery |
 
 ## Pre-commit Hooks
 
@@ -140,6 +141,19 @@ All of the following fields are optional. `doorsTime` is a 24 hour `HH:mm` time 
 5. Open a pull request. Posts are added by pull request, like events, and the [AI-assisted contributions](#ai-assisted-contributions) rules apply, so say in the description if an AI tool helped.
 
 The Blog link appears in the site header only once at least one post is published.
+
+### Adding photos
+
+Photos are added by pull request from a branch, by everyone, maintainers included, so every photo passes the same checks.
+
+1. Only add photos you took yourself, or that the photographer has agreed to publish. Every photo is published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the site names the photographer on it.
+2. Leave out anyone who asked not to be photographed, and never name an attendee in the alt text or caption. Speakers and organisers may be named.
+3. Export your photos as JPEG or PNG. iPhones save HEIC by default: in Photos on a Mac, use File, Export, choose JPEG, and leave "Include location information" unticked.
+4. Create a branch, then run `npm run photos:prepare -- <folder with your photos> <set name>`. The set name is lower case with hyphens, for example `2026-11-slack`. The script turns each photo the right way up, resizes it to at most 2,400 pixels on its longest side and 600 kB, removes all metadata, including location, and saves it in `src/content/photos/<set name>/` with a data file of the same name.
+5. Fill in each data file: `alt` (5 to 200 characters describing the photo for someone who cannot see it), `photographer`, and, if you know it, `event` (the name of the meetup file without `.json`, for example `meetup-nov-26`). `caption` (up to 200 characters, plain text) and `taken` (`YYYY-MM-DD`) are optional. `licence` stays `CC-BY-4.0`.
+6. Run `npm test` and `npm run build`, then open a pull request. The tests refuse any photo that is not a JPEG, is too large, or still has metadata.
+
+Anyone who appears in a photo and wants it removed can ask through the London.js LinkedIn page or Meetup, and a maintainer removes it by pull request.
 
 ## Pull Request Process
 
