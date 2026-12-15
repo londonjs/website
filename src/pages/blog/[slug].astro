@@ -4,9 +4,15 @@ import Container from '@/components/common/Container.astro';
 import Button from '@/components/common/Button.astro';
 import { getCollection, render } from 'astro:content';
 import { formatPostDate, publishedPosts, typeLabel, unsafeBody } from '@/lib/blog';
+import PhotoStrip from '@/components/gallery/PhotoStrip.astro';
+import { eventLabel, photosForEvent, toGalleryPhoto } from '@/lib/photoGallery';
 
 export async function getStaticPaths() {
-  const [allPosts, meetups] = await Promise.all([getCollection('blog'), getCollection('meetups')]);
+  const [allPosts, meetups, photos] = await Promise.all([
+    getCollection('blog'),
+    getCollection('meetups'),
+    getCollection('photos'),
+  ]);
   const posts = publishedPosts(allPosts).filter((post) => post.data.type !== 'link');
 
   return posts.map((post) => {
@@ -21,6 +27,12 @@ export async function getStaticPaths() {
     if (event && !meetups.some((meetup) => meetup.data.slug === event)) {
       throw new Error(`${file}: the event "${event}" does not match any meetup.`);
     }
+    const missing = (post.data.photos ?? []).filter(
+      (id) => !photos.some((photo) => photo.id === id)
+    );
+    if (missing.length > 0) {
+      throw new Error(`${file}: these photos do not exist: ${missing.join(', ')}.`);
+    }
     return { params: { slug: post.id }, props: { post } };
   });
 }
@@ -28,6 +40,23 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { title, date, type, summary, author, cover, event } = post.data;
 const { Content } = await render(post);
+
+const [meetups, allPhotos] = await Promise.all([getCollection('meetups'), getCollection('photos')]);
+const meetup = meetups.find((m) => m.data.slug === event);
+const chosen = post.data.photos
+  ? post.data.photos
+      .map((id) => allPhotos.find((photo) => photo.id === id))
+      .filter((p) => p !== undefined)
+  : meetup
+    ? photosForEvent(allPhotos, meetup.id)
+    : [];
+const label = (entry: (typeof allPhotos)[number]) => {
+  const m = meetups.find((x) => x.id === entry.data.event?.id);
+  return m ? eventLabel(m) : undefined;
+};
+const stripPhotos = await Promise.all(
+  chosen.slice(0, 6).map((entry) => toGalleryPhoto(entry, label(entry)))
+);
 
 const linkClass =
   'inline-flex items-center min-h-11 font-semibold text-brand-yellow underline underline-offset-4';
@@ -98,4 +127,10 @@ const linkClass =
       </div>
     </Container>
   </section>
+  {stripPhotos.length > 0 && (
+    <PhotoStrip
+      photos={stripPhotos}
+      total={post.data.photos ? stripPhotos.length : chosen.length}
+    />
+  )}
 </Base>

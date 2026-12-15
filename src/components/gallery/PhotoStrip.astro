@@ -1,0 +1,39 @@
+---
+import type { GalleryPhoto } from '@/lib/photoGallery';
+import Container from '@/components/common/Container.astro';
+import PhotoTile from './PhotoTile.astro';
+import Lightbox from './Lightbox.astro';
+
+interface Props {
+  photos: GalleryPhoto[];
+  total: number;
+}
+
+const { photos, total } = Astro.props;
+const more = total > photos.length;
+---
+
+<section class="border-b border-brand-rule-on-ink" aria-labelledby="photos-title">
+  <Container>
+    <div class="py-10 md:py-14">
+      <p class="kicker text-brand-yellow">// photos</p>
+      <h2 id="photos-title" class="mt-2 text-3xl md:text-4xl font-bold tracking-tight">
+        Photos
+      </h2>
+      <ul class="photo-grid mt-6" data-lightbox>
+        {photos.map((photo) => (
+          <PhotoTile photo={photo} />
+        ))}
+      </ul>
+      <p class="mt-6">
+        <a
+          href="/gallery/"
+          class="inline-flex items-center min-h-11 underline underline-offset-4 hover:text-brand-yellow"
+        >
+          {more ? `See all ${total} photos in the gallery` : 'See more photos in the gallery'}
+        </a>
+      </p>
+    </div>
+  </Container>
+  <Lightbox />
+</section>

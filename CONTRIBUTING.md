@@ -136,7 +136,7 @@ All of the following fields are optional. `doorsTime` is a 24 hour `HH:mm` time 
 
 1. Copy the [template](src/templates/blog-post.md) to `src/content/blog/`
 2. Name the file `YYYY-MM-DD-short-title.md`, for example `2026-11-23-november-recap.md`. The file name without `.md` becomes the post's address, `/blog/<name>/`.
-3. Fill in the front matter: `title` (up to 100 characters), `date` (written as `YYYY-MM-DD`, without quotes), `type` (`recap`, `announcement`, `article` or `link`), `summary` (up to 200 characters), and `author` (`name`, and optionally `role` and `linkedin`). Optional fields are `cover` (`src` and `alt`), `event` (the slug of a meetup), and `draft`. A `link` post also needs `externalUrl`, starting `https://`, and no other type may have one.
+3. Fill in the front matter: `title` (up to 100 characters), `date` (written as `YYYY-MM-DD`, without quotes), `type` (`recap`, `announcement`, `article` or `link`), `summary` (up to 200 characters), and `author` (`name`, and optionally `role` and `linkedin`). Optional fields are `cover` (`src` and `alt`), `event` (the slug of a meetup), `photos` (up to 12 photo names, each a folder and file under `src/content/photos` without `.json`; the post shows up to 6 of them, or, without the list, up to 6 of its event's photos), and `draft`. A `link` post also needs `externalUrl`, starting `https://`, and no other type may have one.
 4. Write the body in Markdown, starting at `##` headings. Do not use raw HTML or a `#` heading: the build refuses both.
 5. Open a pull request. Posts are added by pull request, like events, and the [AI-assisted contributions](#ai-assisted-contributions) rules apply, so say in the description if an AI tool helped.
 

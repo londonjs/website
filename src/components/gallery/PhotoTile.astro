@@ -28,3 +28,47 @@ const ratio = photo.width / photo.height;
     />
   </a>
 </li>
+
+<style is:global>
+  .photo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+  }
+  .photo-grid::after {
+    content: '';
+    flex-grow: 999;
+  }
+  .photo-tile {
+    flex-grow: calc(var(--r) * 100);
+    flex-basis: calc(var(--r) * 9rem);
+    height: 9rem;
+    overflow: hidden;
+    border-radius: 0.25rem;
+  }
+  @media (min-width: 768px) {
+    .photo-tile {
+      flex-basis: calc(var(--r) * 13rem);
+      height: 13rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .photo-tile img {
+      animation: photo-in 400ms ease-out both;
+    }
+    .photo-tile a:hover img {
+      transform: scale(1.03);
+      transition: transform 200ms ease-out;
+    }
+  }
+  @keyframes photo-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+</style>

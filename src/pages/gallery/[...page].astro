@@ -6,6 +6,7 @@ import { getCollection } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import { PHOTOS_PER_PAGE } from '@/lib/photos';
 import { toGalleryPhoto } from '@/lib/photoGallery';
+import Lightbox from '@/components/gallery/Lightbox.astro';
 
 export const getStaticPaths = (async ({ paginate }) => {
   const meetups = await getCollection('meetups');
@@ -52,7 +53,7 @@ const title =
 
   <section aria-label="Photo gallery" class="py-8 md:py-12">
     <Container>
-      <ul id="gallery" class="photo-grid" data-total={page.total}>
+      <ul id="gallery" class="photo-grid" data-lightbox>
         {photos.map((photo) => (
           <PhotoTile photo={photo} />
         ))}
@@ -71,80 +72,12 @@ const title =
       )}
     </Container>
   </section>
+  <Lightbox />
 </Base>
 
-<style is:global>
-  .photo-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    list-style: none;
-    padding: 0;
-  }
-  .photo-grid::after {
-    content: '';
-    flex-grow: 999;
-  }
-  .photo-tile {
-    flex-grow: calc(var(--r) * 100);
-    flex-basis: calc(var(--r) * 9rem);
-    height: 9rem;
-    overflow: hidden;
-    border-radius: 0.25rem;
-  }
-  @media (min-width: 768px) {
-    .photo-tile {
-      flex-basis: calc(var(--r) * 13rem);
-      height: 13rem;
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .photo-tile img {
-      animation: photo-in 400ms ease-out both;
-    }
-    .photo-tile a:hover img {
-      transform: scale(1.03);
-      transition: transform 200ms ease-out;
-    }
-  }
-  @keyframes photo-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-</style>
-
 <script>
-  import PhotoSwipeLightbox from 'photoswipe/lightbox';
-  import 'photoswipe/style.css';
-
   const gallery = document.getElementById('gallery');
   if (gallery) {
-    const lightbox = new PhotoSwipeLightbox({
-      gallery: '#gallery',
-      children: 'a',
-      pswpModule: () => import('photoswipe'),
-      bgOpacity: 1,
-    });
-    lightbox.on('uiRegister', () => {
-      lightbox.pswp?.ui?.registerElement({
-        name: 'caption',
-        order: 9,
-        isButton: false,
-        appendTo: 'root',
-        onInit: (el, pswp) => {
-          el.className = 'pswp__custom-caption';
-          pswp.on('change', () => {
-            el.textContent = pswp.currSlide?.data.element?.getAttribute('data-caption') ?? '';
-          });
-        },
-      });
-    });
-    lightbox.init();
-
     const more = document.getElementById('show-more') as HTMLAnchorElement | null;
     const status = document.getElementById('gallery-status');
     more?.addEventListener('click', async (event) => {
@@ -170,18 +103,3 @@ const title =
     });
   }
 </script>
-
-<style is:global>
-  .pswp__custom-caption {
-    position: absolute;
-    left: 50%;
-    bottom: 1rem;
-    transform: translateX(-50%);
-    max-width: 90%;
-    padding: 0.5rem 0.75rem;
-    background: rgb(22 21 20 / 0.8);
-    color: #fff;
-    font-size: 0.9rem;
-    border-radius: 0.25rem;
-  }
-</style>
