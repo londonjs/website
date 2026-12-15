@@ -14,4 +14,5 @@ export const photoFields = z.object({
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .optional(),
+  cover: z.literal(true).optional(),
 });

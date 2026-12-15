@@ -1,7 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { formatInTimeZone } from 'date-fns-tz';
+import { getCollection } from 'astro:content';
 import Sponsors from '../sponsors/Sponsors.astro';
+import { cardThumb, photosForEvent } from '../../lib/photoGallery';
 
 interface Props {
   meetup: CollectionEntry<'meetups'>;
@@ -11,9 +13,22 @@ const { meetup } = Astro.props;
 const { title, date, location, talks, sponsors, host, description, slug } = meetup.data;
 const hosts = sponsors ?? [];
 const hostedBy = host ? host.name : hosts.map((sponsor) => sponsor.name).join(', ');
+const first = photosForEvent(await getCollection('photos'), meetup.id)[0];
+const thumb = first ? await cardThumb(first) : undefined;
 ---
 
 <article class="h-full rounded-xl bg-brand-surface p-6">
+  {thumb && (
+    <img
+      src={thumb.src}
+      srcset={thumb.srcSet}
+      sizes="(min-width: 1024px) 40vw, 90vw"
+      alt=""
+      loading="lazy"
+      decoding="async"
+      class="mb-4 aspect-video w-full rounded-lg object-cover"
+    />
+  )}
   <p class="kicker text-brand-yellow">
     <time datetime={formatInTimeZone(date, 'UTC', 'yyyy-MM-dd')}>
       {formatInTimeZone(date, 'UTC', 'EEE d MMM yyyy')}
