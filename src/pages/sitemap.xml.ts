@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { publishedPosts, typesInUse } from '../lib/blog';
+import { PHOTOS_PER_PAGE } from '../lib/photos';
 
 const pageFiles = Object.keys(import.meta.glob('./**/*.astro'));
 
@@ -21,6 +22,10 @@ export const GET: APIRoute = async ({ site }) => {
   }
 
   const meetups = await getCollection('meetups');
+  const photos = await getCollection('photos');
+  const galleryPaths = Array.from({ length: Math.ceil(photos.length / PHOTOS_PER_PAGE) }, (_, i) =>
+    i === 0 ? '/gallery/' : `/gallery/${i + 1}/`
+  );
   const allPosts = await getCollection('blog');
   const posts = publishedPosts(allPosts);
   const blogPaths = [
@@ -31,6 +36,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...staticPaths.filter((path) => path !== '/blog/' || posts.length > 0),
     ...meetups.map((meetup) => `/events/${meetup.data.slug}/`),
     ...blogPaths,
+    ...galleryPaths,
   ].sort();
 
   const entries = paths

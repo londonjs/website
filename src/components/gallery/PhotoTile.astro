@@ -1,0 +1,30 @@
+---
+import type { GalleryPhoto } from '@/lib/photoGallery';
+interface Props {
+  photo: GalleryPhoto;
+}
+const { photo } = Astro.props;
+const ratio = photo.width / photo.height;
+---
+
+<li class="photo-tile" style={`--r:${ratio.toFixed(4)};background:${photo.colour}`}>
+  <a
+    href={photo.full}
+    data-pswp-width={photo.width}
+    data-pswp-height={photo.height}
+    data-caption={[photo.event, photo.caption, photo.credit].filter(Boolean).join('. ')}
+    class="block h-full focus-visible:outline-4 focus-visible:outline-brand-yellow focus-visible:outline-offset-2"
+  >
+    <img
+      src={photo.thumb}
+      srcset={photo.thumbSet}
+      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 40vw, 60vw"
+      alt={photo.alt}
+      width={photo.width}
+      height={photo.height}
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover"
+    />
+  </a>
+</li>
