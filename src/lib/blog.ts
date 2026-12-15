@@ -42,6 +42,7 @@ export const blogSchema = z
       })
       .optional(),
     event: z.string().min(1).optional(),
+    photos: z.array(z.string().min(1)).min(1).max(12).optional(),
     draft: z.boolean().default(false),
   })
   .superRefine((data, ctx) => {

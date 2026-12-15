@@ -14,6 +14,10 @@ cover:
 externalUrl: https://example.com/only-for-link-posts
 # event is optional: the slug of a meetup
 event: meetup-slug-optional
+# photos is optional: up to 12 photo names, each a folder and file under src/content/photos without .json
+# without it, a post with an event shows that event's photos
+photos:
+  - meetup-nov-26/meetup-nov-26-09
 draft: false
 ---
 

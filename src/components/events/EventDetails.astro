@@ -117,6 +117,8 @@ const refreshmentsHtml = refreshments.markdown
   </EventSection>
 )}
 
+<slot name="photos" />
+
 <EventSection id="venue-title" title="Venue">
   <p class="text-lg font-semibold">{location.venue}</p>
   <p class="mb-6 text-brand-mute-on-ink">{location.address}</p>

@@ -46,3 +46,24 @@ export async function toGalleryPhoto(
     colour: await dominant(entry),
   };
 }
+
+/** Photos whose data file names this meetup, in file-name order. */
+export function photosForEvent(
+  photos: CollectionEntry<'photos'>[],
+  meetupId: string
+): CollectionEntry<'photos'>[] {
+  return photos
+    .filter((photo) => photo.data.event?.id === meetupId)
+    .sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/** Event name and date as the lightbox shows it. */
+export function eventLabel(meetup: CollectionEntry<'meetups'>): string {
+  const date = meetup.data.date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Europe/London',
+  });
+  return `${meetup.data.title}, ${date}`;
+}
