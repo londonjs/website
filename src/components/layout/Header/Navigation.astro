@@ -12,6 +12,7 @@ interface Props {
 const { class: className } = Astro.props;
 
 const hasPosts = publishedPosts(await getCollection('blog')).length > 0;
+const hasPhotos = (await getCollection('photos')).length > 0;
 
 const linkClass =
   'nav-link inline-flex items-center min-h-11 font-semibold text-lg underline-offset-8 decoration-2 hover:underline aria-[current=page]:underline';
@@ -26,6 +27,11 @@ const iconClass = 'inline-flex items-center justify-center min-h-11 min-w-11 rou
     {hasPosts && (
       <a href="/blog/" class={linkClass}>
         Blog
+      </a>
+    )}
+    {hasPhotos && (
+      <a href="/gallery/" class={linkClass}>
+        Gallery
       </a>
     )}
     <a href="/speak/" class={linkClass}>

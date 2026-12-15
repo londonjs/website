@@ -44,6 +44,7 @@
     "date-fns": "^4.4.0",
     "date-fns-tz": "^3.2.0",
     "node-html-parser": "^9.0.10",
+    "photoswipe": "5.4.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rehype-stringify": "^10.0.1",

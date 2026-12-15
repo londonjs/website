@@ -5,6 +5,7 @@ import { publishedPosts } from '@/lib/blog';
 
 const currentYear = new Date().getFullYear();
 const hasPosts = publishedPosts(await getCollection('blog')).length > 0;
+const hasPhotos = (await getCollection('photos')).length > 0;
 
 const linkClass =
   'inline-flex items-center min-h-11 underline underline-offset-4 decoration-brand-rule-on-ink hover:decoration-brand-yellow';
@@ -26,6 +27,13 @@ const newTab = { target: '_blank', rel: 'noopener noreferrer' };
             <li>
               <a href="/blog/" class={linkClass}>
                 Blog
+              </a>
+            </li>
+          )}
+          {hasPhotos && (
+            <li>
+              <a href="/gallery/" class={linkClass}>
+                Gallery
               </a>
             </li>
           )}

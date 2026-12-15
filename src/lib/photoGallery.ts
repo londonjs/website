@@ -1,0 +1,48 @@
+import path from 'node:path';
+import sharp from 'sharp';
+import { getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+export interface GalleryPhoto {
+  id: string;
+  alt: string;
+  credit: string;
+  caption?: string;
+  event?: string;
+  thumb: string;
+  thumbSet: string;
+  full: string;
+  width: number;
+  height: number;
+  colour: string;
+}
+
+/** Dominant colour of the photo, shown as the tile background while the thumbnail loads. */
+async function dominant(entry: CollectionEntry<'photos'>): Promise<string> {
+  const file = path.resolve(String(entry.filePath).replace(/\.json$/, '.jpg'));
+  const { dominant: d } = await sharp(file).stats();
+  return `rgb(${d.r} ${d.g} ${d.b})`;
+}
+
+export async function toGalleryPhoto(
+  entry: CollectionEntry<'photos'>,
+  event?: string
+): Promise<GalleryPhoto> {
+  const src = entry.data.image;
+  const thumb = await getImage({ src, widths: [400, 800], format: 'webp', quality: 70 });
+  const fallback = await getImage({ src, width: 800, format: 'webp', quality: 70 });
+  const full = await getImage({ src, format: 'webp', quality: 80 });
+  return {
+    id: entry.id,
+    alt: entry.data.alt,
+    caption: entry.data.caption,
+    event,
+    credit: `Photo: ${entry.data.photographer}, CC BY 4.0`,
+    thumb: fallback.src,
+    thumbSet: thumb.srcSet.attribute,
+    full: full.src,
+    width: src.width,
+    height: src.height,
+    colour: await dominant(entry),
+  };
+}
