@@ -47,14 +47,17 @@ export async function toGalleryPhoto(
   };
 }
 
-/** Photos whose data file names this meetup, in file-name order. */
+/** Photos whose data file names this meetup: the event's cover photo first, then file-name order. */
 export function photosForEvent(
   photos: CollectionEntry<'photos'>[],
   meetupId: string
 ): CollectionEntry<'photos'>[] {
   return photos
     .filter((photo) => photo.data.event?.id === meetupId)
-    .sort((a, b) => a.id.localeCompare(b.id));
+    .sort(
+      (a, b) =>
+        Number(b.data.cover === true) - Number(a.data.cover === true) || a.id.localeCompare(b.id)
+    );
 }
 
 /** Event name and date as the lightbox shows it. */
@@ -66,4 +69,14 @@ export function eventLabel(meetup: CollectionEntry<'meetups'>): string {
     timeZone: 'Europe/London',
   });
   return `${meetup.data.title}, ${date}`;
+}
+
+/** A decorative thumbnail for a card: WebP at 400 and 800 px. */
+export async function cardThumb(
+  entry: CollectionEntry<'photos'>
+): Promise<{ src: string; srcSet: string }> {
+  const src = entry.data.image;
+  const set = await getImage({ src, widths: [400, 800], format: 'webp', quality: 70 });
+  const fallback = await getImage({ src, width: 800, format: 'webp', quality: 70 });
+  return { src: fallback.src, srcSet: set.srcSet.attribute };
 }

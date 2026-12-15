@@ -27,6 +27,13 @@ describe('photos', () => {
       .filter((e) => e !== undefined && !fs.existsSync(`src/content/meetups/${e}.json`));
     expect(unknown).toEqual([]);
   });
+  it('marks at most one cover photo per event, and only on photos with an event', () => {
+    const data = jsons.map((f) => JSON.parse(fs.readFileSync(f, 'utf8')));
+    const covers = data.filter((d) => d.cover === true);
+    expect(covers.filter((d) => d.event === undefined)).toEqual([]);
+    const events = covers.map((d) => d.event);
+    expect(events.length).toBe(new Set(events).size);
+  });
   it.each(jpgs)('%s is a JPEG within the size limits with no metadata', async (f) => {
     expect(fs.statSync(f).size).toBeLessThanOrEqual(MAX_PHOTO_BYTES);
     const m = await sharp(f).metadata();
