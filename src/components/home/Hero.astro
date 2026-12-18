@@ -34,6 +34,20 @@ const secondaryButton =
         London.js
       </h1>
       <p class="mt-4 text-xl md:text-2xl font-medium">Learn, Share, Use JavaScript.</p>
+      <p class="mt-4 text-lg max-w-prose">
+        In-person evenings of JavaScript talks in London, several times a year. All levels are
+        welcome.
+      </p>
+      <p class="mt-2 text-lg max-w-prose">
+        First time?
+        <a
+          href="/about/"
+          class="inline-flex items-center min-h-11 font-semibold underline underline-offset-4"
+        >
+          Read what to expect
+        </a>
+        .
+      </p>
 
       {upcoming ? (
         <div class="mt-8 pt-6 border-t border-brand-rule-on-yellow grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
@@ -80,7 +94,9 @@ const secondaryButton =
         </div>
       ) : (
         <div class="mt-8 pt-6 border-t border-brand-rule-on-yellow grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-          <p class="text-lg max-w-prose">Join our Meetup group to hear about our next event.</p>
+          <p class="text-lg max-w-prose">
+            New events are announced on Meetup. Join our group to see them.
+          </p>
           <div class="flex flex-col gap-3 sm:flex-row md:flex-col">
             <a
               href="https://www.meetup.com/london-js"
@@ -93,7 +109,7 @@ const secondaryButton =
               <span class="sr-only"> (opens in a new tab)</span>
             </a>
             <a href="/events" class={secondaryButton}>
-              Past events
+              See past events
             </a>
           </div>
         </div>
