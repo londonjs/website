@@ -10,18 +10,18 @@ interface Props {
 
 const {
   variant = 'default',
-  padding = 'p-8 md:p-12',
-  shadow = 'shadow-[4px_4px_0_#333333]',
-  border = 'border-4 border-[#333333]',
-  rounded = 'rounded-3xl',
+  padding = 'p-6 md:p-8',
+  shadow = '',
+  border = '',
+  rounded = 'rounded-xl',
   class: className,
 } = Astro.props;
 
-const variantClass = variant === 'primary' ? 'border-brand-yellow' : '';
+const variantClass = variant === 'primary' ? 'border-2 border-brand-yellow' : '';
 ---
 
 <div
-  class={`bg-white ${border} ${rounded} ${shadow} ${padding} ${variantClass} ${className || ''}`}
+  class={`bg-brand-surface text-brand-cream ${border} ${rounded} ${shadow} ${padding} ${variantClass} ${className || ''}`}
 >
   <slot />
 </div>

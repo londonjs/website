@@ -1,0 +1,45 @@
+---
+import Container from '../common/Container.astro';
+import { organisers } from '@/data/organisers';
+---
+
+<section aria-labelledby="organisers-title">
+  <Container>
+    <div class="py-10 md:py-14">
+      <p class="kicker text-brand-yellow">// organisers</p>
+      <h2 id="organisers-title" class="mt-2 text-3xl md:text-4xl font-bold tracking-tight">
+        Meet the organisers
+      </h2>
+      <ul class="mt-6 grid gap-4 md:grid-cols-3">
+        {organisers.map((organiser) => (
+          <li class="flex items-center gap-4 rounded-xl bg-brand-surface p-5">
+            <img
+              src={organiser.image}
+              alt=""
+              width="64"
+              height="64"
+              loading="lazy"
+              decoding="async"
+              class="h-16 w-16 shrink-0 rounded-full object-cover"
+            />
+            <div class="min-w-0">
+              <p class="text-lg font-semibold leading-snug">{organiser.name}</p>
+              <p class="text-brand-mute-on-ink">
+                {organiser.role}, {organiser.company}
+              </p>
+              <a
+                href={organiser.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
+              >
+                LinkedIn
+                <span class="sr-only"> profile of {organiser.name} (opens in a new tab)</span>
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Container>
+</section>

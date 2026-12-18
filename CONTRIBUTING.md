@@ -7,7 +7,7 @@ Thank you for your interest in contributing to the London.js website! This docum
 ### Prerequisites
 
 - **Node.js 22** or later
-- **npm** (comes with Node.js)
+- **npm 11** or later (Node.js 22 ships an older one; CI uses npm 11)
 - **gitleaks** (for pre-commit secret scanning)
 
 ### Installing gitleaks
@@ -37,15 +37,16 @@ Pre-commit hooks use gitleaks to prevent secrets from being committed. Install i
 
 ## Available Scripts
 
-| Command                | Description                    |
-| ---------------------- | ------------------------------ |
-| `npm run dev`          | Start development server       |
-| `npm run build`        | Build for production           |
-| `npm run preview`      | Preview production build       |
-| `npm test`             | Run tests                      |
-| `npm run lint`         | Run ESLint                     |
-| `npm run format:check` | Check formatting with Prettier |
-| `npm run lint:md`      | Lint markdown files            |
+| Command                  | Description                    |
+| ------------------------ | ------------------------------ |
+| `npm run dev`            | Start development server       |
+| `npm run build`          | Build for production           |
+| `npm run preview`        | Preview production build       |
+| `npm test`               | Run tests                      |
+| `npm run lint`           | Run ESLint                     |
+| `npm run format:check`   | Check formatting with Prettier |
+| `npm run lint:md`        | Lint markdown files            |
+| `npm run photos:prepare` | Prepare photos for the gallery |
 
 ## Pre-commit Hooks
 
@@ -63,7 +64,7 @@ If you need to bypass hooks (not recommended), use `git commit --no-verify`.
 ### Adding a New Meetup
 
 1. Create a new JSON file in `src/content/meetups/`
-2. Name it `meetup-{month}-{year}.json` (e.g., `meetup-jan-26.json`)
+2. Name it `meetup-{month}-{year}.json` (e.g., `meetup-jan-26.json`) Use the three-letter month (`jan`, `feb`, `mar` and so on). Two existing files, `meetup-march-25.json` and `meetup-july-26.json`, use the full word; leave them as they are.
 3. Use the [template](src/templates/meetup.json) as a starting point
 
 ```bash
@@ -78,6 +79,11 @@ cp src/templates/meetup.json src/content/meetups/meetup-jan-26.json
   "date": "2026-01-28",
   "startTime": "18:30",
   "endTime": "20:30",
+  "doorsTime": "18:00",
+  "host": {
+    "name": "Example Corp",
+    "url": "https://www.example.com/"
+  },
   "location": {
     "venue": "Example Corp",
     "address": "1 Example Street, London, EC1A 1AA",
@@ -85,14 +91,15 @@ cp src/templates/meetup.json src/content/meetups/meetup-jan-26.json
   },
   "meetupUrl": "https://www.meetup.com/london-js/events/123456789/",
   "description": {
-    "markdown": "Three talks on JavaScript in production.\n\nDoors open at 18:30."
+    "markdown": "Three talks on JavaScript in production.\n\nDoors open at 18:00."
   },
   "talks": [
     {
       "speaker": {
         "name": "Jane Doe",
-        "role": "Senior Engineer at Example Corp"
+        "role": "Senior Engineer, Example Corp"
       },
+      "coSpeakers": [{ "name": "Sam Roe", "role": "Engineer, Example Corp" }],
       "title": "Shipping TypeScript Without Fear"
     }
   ],
@@ -122,6 +129,31 @@ cp src/templates/meetup.json src/content/meetups/meetup-jan-26.json
   "codeOfConductUrl": "https://confcodeofconduct.com"
 }
 ```
+
+All of the following fields are optional. `doorsTime` is a 24 hour `HH:mm` time and shows as "Doors 18:00". `host` names who hosts the event and replaces the sponsor names after "Hosted by". `coSpeakers` lists further people giving a talk and shows after the speaker. `speaker.photo`, each co-speaker `photo` and `host.logo` are stored but not shown yet, because we need permission from the people and companies concerned first.
+
+### Adding a blog post
+
+1. Copy the [template](src/templates/blog-post.md) to `src/content/blog/`
+2. Name the file `YYYY-MM-DD-short-title.md`, for example `2026-11-23-november-recap.md`. The file name without `.md` becomes the post's address, `/blog/<name>/`.
+3. Fill in the front matter: `title` (up to 100 characters), `date` (written as `YYYY-MM-DD`, without quotes), `type` (`recap`, `announcement`, `article` or `link`), `summary` (up to 200 characters), and `author` (`name`, and optionally `role` and `linkedin`). Optional fields are `cover` (`src` and `alt`), `event` (the slug of a meetup), `photos` (up to 12 photo names, each a folder and file under `src/content/photos` without `.json`; the post shows up to 6 of them, or, without the list, up to 6 of its event's photos), and `draft`. A `link` post also needs `externalUrl`, starting `https://`, and no other type may have one.
+4. Write the body in Markdown, starting at `##` headings. Do not use raw HTML or a `#` heading: the build refuses both.
+5. Open a pull request. Posts are added by pull request, like events, and the [AI-assisted contributions](#ai-assisted-contributions) rules apply, so say in the description if an AI tool helped.
+
+The Blog link appears in the site header only once at least one post is published.
+
+### Adding photos
+
+Photos are added by pull request from a branch, by everyone, maintainers included, so every photo passes the same checks.
+
+1. Only add photos you took yourself, or that the photographer has agreed to publish. Every photo is published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the site names the photographer on it.
+2. Leave out anyone who asked not to be photographed, and never name an attendee in the alt text or caption. Speakers and organisers may be named.
+3. Export your photos as JPEG or PNG. iPhones save HEIC by default: in Photos on a Mac, use File, Export, choose JPEG, and leave "Include location information" unticked.
+4. Create a branch, then run `npm run photos:prepare -- <folder with your photos> <set name>`. The set name is lower case with hyphens, for example `2026-11-slack`. The script turns each photo the right way up, resizes it to at most 2,400 pixels on its longest side and 600 kB, removes all metadata, including location, and saves it in `src/content/photos/<set name>/` with a data file of the same name.
+5. Fill in each data file: `alt` (5 to 200 characters describing the photo for someone who cannot see it), `photographer`, and, if you know it, `event` (the name of the meetup file without `.json`, for example `meetup-nov-26`). `caption` (up to 200 characters, plain text) and `taken` (`YYYY-MM-DD`) are optional. Add `"cover": true` to one photo per event to make it the photo shown first on the event page and on event and blog cards; without it, the first photo by file name is used. `licence` stays `CC-BY-4.0`.
+6. Run `npm test` and `npm run build`, then open a pull request. The tests refuse any photo that is not a JPEG, is too large, or still has metadata.
+
+Anyone who appears in a photo and wants it removed can ask through the London.js LinkedIn page or Meetup, and a maintainer removes it by pull request.
 
 ## Pull Request Process
 

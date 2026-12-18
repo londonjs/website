@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Container from '../common/Container.astro';
+import PostCard from '../blog/PostCard.astro';
+import { publishedPosts } from '@/lib/blog';
+
+const posts = publishedPosts(await getCollection('blog')).slice(0, 3);
+---
+
+{posts.length > 0 && (
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="latest-posts-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <p class="kicker text-brand-yellow">// from_the_blog</p>
+        <h2 id="latest-posts-title" class="mt-2 text-3xl md:text-4xl font-bold tracking-tight">
+          From the blog
+        </h2>
+        <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {posts.map((post) => (
+            <PostCard post={post} headingLevel={3} />
+          ))}
+        </div>
+        <p class="mt-6">
+          <a
+            href="/blog/"
+            class="inline-flex items-center min-h-11 underline underline-offset-4 hover:text-brand-yellow"
+          >
+            All posts
+          </a>
+        </p>
+      </div>
+    </Container>
+  </section>
+)}

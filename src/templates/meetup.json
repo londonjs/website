@@ -3,6 +3,11 @@
   "date": "YYYY-MM-DD",
   "startTime": "HH:MM",
   "endTime": "HH:MM",
+  "doorsTime": "HH:MM (optional, when doors open)",
+  "host": {
+    "name": "Host Name (optional)",
+    "url": "Host website URL (optional)"
+  },
   "location": {
     "venue": "Venue Name",
     "address": "Full Address",

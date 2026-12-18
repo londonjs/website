@@ -17,10 +17,24 @@ export interface Sponsor {
 export interface Speaker {
   name: string;
   role?: string;
+  photo?: string;
+}
+
+export interface CoSpeaker {
+  name: string;
+  role?: string;
+  photo?: string;
+}
+
+export interface Host {
+  name: string;
+  logo?: string;
+  url?: string;
 }
 
 export interface Talk {
   speaker: Speaker;
+  coSpeakers?: CoSpeaker[];
   title: string;
 }
 
@@ -35,6 +49,8 @@ export interface Meetup {
   date: Date;
   startTime: string;
   endTime: string;
+  doorsTime?: string;
+  host?: Host;
   location: Location;
   meetupUrl: string;
   description: {

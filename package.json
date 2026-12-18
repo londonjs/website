@@ -12,10 +12,12 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",
+    "test:a11y": "playwright test",
     "prepare": "husky",
     "lint": "eslint .",
     "format:check": "prettier --check .",
-    "lint:md": "markdownlint-cli2"
+    "lint:md": "markdownlint-cli2",
+    "photos:prepare": "node scripts/prepare-photos.mjs"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,astro}": [
@@ -42,6 +44,7 @@
     "date-fns": "^4.4.0",
     "date-fns-tz": "^3.2.0",
     "node-html-parser": "^9.0.10",
+    "photoswipe": "5.4.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rehype-stringify": "^10.0.1",
@@ -52,7 +55,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/typography": "^0.5.20",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
@@ -65,9 +70,9 @@
     "markdownlint-cli2": "^0.24.2",
     "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
+    "sharp": "0.35.5",
     "typescript": "^6",
     "typescript-eslint": "^8.74.0",
-    "vi": "^1.0.0",
     "vitest": "^5.1.2"
   },
   "allowScripts": {

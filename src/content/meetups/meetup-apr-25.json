@@ -16,21 +16,21 @@
     {
       "speaker": {
         "name": "Sam Larsen-Disney",
-        "role": "Founder @ HackathonParty & Senior Design Engineer @ Clarify"
+        "role": "Founder, HackathonParty & Senior Design Engineer, Clarify"
       },
       "title": "From Chaos to Clicks: What HackathonParty taught us about productionising a side project"
     },
     {
       "speaker": {
         "name": "Shane Osbourne",
-        "role": "Senior Software Engineer at DuckDuckGo "
+        "role": "Senior Software Engineer, DuckDuckGo"
       },
       "title": "3 steps towards faster deployments"
     },
     {
       "speaker": {
         "name": "Craig Bates & Alex Kharlanovskyi",
-        "role": "Engineering at Checkatrade"
+        "role": "Engineering, Checkatrade"
       },
       "title": "Search Unchained: How Checkatrade Replaced Elasticsearch with a Custom, AI-Ready Stack"
     }
@@ -50,8 +50,8 @@
     },
     {
       "name": "Jordan Potts",
-      "role": "Head of Contract, Albany Growth",
-      "linkedin": "https://www.linkedin.com/in/jordan-potts-numi/"
+      "role": "Head of Technology, Albany Growth",
+      "linkedin": "https://www.linkedin.com/in/jordan-potts-albany/"
     },
     {
       "name": "Will Laing",
@@ -61,17 +61,17 @@
     }
   ],
   "refreshments": {
-    "description": "A variety of food & drink will be served. We will endeavour to cater for allergies & dietary requirements. This won't just be pizza & beer either...",
+    "description": "There will be a range of food and drink. We will do our best to cater for allergies and dietary needs.",
     "markdown": true
   },
   "thingsToNote": {
     "items": [
-      "A desire to explore JavaScript from different points of view is absolutely recommended",
-      "Feel free to bring your JS projects along",
-      "All engineering levels are welcome",
-      "Please RSVP to secure a place",
-      "Please ask plus 1's to sign up to the group & RSVP",
-      "Spaces are limited so techies get priority"
+      "Come curious. Different points of view on JavaScript are welcome.",
+      "Bring your JavaScript projects along if you like.",
+      "All levels are welcome.",
+      "Please RSVP on Meetup. Places are limited and go to the first to register.",
+      "Bringing someone? Ask them to join the Meetup group and RSVP too.",
+      "London.js is for everyone, whatever your background or experience."
     ],
     "markdown": false
   },

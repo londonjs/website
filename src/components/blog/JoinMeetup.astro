@@ -1,0 +1,26 @@
+---
+import Button from '@/components/common/Button.astro';
+import Container from '@/components/common/Container.astro';
+---
+
+<section aria-labelledby="join-meetup-title">
+  <Container>
+    <div class="py-10 md:py-14">
+      <div class="rounded-xl bg-brand-surface p-6 md:p-8">
+        <h2 id="join-meetup-title" class="text-2xl md:text-3xl font-bold tracking-tight">
+          Come to the next one
+        </h2>
+        <p class="mt-2 max-w-prose text-brand-mute-on-ink">
+          Join our Meetup group to hear about our next event.
+        </p>
+        <Button
+          href="https://www.meetup.com/london-js"
+          external
+          class="mt-4 focus-visible:outline-brand-cream"
+        >
+          Join on Meetup
+        </Button>
+      </div>
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,136 @@
+---
+import Base from '@/layouts/Base.astro';
+import Container from '@/components/common/Container.astro';
+import Button from '@/components/common/Button.astro';
+import { getCollection, render } from 'astro:content';
+import { formatPostDate, publishedPosts, typeLabel, unsafeBody } from '@/lib/blog';
+import PhotoStrip from '@/components/gallery/PhotoStrip.astro';
+import { eventLabel, photosForEvent, toGalleryPhoto } from '@/lib/photoGallery';
+
+export async function getStaticPaths() {
+  const [allPosts, meetups, photos] = await Promise.all([
+    getCollection('blog'),
+    getCollection('meetups'),
+    getCollection('photos'),
+  ]);
+  const posts = publishedPosts(allPosts).filter((post) => post.data.type !== 'link');
+
+  return posts.map((post) => {
+    const file = post.filePath ?? post.id;
+    const unsafe = unsafeBody(post.body ?? '');
+    if (unsafe.length > 0) {
+      throw new Error(
+        `${file}: the body has content that is not allowed (${unsafe.map((match) => JSON.stringify(match.trim())).join(', ')}). Use Markdown only, starting at ## headings.`
+      );
+    }
+    const { event } = post.data;
+    if (event && !meetups.some((meetup) => meetup.data.slug === event)) {
+      throw new Error(`${file}: the event "${event}" does not match any meetup.`);
+    }
+    const missing = (post.data.photos ?? []).filter(
+      (id) => !photos.some((photo) => photo.id === id)
+    );
+    if (missing.length > 0) {
+      throw new Error(`${file}: these photos do not exist: ${missing.join(', ')}.`);
+    }
+    return { params: { slug: post.id }, props: { post } };
+  });
+}
+
+const { post } = Astro.props;
+const { title, date, type, summary, author, cover, event } = post.data;
+const { Content } = await render(post);
+
+const [meetups, allPhotos] = await Promise.all([getCollection('meetups'), getCollection('photos')]);
+const meetup = meetups.find((m) => m.data.slug === event);
+const chosen = post.data.photos
+  ? post.data.photos
+      .map((id) => allPhotos.find((photo) => photo.id === id))
+      .filter((p) => p !== undefined)
+  : meetup
+    ? photosForEvent(allPhotos, meetup.id)
+    : [];
+const label = (entry: (typeof allPhotos)[number]) => {
+  const m = meetups.find((x) => x.id === entry.data.event?.id);
+  return m ? eventLabel(m) : undefined;
+};
+const stripPhotos = await Promise.all(
+  chosen.slice(0, 6).map((entry) => toGalleryPhoto(entry, label(entry)))
+);
+
+const linkClass =
+  'inline-flex items-center min-h-11 font-semibold text-brand-yellow underline underline-offset-4';
+---
+
+<Base title={`${title} | London.js`} description={summary} flush>
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="post-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <p class="kicker text-brand-yellow">
+          <time datetime={date}>{formatPostDate(date)}</time> &middot; {typeLabel(type)}
+        </p>
+        <h1 id="post-title" class="mt-2 max-w-3xl text-4xl md:text-5xl font-bold tracking-tight">
+          {title}
+        </h1>
+        <p class="mt-4 text-brand-mute-on-ink">
+          By {author.name}
+          {author.role && <span>, {author.role}</span>}
+        </p>
+        {author.linkedin && (
+          <a href={author.linkedin} target="_blank" rel="noopener noreferrer" class={linkClass}>
+            LinkedIn
+            <span class="sr-only"> profile of {author.name} (opens in a new tab)</span>
+          </a>
+        )}
+        {cover && (
+          <img
+            src={cover.src}
+            alt={cover.alt}
+            loading="lazy"
+            decoding="async"
+            class="mt-6 w-full max-w-3xl rounded-lg"
+          />
+        )}
+      </div>
+    </Container>
+  </section>
+
+  <section aria-label="The post">
+    <Container>
+      <div class="grid gap-6 py-10 md:py-14 lg:grid-cols-3 lg:items-start">
+        <div class="lg:col-span-2 rounded-xl bg-brand-cream text-brand-ink break-words p-6 md:p-10 prose md:prose-lg max-w-none prose-headings:text-brand-ink prose-p:text-brand-ink prose-strong:text-brand-ink prose-a:text-brand-ink prose-a:underline prose-a:underline-offset-4 marker:text-brand-ink-soft">
+          <Content />
+        </div>
+        <div class="rounded-xl bg-brand-surface p-6 md:p-8">
+          <h2 class="text-2xl font-bold tracking-tight">Come to the next one</h2>
+          <p class="mt-2 text-brand-mute-on-ink">
+            Join our Meetup group to hear about our next event.
+          </p>
+          <Button
+            href="https://www.meetup.com/london-js"
+            external
+            class="mt-4 focus-visible:outline-brand-cream"
+          >
+            Join on Meetup
+          </Button>
+          <div class="mt-6 flex flex-col items-start border-t border-brand-rule-on-ink pt-4">
+            {event && (
+              <a href={`/events/${event}/`} class={linkClass}>
+                See the event page
+              </a>
+            )}
+            <a href="/blog/" class={linkClass}>
+              All posts
+            </a>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+  {stripPhotos.length > 0 && (
+    <PhotoStrip
+      photos={stripPhotos}
+      total={post.data.photos ? stripPhotos.length : chosen.length}
+    />
+  )}
+</Base>

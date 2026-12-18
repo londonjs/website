@@ -1,0 +1,57 @@
+---
+import Base from '@/layouts/Base.astro';
+import Container from '@/components/common/Container.astro';
+import PostCard from '@/components/blog/PostCard.astro';
+import TypeFilter from '@/components/blog/TypeFilter.astro';
+import JoinMeetup from '@/components/blog/JoinMeetup.astro';
+import { getCollection } from 'astro:content';
+import { publishedPosts, typeLabel, typesInUse } from '@/lib/blog';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('blog');
+  const types = typesInUse(allPosts);
+  return types.map((type) => ({
+    params: { type },
+    props: {
+      type,
+      types,
+      posts: publishedPosts(allPosts).filter((post) => post.data.type === type),
+    },
+  }));
+}
+
+const { type, types, posts } = Astro.props;
+const label = typeLabel(type);
+---
+
+<Base
+  title={`${label} posts | London.js`}
+  description={`${label} posts from London.js, a JavaScript meetup in London.`}
+  flush
+>
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="blog-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <p class="kicker text-brand-yellow">// blog</p>
+        <h1 id="blog-title" class="mt-2 text-4xl md:text-5xl font-bold tracking-tight">
+          {label} posts
+        </h1>
+      </div>
+    </Container>
+  </section>
+
+  <section class="border-b border-brand-rule-on-ink" aria-label="Posts">
+    <Container>
+      <div class="py-10 md:py-14 max-w-3xl">
+        <TypeFilter types={types} current={type} />
+        <div class="mt-6 flex flex-col gap-6">
+          {posts.map((post) => (
+            <PostCard post={post} />
+          ))}
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <JoinMeetup />
+</Base>

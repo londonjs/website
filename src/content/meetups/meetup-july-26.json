@@ -10,7 +10,7 @@
   },
   "meetupUrl": "https://www.meetup.com/london-js/events/315611220",
   "description": {
-    "markdown": "For those who've been a part of the London.JS community for a while will know that incident.io are a huge part of what makes it what it is. For those who are new, you're in for a treat."
+    "markdown": "For those who've been a part of the London.js community for a while will know that incident.io are a huge part of what makes it what it is. For those who are new, you're in for a treat."
   },
   "filename_convention": "meetup-july-26",
   "talks": [
@@ -31,12 +31,12 @@
   "organizers": [
     {
       "name": "James McLeod",
-      "role": "Open Source Lead at NatWest Group",
+      "role": "Open Source Program Lead, NatWest Group",
       "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
     },
     {
       "name": "Jordan Potts",
-      "role": "Head of Technology at Albany Growth",
+      "role": "Head of Technology, Albany Growth",
       "linkedin": "https://www.linkedin.com/in/jordan-potts-albany/"
     },
     {
@@ -46,17 +46,17 @@
     }
   ],
   "refreshments": {
-    "description": "A variety of food & drink will be served. We will endeavour to cater for allergies & dietary requirements. This won't just be pizza & beer either...",
+    "description": "There will be a range of food and drink. We will do our best to cater for allergies and dietary needs.",
     "markdown": true
   },
   "thingsToNote": {
     "items": [
-      "A desire to explore JavaScript from different points of view is absolutely recommended",
-      "Feel free to bring your JS projects along",
-      "All engineering levels are welcome",
-      "Please RSVP to secure a place",
-      "Please ask plus 1's to sign up to the group & RSVP",
-      "Spaces are limited so techies get priority"
+      "Come curious. Different points of view on JavaScript are welcome.",
+      "Bring your JavaScript projects along if you like.",
+      "All levels are welcome.",
+      "Please RSVP on Meetup. Places are limited and go to the first to register.",
+      "Bringing someone? Ask them to join the Meetup group and RSVP too.",
+      "London.js is for everyone, whatever your background or experience."
     ],
     "markdown": false
   },

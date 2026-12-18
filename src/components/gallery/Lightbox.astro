@@ -1,0 +1,47 @@
+---
+// Opens any list marked data-lightbox in PhotoSwipe. Captions are set as text only.
+---
+
+<script>
+  import PhotoSwipeLightbox from 'photoswipe/lightbox';
+  import 'photoswipe/style.css';
+
+  document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((list) => {
+    const lightbox = new PhotoSwipeLightbox({
+      gallery: list,
+      children: 'a',
+      pswpModule: () => import('photoswipe'),
+      bgOpacity: 1,
+    });
+    lightbox.on('uiRegister', () => {
+      lightbox.pswp?.ui?.registerElement({
+        name: 'caption',
+        order: 9,
+        isButton: false,
+        appendTo: 'root',
+        onInit: (el, pswp) => {
+          el.className = 'pswp__custom-caption';
+          pswp.on('change', () => {
+            el.textContent = pswp.currSlide?.data.element?.getAttribute('data-caption') ?? '';
+          });
+        },
+      });
+    });
+    lightbox.init();
+  });
+</script>
+
+<style is:global>
+  .pswp__custom-caption {
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    transform: translateX(-50%);
+    max-width: 90%;
+    padding: 0.5rem 0.75rem;
+    background: rgb(22 21 20 / 0.8);
+    color: #fff;
+    font-size: 0.9rem;
+    border-radius: 0.25rem;
+  }
+</style>
