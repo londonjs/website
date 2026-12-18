@@ -33,9 +33,13 @@ const photos = await Promise.all(
 );
 const title =
   page.currentPage === 1 ? 'Gallery | London.js' : `Gallery, page ${page.currentPage} | London.js`;
+const baseDescription =
+  'Photos from London.js evenings of JavaScript talks in London, shared under CC BY 4.0.';
+const description =
+  page.currentPage === 1 ? baseDescription : `${baseDescription} Page ${page.currentPage}.`;
 ---
 
-<Base title={title} description="Photos from London.js meetups." flush>
+<Base title={title} description={description} flush>
   <section class="border-b border-brand-rule-on-ink" aria-labelledby="gallery-title">
     <Container>
       <div class="py-10 md:py-14">
@@ -44,8 +48,18 @@ const title =
           Gallery
         </h1>
         <p class="mt-4 max-w-2xl text-lg">
-          Moments from London.js meetups. Select a photo to see it full size. Photos are CC BY 4.0;
-          the photographer is named on each one.
+          Photos from London.js evenings. Select a photo to see it full size. Each photo is shared
+          under CC BY 4.0, and the photographer is named on it.
+        </p>
+        <p class="mt-2 max-w-2xl text-lg">
+          In a photo and want it removed?{' '}
+          <a
+            href="/about/#get-in-touch"
+            class="font-semibold text-brand-yellow underline underline-offset-4"
+          >
+            Contact us through the About page
+          </a>{' '}
+          and we'll take it down.
         </p>
       </div>
     </Container>
