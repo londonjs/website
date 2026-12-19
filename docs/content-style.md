@@ -1,0 +1,86 @@
+# Content style for london.js.org
+
+These rules keep the site consistent. They apply to every visitor-facing string: page titles, descriptions, headings, body copy, links and event data. The content agent (`agents/london-js-content-creator.md`) sets the voice and the inclusion rules. This file sets the site rules. Where the two differ, follow this file for the website.
+
+`src/lib/contentRules.test.ts` checks the rules marked **(tested)**. `npm test` fails if one is broken.
+
+## 1. Voice
+
+- Technical and community-focused. Write as the organisers ("we") to the reader ("you").
+- UK English: organise, colour, programme.
+- Plain English. Keep sentences under 20 words where you can, and never over 25. One idea per sentence.
+- Prefer the active voice. Name who does what.
+- No hype: no "amazing", "mega", "buzzing" or "not slowing down". Say what happens instead.
+- No exclamation marks in page copy, titles or descriptions **(tested for event descriptions)**.
+- No em dashes. Use a full stop, a comma or brackets.
+- Talk titles, speaker names and roles, and the published Code of Conduct appear as their authors wrote them. These rules do not apply to them.
+
+## 2. Inclusion
+
+- All levels are welcome. Say it positively, never "even beginners".
+- Gender-neutral words: "everyone", "people", "developers". Never "guys" or "techies".
+- Never rank attendees, for example by job or experience.
+- Link to the Code of Conduct where people decide whether to come: the About page, event pages and the Host page.
+
+## 3. Facts and figures
+
+- Publish only facts the organisers have confirmed.
+- Counts and statistics (members, RSVPs, events, ratings) live in `src/data/stats.ts`. Never type one into page copy. Round "more than" figures with `moreThan()`.
+- Write the date a figure was read in `stats.asOf`.
+
+## 4. Page titles
+
+- Format: `<what the page is for> | London.js`, for example `Give a talk | London.js` **(tested)**.
+- The home page is the one exception: `London.js | JavaScript meetup in London`.
+- Event pages: `<event title>, <D Month YYYY> | London.js`. Blog posts: `<post title> | London.js`. Both keep the title as written, so they may repeat "London.js" and run over 60 characters.
+- Every other page: 60 characters or fewer, including the closing `| London.js` **(tested)**.
+- Front-load the words people search for. On pages other than events and posts, do not repeat "London.js" before the bar.
+- Every page has its own title. Later pages of a list add `, page N`.
+- No emoji **(tested)**.
+
+## 5. Meta descriptions
+
+- One to three short sentences that say what the page offers, 50 to 160 characters **(tested for event descriptions)**.
+- Every page has its own description.
+- No emoji, no exclamation marks and no `&` **(tested for event descriptions)**.
+
+## 6. Headings
+
+- Sentence case: `Meet the organisers`, not `Meet The Organisers`.
+- Say what the section holds. Avoid fragments such as `Hosted and sponsored by` and labels that say nothing, such as `Things to note`.
+- A question works for a question-and-answer entry: `Does it cost anything?`.
+- No emoji. No heading used twice on the same page, except event and post titles in a list.
+- The `// label` kickers above headings are decorative. Write them in lower case with underscores, for example `// next_event`.
+- The published Code of Conduct keeps its own headings.
+
+## 7. Events
+
+- Event title: `London.js @ <host>`. Join two companies with `&`: `London.js @ Tessl & incident.io`. The `@` and `&` match the Meetup listing and are used in event titles only. No emoji **(tested)**.
+- Event description (`description.markdown`) is one sentence that stays true before and after the evening **(tested)**:
+  - `London.js hosted by <host> on <Weekday D Month YYYY>, with <number in words> JavaScript talks.`
+  - When a sponsor is not the host: `London.js hosted by <host> and sponsored by <sponsor> on ...`.
+  - One talk: `with one JavaScript talk.`
+  - Before the line-up is set: `with talks to be announced.`
+  - The weekday and the number of talks must match the event data **(tested)**.
+- Do not paste the Meetup listing into the description. The Meetup listing is marketing for one evening. The site is the record.
+- Refreshments and "Before you come" notes only make sense before an evening. Event pages hide them once the evening has passed.
+- Write company and product names the way the company writes them: `incident.io`, `loveholidays`, `Accurx`, `VEED.IO`.
+
+## 8. Links and calls to action
+
+- Buttons and call-to-action links start with a verb and say what happens: `Join on Meetup`, `See past events`. Navigation, card titles and links inside a sentence name the page they open.
+- Never `click here`, `read more` or a bare URL.
+- The link text matches the page it opens. Do not promise a section the page does not have.
+- External links open in a new tab and carry the hidden text `(opens in a new tab)`.
+- One main call to action per section.
+
+## 9. Numbers, dates and times
+
+- Dates: `Thursday 27 February 2025`. No ordinals such as `27th` **(tested for event descriptions)**.
+- Numbers one to nine in words in sentences, 10 and over in figures. Ratings, page numbers, times, dates, talk titles and the numbers panel use figures.
+- Use commas in thousands: `4,500`.
+
+## 10. Changing copy
+
+- Change visitor-facing copy by pull request, and list every changed string as old and new in the description.
+- Check the change against this file before you open the pull request.

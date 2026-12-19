@@ -94,9 +94,10 @@ content:
         required: true
         fields:
           - name: markdown
-            label: Content
-            type: rich-text
+            label: Summary (one sentence)
+            type: string
             required: true
+            description: 'For example: London.js hosted by Zoopla on Thursday 27 February 2025, with four JavaScript talks. See docs/content-style.md.'
 
       - name: filename_convention
         label: Filename Convention (e.g., meetup-may-25)

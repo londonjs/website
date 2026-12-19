@@ -61,6 +61,8 @@ If you need to bypass hooks (not recommended), use `git commit --no-verify`.
 
 ## Content Contributions
 
+Follow the [content style rules](docs/content-style.md) for any visitor-facing text. `npm test` checks page titles and event titles and descriptions against them.
+
 ### Adding a New Meetup
 
 1. Create a new JSON file in `src/content/meetups/`

@@ -32,7 +32,9 @@ const photos = await Promise.all(
   )
 );
 const title =
-  page.currentPage === 1 ? 'Gallery | London.js' : `Gallery, page ${page.currentPage} | London.js`;
+  page.currentPage === 1
+    ? 'Photos from our evenings | London.js'
+    : `Photos from our evenings, page ${page.currentPage} | London.js`;
 const baseDescription =
   'Photos from London.js evenings of JavaScript talks in London, shared under CC BY 4.0.';
 const description =
