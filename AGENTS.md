@@ -17,6 +17,10 @@ Binding rule: any change to repository content covered by the categories
 above is produced by invoking the subagent. The subagent is the single
 source of style, persona, and tone.
 
+The site rules for page titles, descriptions, headings, links and event
+data live in `docs/content-style.md`. Where they differ from the subagent,
+that file wins for the website.
+
 For content categories not listed above (code, configuration, build
 instructions), the subagent need not be invoked; the agent author exercises
 judgement.
@@ -36,5 +40,6 @@ Before committing, run:
 ## See also
 
 - `CONTRIBUTING.md`, development setup and PR process.
+- `docs/content-style.md`, the site content rules.
 - `london-js-slides` repository, `agents/londonjs-content-creator.md`, the
   binding content-production subagent.

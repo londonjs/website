@@ -1,5 +1,5 @@
 {
-  "title": "London.js @ loveholidays ☀️ 🏖️",
+  "title": "London.js @ loveholidays",
   "date": "2025-10-30",
   "startTime": "18:00",
   "endTime": "20:30",
@@ -10,7 +10,7 @@
   },
   "meetupUrl": "https://www.meetup.com/london-js/events/311580572/",
   "description": {
-    "markdown": "Join London.js on Thursday 30th October 2025 from 6pm hosted by our friends over at loveholidays ☀️ 🏖️"
+    "markdown": "London.js hosted by loveholidays on Thursday 30 October 2025, with three JavaScript talks."
   },
   "filename_convention": "meetup-oct-25",
   "talks": [

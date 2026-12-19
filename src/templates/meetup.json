@@ -15,7 +15,7 @@
   },
   "meetupUrl": "Meetup.com event URL",
   "description": {
-    "markdown": "Brief description of the event. Can include markdown formatting.\n\nUse \\n for new lines."
+    "markdown": "London.js hosted by Company Name on Thursday 27 February 2025, with three JavaScript talks."
   },
   "talks": [
     {

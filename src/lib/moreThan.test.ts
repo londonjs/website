@@ -14,11 +14,15 @@ describe('moreThan', () => {
     expect(moreThan(3700)).toBe('3,600');
   });
 
-  it('gives "0" for 100', () => {
-    expect(moreThan(100)).toBe('0');
+  it('gives "140" for 150', () => {
+    expect(moreThan(150)).toBe('140');
   });
 
-  it('gives "0" for 50', () => {
-    expect(moreThan(50)).toBe('0');
+  it('gives "90" for 100', () => {
+    expect(moreThan(100)).toBe('90');
+  });
+
+  it('gives "40" for 50', () => {
+    expect(moreThan(50)).toBe('40');
   });
 });

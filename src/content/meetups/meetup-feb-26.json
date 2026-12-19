@@ -10,7 +10,7 @@
   },
   "meetupUrl": "https://www.meetup.com/london-js/events/313172141/",
   "description": {
-    "markdown": "This is a mega link-up with two of our favourite London based companies - we're absolutely buzzing to have them supporting London.js!"
+    "markdown": "London.js hosted by Tessl and incident.io on Wednesday 25 February 2026, with three JavaScript talks."
   },
   "filename_convention": "meetup-feb-26",
   "talks": [
@@ -43,7 +43,7 @@
       "url": "https://tessl.io/"
     },
     {
-      "name": "Incident.io",
+      "name": "incident.io",
       "logo": "/incidentio.png",
       "url": "https://incident.io/"
     }

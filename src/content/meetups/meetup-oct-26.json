@@ -9,7 +9,7 @@
   },
   "meetupUrl": "https://www.meetup.com/london-js/events/316953049/",
   "description": {
-    "markdown": "London.js on Wednesday 28 October 2026, hosted and sponsored by VEED, with two talks."
+    "markdown": "London.js hosted by VEED.IO on Wednesday 28 October 2026, with two JavaScript talks."
   },
   "filename_convention": "meetup-oct-26",
   "talks": [
@@ -30,7 +30,7 @@
   ],
   "sponsors": [
     {
-      "name": "VEED",
+      "name": "VEED.IO",
       "logo": "/sponsors/veed.png",
       "url": "https://www.veed.io/"
     }

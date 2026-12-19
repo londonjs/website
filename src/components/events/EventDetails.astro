@@ -135,7 +135,7 @@ const refreshmentsHtml = refreshments.markdown
   </EventSection>
 )}
 
-{refreshments.description && (
+{status === 'upcoming' && refreshments.description && (
   <EventSection id="refreshments-title" title="Refreshments">
     <div
       class="max-w-prose space-y-4 [&_a]:font-semibold [&_a]:text-brand-yellow [&_a]:underline [&_a]:underline-offset-4"
@@ -144,8 +144,8 @@ const refreshmentsHtml = refreshments.markdown
   </EventSection>
 )}
 
-{thingsToNote.items.length > 0 && (
-  <EventSection id="notes-title" title="Things to note">
+{status === 'upcoming' && thingsToNote.items.length > 0 && (
+  <EventSection id="notes-title" title="Before you come">
     <ul class="list-disc space-y-2 pl-5 max-w-prose">
       {thingsToNote.items.map((item) => (
         <li>{item}</li>
