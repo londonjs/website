@@ -16,7 +16,7 @@ const pastMeetups = allMeetups
 
 <Base
   title="Events | London.js"
-  description="Upcoming and past London.js events. London.js is a JavaScript meetup in London."
+  description="London.js evenings since February 2025, with their talks, speakers and hosts. London.js is a JavaScript meetup in London."
   flush
 >
   <section class="border-b border-brand-rule-on-ink" aria-labelledby="events-title">
@@ -25,6 +25,19 @@ const pastMeetups = allMeetups
         <h1 id="events-title" class="text-4xl md:text-5xl font-bold tracking-tight">
           Events
         </h1>
+        <p class="mt-4 text-lg max-w-prose">
+          London.js evenings since February 2025, with their talks, speakers and hosts. For earlier
+          events, see{' '}
+          <a
+            href="https://www.meetup.com/london-js/events/past/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-brand-yellow underline underline-offset-4"
+          >
+            London.js past events on Meetup<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          .
+        </p>
       </div>
     </Container>
   </section>
@@ -47,7 +60,9 @@ const pastMeetups = allMeetups
     <section class="border-b border-brand-rule-on-ink">
       <Container>
         <div class="py-10 md:py-14">
-          <p class="text-lg max-w-prose">Join our Meetup group to hear about our next event.</p>
+          <p class="text-lg max-w-prose">
+            New events are announced on Meetup. Join our group to see them.
+          </p>
           <a
             href="https://www.meetup.com/london-js"
             target="_blank"

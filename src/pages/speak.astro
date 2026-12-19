@@ -6,7 +6,7 @@ import Button from '@/components/common/Button.astro';
 
 <Base
   title="Speak | London.js"
-  description="Give a talk at London.js, a JavaScript meetup in London. Learn, Share, Use JavaScript."
+  description="Give a talk of about 20 minutes at London.js, a JavaScript meetup in London. First-time speakers are welcome. Send a title and a short summary."
   flush
 >
   <section class="border-b border-brand-rule-on-ink" aria-labelledby="speak-title">
@@ -17,7 +17,8 @@ import Button from '@/components/common/Button.astro';
           Give a talk at London.js
         </h1>
         <p class="mt-4 text-lg max-w-prose">
-          Have something to share about JavaScript? London.js is a place to share it.
+          Have something to share about JavaScript? London.js is a place to share it. First-time
+          speakers are welcome.
         </p>
         <a
           href="#get-in-touch"
@@ -35,9 +36,33 @@ import Button from '@/components/common/Button.astro';
         <h2 id="looking-for-title" class="text-3xl md:text-4xl font-bold tracking-tight">
           What we are looking for
         </h2>
+        <div class="mt-6 rounded-xl bg-brand-surface p-6 space-y-4">
+          <p class="text-lg max-w-prose">
+            We want talks about JavaScript and the tools and practices around it. Talks are about 20
+            minutes.
+          </p>
+          <p class="text-lg max-w-prose">
+            If something helped you at work, on a course or in a side project, it may help someone
+            in the room.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="audience-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <h2 id="audience-title" class="text-3xl md:text-4xl font-bold tracking-tight">
+          Who you will speak to
+        </h2>
         <div class="mt-6 rounded-xl bg-brand-surface p-6">
           <p class="text-lg max-w-prose">
-            We want talks about JavaScript and the tools and practices around it.
+            People working with or learning JavaScript, at every level. To get a feel for the room,{' '}
+            <a href="/events/" class="font-semibold text-brand-yellow underline underline-offset-4">
+              see past talks
+            </a>
+            .
           </p>
         </div>
       </div>
@@ -52,14 +77,34 @@ import Button from '@/components/common/Button.astro';
         </h2>
         <div class="mt-6 rounded-xl bg-brand-surface p-6 space-y-4">
           <p class="text-lg max-w-prose">
-            We run in-person evening meetups. Each event has one or more talks. Events take place at
-            a venue provided by our host.
+            We run in-person evening meetups, several times a year. Each event has one or more
+            talks. Events take place at a venue provided by our host.
           </p>
           <p class="text-lg max-w-prose">
-            The organisers put the line-up together and publish each event on Meetup.
+            The organisers put the line-up together, publish each event on Meetup and run the
+            evening.
           </p>
           <p class="text-lg max-w-prose">
             Whether it's your first talk or your fiftieth, you're welcome.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="help-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <h2 id="help-title" class="text-3xl md:text-4xl font-bold tracking-tight">
+          Help if you want it
+        </h2>
+        <div class="mt-6 rounded-xl bg-brand-surface p-6 space-y-4">
+          <p class="text-lg max-w-prose">
+            Help is there if you want it. Just ask. The organisers can help you shape an idea into a
+            talk and give feedback on your slides or a run-through.
+          </p>
+          <p class="text-lg max-w-prose">
+            If a full talk feels like a lot, ask about a shorter slot.
           </p>
         </div>
       </div>
@@ -76,7 +121,10 @@ import Button from '@/components/common/Button.astro';
         <h2 id="contact-title" class="text-3xl md:text-4xl font-bold tracking-tight">
           Get in touch
         </h2>
-        <p class="mt-4 text-lg max-w-prose">Want to speak? Message us on LinkedIn or on Meetup.</p>
+        <p class="mt-4 text-lg max-w-prose">
+          Want to speak? Message us on LinkedIn or on Meetup with a title, a two-line summary and a
+          line about you.
+        </p>
         <div class="mt-6 flex flex-col gap-3 sm:flex-row">
           <Button href="https://www.linkedin.com/company/london-js" external>
             Message us on LinkedIn

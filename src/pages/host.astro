@@ -3,11 +3,21 @@ import Base from '@/layouts/Base.astro';
 import Container from '@/components/common/Container.astro';
 import Button from '@/components/common/Button.astro';
 import PastHosts from '@/components/home/PastHosts.astro';
+import { getMeetupMembers } from '@/lib/getMeetupMembers.ts';
+import { stats } from '@/data/stats.ts';
+import { moreThan } from '@/lib/moreThan.ts';
+
+let members = stats.fallbackMembers;
+try {
+  members = await getMeetupMembers();
+} catch {
+  // Keep the fallback when Meetup cannot be reached at build time.
+}
 ---
 
 <Base
   title="Host | London.js"
-  description="Offer your venue for a London.js evening. London.js is a JavaScript meetup in London."
+  description="Offer your venue for a London.js evening of JavaScript talks. You provide the room, AV, food and drink. We handle the speakers and the evening."
   flush
 >
   <section class="border-b border-brand-rule-on-ink" aria-labelledby="host-title">
@@ -19,10 +29,13 @@ import PastHosts from '@/components/home/PastHosts.astro';
         </h1>
         <div class="mt-4 space-y-4">
           <p class="text-lg max-w-prose">
-            London.js is a JavaScript meetup in London. Events take place at a venue provided by our
-            host.
+            London.js is a JavaScript meetup in London, with more than {moreThan(members)} members
+            on Meetup. Events take place at a venue provided by our host.
           </p>
-          <p class="text-lg max-w-prose">If you have a venue, you can offer it for an evening.</p>
+          <p class="text-lg max-w-prose">
+            Our evenings usually need a room for 100 or more people. Company offices and other
+            suitable venues are welcome.
+          </p>
         </div>
         <a
           href="#get-in-touch"
@@ -38,13 +51,47 @@ import PastHosts from '@/components/home/PastHosts.astro';
     <Container>
       <div class="py-10 md:py-14">
         <h2 id="hosting-title" class="text-3xl md:text-4xl font-bold tracking-tight">
-          What hosting means
+          What a host usually provides
+        </h2>
+        <div class="mt-6 rounded-xl bg-brand-surface p-6 space-y-4">
+          <ul class="list-disc pl-6 space-y-2 text-lg max-w-prose">
+            <li>A room for 100 or more people.</li>
+            <li>A screen, a microphone and AV for the talks.</li>
+            <li>Food and drink for attendees.</li>
+            <li>Building access and security on the night.</li>
+          </ul>
+          <p class="text-lg max-w-prose">
+            Every evening needs food and drink as well as a venue. We prefer one company to provide
+            both, as it keeps organising simple. If that does not suit you, tell us and we can
+            adapt.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="handle-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <h2 id="handle-title" class="text-3xl md:text-4xl font-bold tracking-tight">
+          What we handle
         </h2>
         <div class="mt-6 rounded-xl bg-brand-surface p-6">
-          <p class="text-lg max-w-prose">
-            A host offers its venue for an evening. We run in-person evening meetups. Each event has
-            one or more talks. All levels are welcome.
-          </p>
+          <ul class="list-disc pl-6 space-y-2 text-lg max-w-prose">
+            <li>The line-up of speakers.</li>
+            <li>The Meetup listing and promotion.</li>
+            <li>
+              Running the evening, under our{' '}
+              <a
+                href="/code-of-conduct/"
+                class="font-semibold text-brand-yellow underline underline-offset-4"
+              >
+                Code of Conduct
+              </a>
+              .
+            </li>
+            <li>The guest list for your building's security.</li>
+          </ul>
         </div>
       </div>
     </Container>
@@ -56,10 +103,13 @@ import PastHosts from '@/components/home/PastHosts.astro';
         <h2 id="benefits-title" class="text-3xl md:text-4xl font-bold tracking-tight">
           What you get
         </h2>
-        <div class="mt-6 rounded-xl bg-brand-surface p-6">
+        <div class="mt-6 rounded-xl bg-brand-surface p-6 space-y-4">
           <p class="text-lg max-w-prose">
             Hosts and sponsors appear with their logo and a link on the event page, the Events page
             and the homepage.
+          </p>
+          <p class="text-lg max-w-prose">
+            Hosts often put forward someone from their team to give a talk on the night.
           </p>
         </div>
       </div>
@@ -78,7 +128,10 @@ import PastHosts from '@/components/home/PastHosts.astro';
         <h2 id="contact-title" class="text-3xl md:text-4xl font-bold tracking-tight">
           Get in touch
         </h2>
-        <p class="mt-4 text-lg max-w-prose">Want to host? Message us on LinkedIn or on Meetup.</p>
+        <p class="mt-4 text-lg max-w-prose">
+          Want to host? Message us on LinkedIn or on Meetup. Tell us where your venue is and how
+          many people it holds.
+        </p>
         <div class="mt-6 flex flex-col gap-3 sm:flex-row">
           <Button href="https://www.linkedin.com/company/london-js" external>
             Message us on LinkedIn
