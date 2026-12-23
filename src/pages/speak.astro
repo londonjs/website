@@ -2,6 +2,17 @@
 import Base from '@/layouts/Base.astro';
 import Container from '@/components/common/Container.astro';
 import Button from '@/components/common/Button.astro';
+import { getCollection } from 'astro:content';
+import { moreThan } from '@/lib/moreThan.ts';
+
+const today = new Date().toISOString().slice(0, 10);
+const meetups = await getCollection('meetups');
+const talkCount = meetups
+  .filter((meetup) => {
+    const day = meetup.data.date.toISOString().slice(0, 10);
+    return day >= '2025-02-01' && day < today;
+  })
+  .reduce((total, meetup) => total + meetup.data.talks.length, 0);
 ---
 
 <Base
@@ -24,7 +35,7 @@ import Button from '@/components/common/Button.astro';
           href="#get-in-touch"
           class="mt-4 inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
         >
-          Get in touch
+          Get in touch with London.js
         </a>
       </div>
     </Container>
@@ -34,16 +45,14 @@ import Button from '@/components/common/Button.astro';
     <Container>
       <div class="py-10 md:py-14">
         <h2 id="looking-for-title" class="text-3xl md:text-4xl font-bold tracking-tight">
-          What we are looking for
+          Become a London.js speaker
         </h2>
         <div class="mt-6 rounded-xl bg-brand-surface p-6 space-y-4">
           <p class="text-lg max-w-prose">
-            We want talks about JavaScript and the tools and practices around it. Talks are about 20
-            minutes.
-          </p>
-          <p class="text-lg max-w-prose">
-            If something helped you at work, on a course or in a side project, it may help someone
-            in the room.
+            Speaking at London.js puts your work in front of people who work with or are learning
+            JavaScript. More than {moreThan(talkCount)} talks since February 2025 have covered AI
+            agents, runtimes, testing, feature flags and security. Talks run for about 20 minutes on
+            JavaScript and the tools and practices around it.
           </p>
         </div>
       </div>
@@ -60,7 +69,7 @@ import Button from '@/components/common/Button.astro';
           <p class="text-lg max-w-prose">
             People working with or learning JavaScript, at every level. To get a feel for the room,{' '}
             <a href="/events/" class="font-semibold text-brand-yellow underline underline-offset-4">
-              see past talks
+              explore our past talks
             </a>
             .
           </p>
@@ -69,20 +78,19 @@ import Button from '@/components/common/Button.astro';
     </Container>
   </section>
 
-  <section class="border-b border-brand-rule-on-ink" aria-labelledby="evening-title">
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="event-format-title">
     <Container>
       <div class="py-10 md:py-14">
-        <h2 id="evening-title" class="text-3xl md:text-4xl font-bold tracking-tight">
-          How an evening works
+        <h2 id="event-format-title" class="text-3xl md:text-4xl font-bold tracking-tight">
+          How a London.js event works
         </h2>
         <div class="mt-6 rounded-xl bg-brand-surface p-6 space-y-4">
           <p class="text-lg max-w-prose">
-            We run in-person evening meetups, several times a year. Each event has one or more
-            talks. Events take place at a venue provided by our host.
+            We run meetups with two or more talks per event. London.js takes place at a venue
+            provided by our sponsors.
           </p>
           <p class="text-lg max-w-prose">
-            The organisers put the line-up together, publish each event on Meetup and run the
-            evening.
+            The organisers put the line-up together, publish each event on Meetup and run it.
           </p>
           <p class="text-lg max-w-prose">
             Whether it's your first talk or your fiftieth, you're welcome.
@@ -119,7 +127,7 @@ import Button from '@/components/common/Button.astro';
     <Container>
       <div class="py-10 md:py-14">
         <h2 id="contact-title" class="text-3xl md:text-4xl font-bold tracking-tight">
-          Get in touch
+          Get in touch with London.js
         </h2>
         <p class="mt-4 text-lg max-w-prose">
           Want to speak? Message us on LinkedIn or on Meetup with a title, a two-line summary and a

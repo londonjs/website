@@ -4,21 +4,27 @@
   "startTime": "18:00",
   "endTime": "20:30",
   "location": {
-    "venue": "Beyond The Bower",
-    "address": "Level 2, The Bower, 207 Old Street, London, EC1V 9NR",
+    "venue": "The Tower, The Bower",
+    "address": "Floor 5, 207-211 Old Street, London, EC1V 9NR",
     "mapLink": "https://maps.app.goo.gl/D5Rvgn1q5miAXXf66"
   },
   "meetupUrl": "https://www.meetup.com/london-js/events/315611220",
   "description": {
-    "markdown": "London.js hosted by incident.io on Thursday 30 July 2026, with one JavaScript talk."
+    "markdown": "London.js hosted by incident.io on Thursday 30 July 2026, with three JavaScript talks."
   },
   "filename_convention": "meetup-july-26",
   "talks": [
     {
-      "speaker": {
-        "name": "Speakers to be announced very soon "
-      },
-      "title": "🤫🤫"
+      "speaker": { "name": "Joe Hart", "role": "Product Engineer, incident.io" },
+      "title": "Frontend Gardening in the new world of LLMs"
+    },
+    {
+      "speaker": { "name": "Isabelle Taylor", "role": "Tech Lead, Healthtech-1" },
+      "title": "How we built a sophisticated AI clinical triage app (in TypeScript)"
+    },
+    {
+      "speaker": { "name": "Igor Luchenkov", "role": "Staff Product Engineer, Clarify" },
+      "title": "How to Build an Agentic Software Factory"
     }
   ],
   "sponsors": [

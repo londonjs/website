@@ -12,7 +12,11 @@ interface Props {
 const { meetup } = Astro.props;
 const { title, date, location, talks, sponsors, host, description, slug } = meetup.data;
 const hosts = sponsors ?? [];
-const hostedBy = host ? host.name : hosts.map((sponsor) => sponsor.name).join(', ');
+const hostedBy = host
+  ? host.name
+  : new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(
+      hosts.map((sponsor) => sponsor.name)
+    );
 const first = photosForEvent(await getCollection('photos'), meetup.id)[0];
 const thumb = first ? await cardThumb(first) : undefined;
 ---

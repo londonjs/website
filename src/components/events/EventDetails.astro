@@ -31,7 +31,11 @@ const {
 } = meetup.data;
 
 const hosts = sponsors ?? [];
-const hostedBy = host ? host.name : hosts.map((sponsor) => sponsor.name).join(', ');
+const hostedBy = host
+  ? host.name
+  : new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(
+      hosts.map((sponsor) => sponsor.name)
+    );
 const refreshmentsHtml = refreshments.markdown
   ? await markdownToHtml(refreshments.description)
   : refreshments.description;
@@ -86,7 +90,7 @@ const refreshmentsHtml = refreshments.markdown
           </Button>
         ) : (
           <Button href={meetupUrl} external variant="secondary">
-            View on Meetup
+            View this event on Meetup
             <Arrow />
           </Button>
         )}

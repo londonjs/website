@@ -14,7 +14,9 @@ const longDate = (date: Date) => formatInTimeZone(date, 'UTC', 'EEEE d MMMM yyyy
 const upcomingHostedBy = upcoming
   ? upcoming.data.host
     ? upcoming.data.host.name
-    : (upcoming.data.sponsors ?? []).map((sponsor) => sponsor.name).join(', ')
+    : new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(
+        (upcoming.data.sponsors ?? []).map((sponsor) => sponsor.name)
+      )
   : '';
 
 const primaryButton =
@@ -35,18 +37,15 @@ const secondaryButton =
       </h1>
       <p class="mt-4 text-xl md:text-2xl font-medium">Learn, Share, Use JavaScript.</p>
       <p class="mt-4 text-lg max-w-prose">
-        In-person evenings of JavaScript talks in London, several times a year. All levels are
-        welcome.
+        JavaScript talks and community in London. All levels are welcome.
       </p>
       <p class="mt-2 text-lg max-w-prose">
-        First time?
         <a
           href="/about/#first-time"
           class="inline-flex items-center min-h-11 font-semibold underline underline-offset-4"
         >
-          Read what to expect
+          What to expect at London.js
         </a>
-        .
       </p>
 
       {upcoming ? (
@@ -94,9 +93,7 @@ const secondaryButton =
         </div>
       ) : (
         <div class="mt-8 pt-6 border-t border-brand-rule-on-yellow grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-          <p class="text-lg max-w-prose">
-            New events are announced on Meetup. Join our group to see them.
-          </p>
+          <p class="text-lg max-w-prose">We announce new events on Meetup first.</p>
           <div class="flex flex-col gap-3 sm:flex-row md:flex-col">
             <a
               href="https://www.meetup.com/london-js"
@@ -104,12 +101,12 @@ const secondaryButton =
               rel="noopener noreferrer"
               class={primaryButton}
             >
-              Join on Meetup
+              Join London.js on Meetup
               <Arrow />
               <span class="sr-only"> (opens in a new tab)</span>
             </a>
             <a href="/events" class={secondaryButton}>
-              See past events
+              Explore our past events
             </a>
           </div>
         </div>
@@ -150,7 +147,7 @@ const secondaryButton =
           href={`/events/${lastEvent.data.slug}`}
           class="mt-6 inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
         >
-          See the full event
+          Explore this event
           <Arrow />
         </a>
       </div>

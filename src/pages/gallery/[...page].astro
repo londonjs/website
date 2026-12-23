@@ -33,10 +33,9 @@ const photos = await Promise.all(
 );
 const title =
   page.currentPage === 1
-    ? 'Photos from our evenings | London.js'
-    : `Photos from our evenings, page ${page.currentPage} | London.js`;
-const baseDescription =
-  'Photos from London.js evenings of JavaScript talks in London, shared under CC BY 4.0.';
+    ? 'Photos from our events | London.js'
+    : `Photos from our events, page ${page.currentPage} | London.js`;
+const baseDescription = 'Photos from London.js events in London, shared under CC BY 4.0.';
 const description =
   page.currentPage === 1 ? baseDescription : `${baseDescription} Page ${page.currentPage}.`;
 ---
@@ -50,7 +49,7 @@ const description =
           Gallery
         </h1>
         <p class="mt-4 max-w-2xl text-lg">
-          Photos from London.js evenings. Select a photo to see it full size. Each photo is shared
+          Photos from London.js events. Select a photo to see it full size. Each photo is shared
           under CC BY 4.0, and the photographer is named on it.
         </p>
         <p class="mt-2 max-w-2xl text-lg">
