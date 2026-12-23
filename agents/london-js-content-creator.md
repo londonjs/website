@@ -144,7 +144,7 @@ than the message delivers.
 **Sign-off:** From the organisers, not an individual.
 
 **Promises:** State only what is true. For example, "places go to the
-first to register," never a guarantee a place will be held.
+first people to register," never a guarantee a place will be held.
 
 **Example (placeholders only, no real people, companies, or links):**
 
@@ -154,7 +154,7 @@ Hi everyone 👋
 
 We are excited for this week's session and do not want anyone to miss out.
 
-A quick catch: space is limited, so places go to the first to register.
+A quick catch: space is limited, so places go to the first people to register.
 If you have not confirmed yet, please do so soon.
 
 Confirm your place here by Thursday 6pm: LINK
