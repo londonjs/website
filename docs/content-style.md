@@ -2,7 +2,7 @@
 
 These rules keep the site consistent. They apply to every visitor-facing string: page titles, descriptions, headings, body copy, links and event data. The content agent (`agents/london-js-content-creator.md`) sets the voice and the inclusion rules. This file sets the site rules. Where the two differ, follow this file for the website.
 
-`src/lib/contentRules.test.ts` checks the rules marked **(tested)**. `npm test` fails if one is broken.
+`src/lib/contentRules.test.ts` and `src/lib/copyRules.test.ts` check the rules marked **(tested)**. `npm test` fails if one is broken.
 
 ## 1. Voice
 
@@ -11,8 +11,8 @@ These rules keep the site consistent. They apply to every visitor-facing string:
 - Plain English. Keep sentences under 20 words where you can, and never over 25. One idea per sentence.
 - Prefer the active voice. Name who does what.
 - No hype: no "amazing", "mega", "buzzing" or "not slowing down". Say what happens instead.
-- No exclamation marks in page copy, titles or descriptions **(tested for event descriptions)**.
-- No em dashes. Use a full stop, a comma or brackets.
+- No exclamation marks in page copy, titles or descriptions **(tested for event descriptions and page text)**.
+- No em dashes. Use a full stop, a comma or brackets **(tested for page source)**.
 - Talk titles, speaker names and roles, and the published Code of Conduct appear as their authors wrote them. These rules do not apply to them.
 
 ## 2. Inclusion
@@ -69,16 +69,16 @@ These rules keep the site consistent. They apply to every visitor-facing string:
 ## 8. Links and calls to action
 
 - Buttons and call-to-action links start with a verb and say what happens: `Join London.js on Meetup`, `Explore our past events`. Navigation, card titles and links inside a sentence name the page they open.
-- Never `click here`, `read more` or a bare URL.
+- Never `click here`, `read more` or a bare URL **(tested for `click here` and `read more`)**.
 - The link text matches the page it opens. Do not promise a section the page does not have.
 - External links open in a new tab and carry the hidden text `(opens in a new tab)`.
 - One main call to action per section.
-- Standard calls to action: `Join London.js on Meetup` (the header keeps `Join on Meetup`), `Explore ...` for links round the site, `Read our blog posts`, `View this event on Meetup` and `Get in touch with London.js`.
+- Standard calls to action: `Join London.js on Meetup` (the header keeps `Join on Meetup`), `Explore ...` for links round the site, `Read our blog posts`, `View this event on Meetup` and `Get in touch with London.js` **(tested)**.
 
 ## 9. Event format
 
-- Events may run in the evening, in the day, at weekends or online. Generic copy says "event" and never "evening", "on the night" or "in-person".
-- Make no claim about how often events run, such as "several times a year".
+- Events may run in the evening, in the day, at weekends or online. Generic copy says "event" and never "evening", "on the night" or "in-person" **(tested)**.
+- Make no claim about how often events run, such as "several times a year" **(tested for "several times a year")**.
 - A recap of one event may say "evening" when it was one.
 
 ## 10. Numbers, dates and times
