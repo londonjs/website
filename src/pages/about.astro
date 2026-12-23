@@ -11,7 +11,7 @@ import { moreThan } from '@/lib/moreThan.ts';
 
 <Base
   title="About the meetup | London.js"
-  description="About London.js, a JavaScript meetup in London since 2016: evenings of talks for anyone working with or learning JavaScript."
+  description="About London.js, a JavaScript meetup in London since 2016. Talks for the tech-curious and anyone working with or learning JavaScript."
   flush
 >
   <section class="border-b border-brand-rule-on-ink" aria-labelledby="about-title">
@@ -22,8 +22,8 @@ import { moreThan } from '@/lib/moreThan.ts';
           A JavaScript meetup in London
         </h1>
         <p class="mt-4 text-lg max-w-prose">
-          Learn, Share, Use JavaScript. That is what London.js is for. London.js has brought people
-          working with JavaScript together since 2016.
+          Learn, Share, Use JavaScript. London.js has brought people working with JavaScript
+          together since 2016.
         </p>
         <div class="mt-4 flex flex-wrap gap-x-6">
           <a
@@ -32,13 +32,13 @@ import { moreThan } from '@/lib/moreThan.ts';
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
           >
-            Join on Meetup<span class="sr-only"> (opens in a new tab)</span>
+            Join London.js on Meetup<span class="sr-only"> (opens in a new tab)</span>
           </a>
           <a
             href="#get-in-touch"
             class="inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
           >
-            Get in touch
+            Get in touch with London.js
           </a>
         </div>
       </div>
@@ -47,24 +47,24 @@ import { moreThan } from '@/lib/moreThan.ts';
 
   <AboutCard id="what-title" title="What happens at London.js">
     <p class="max-w-prose">
-      We run in-person evenings of talks about JavaScript and the tools and practices around it,
-      several times a year. Each event has one or more talks of about 20 minutes, and food and
-      drink. Events take place at a venue provided by our host.
+      We run events full of talks about JavaScript and the tools and practices around it. Each event
+      has two or more talks of about 20 minutes, with time to ask questions. Events usually take
+      place at a venue provided by our host, with food and drink.
     </p>
   </AboutCard>
 
   <AboutCard id="story-title" title="Our story so far">
     <p class="max-w-prose">
-      London.js held its first Meetup event in August 2016. The current organisers relaunched it in
-      September 2022 and have run {stats.eventsSinceRelaunch} events since.
+      London.js held its first Meetup event in August 2016. The London.js organisers relaunched the
+      meetup in September 2022 and have run {stats.eventsSinceRelaunch} events since.
     </p>
     <p class="max-w-prose">
-      Since the relaunch, Meetup has logged more than {moreThan(stats.rsvpsSinceRelaunch)} RSVPs.
-      Across all our events, members rate London.js {stats.rating} out of 5 from {stats.ratings}{' '}
-      Meetup ratings.
+      Since the relaunch, London.js has received more than {moreThan(stats.rsvpsSinceRelaunch)}{' '}
+      RSVPs. Across all our events, members rate London.js {stats.rating} out of 5 from{' '}
+      {stats.ratings} Meetup ratings.
     </p>
     <p class="max-w-prose">
-      When members rate an evening on Meetup, the words they pick most often are engaging, welcoming
+      When members rate an event on Meetup, the words they pick most often are engaging, welcoming
       host and met new people.
     </p>
     <p class="max-w-prose">
@@ -72,15 +72,16 @@ import { moreThan } from '@/lib/moreThan.ts';
         href="/events/"
         class="inline-flex items-center min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
       >
-        See past events and talks
+        Explore our past events and talks
       </a>
     </p>
   </AboutCard>
 
-  <AboutCard id="who-title" title="Who it is for">
+  <AboutCard id="who-title" title="Who is London.js for?">
     <p class="max-w-prose">
-      All levels are welcome. London.js is for anyone working with or learning JavaScript. Come as
-      you are, and bring your questions, your projects and your curiosity. Our{' '}
+      All levels are welcome, from the tech-curious to seasoned professionals. London.js is for
+      anyone working with or learning JavaScript. Come as you are, and bring your questions, your
+      projects and your curiosity. Our{' '}
       <a
         href="/code-of-conduct/"
         class="font-semibold text-brand-yellow underline underline-offset-4"
@@ -92,32 +93,33 @@ import { moreThan } from '@/lib/moreThan.ts';
   </AboutCard>
 
   <AboutCard id="first-time" title="First time at London.js?">
-    <h3 class="text-xl font-bold">Will I be the only person who is still learning?</h3>
+    <h3 class="text-xl font-bold">Will I be the only person who is still learning JavaScript?</h3>
     <p class="max-w-prose">
-      No. London.js draws people at every stage, and all levels are welcome. Come as you are.
+      No. London.js draws people at every stage, and all levels are welcome. RSVP on Meetup and come
+      to our next event.
     </p>
-    <h3 class="text-xl font-bold">What happens on the night?</h3>
+    <h3 class="text-xl font-bold">What happens at an event?</h3>
     <p class="max-w-prose">
-      Each evening has one or more talks of about 20 minutes, food and drink, and time to meet
-      people. The event page gives the start time and the address.
+      Each event has two or more talks of about 20 minutes, food and drink, and time to meet people.
+      The event page gives the talks, start time and venue address.
     </p>
-    <h3 class="text-xl font-bold">Does it cost anything?</h3>
+    <h3 class="text-xl font-bold">Do events cost anything?</h3>
     <p class="max-w-prose">London.js events have been free so far.</p>
     <h3 class="text-xl font-bold">Do I need to do anything before I come?</h3>
     <p class="max-w-prose">
-      Please RSVP on Meetup. Places are limited and go to the first to register.
+      Please RSVP on Meetup. Places are limited and go to the first people to register.
     </p>
-    <h3 class="text-xl font-bold">What if something feels wrong?</h3>
+    <h3 class="text-xl font-bold">What if something feels wrong at an event?</h3>
     <p class="max-w-prose">
       Find a London.js organiser at the event. After the event, message us on LinkedIn or Meetup.
-      Our{' '}
+      Read our{' '}
       <a
         href="/code-of-conduct/"
         class="font-semibold text-brand-yellow underline underline-offset-4"
       >
         Code of Conduct
-      </a>{' '}
-      covers every London.js event.
+      </a>
+      , which covers every London.js event.
     </p>
   </AboutCard>
 
@@ -128,7 +130,7 @@ import { moreThan } from '@/lib/moreThan.ts';
           Meet the organisers
         </h2>
         <p class="mt-4 text-lg max-w-prose">
-          The organisers put the line-up together, publish each event on Meetup and run the evening.
+          The organisers put the line-up together, publish each event on Meetup and run it.
         </p>
         <ul class="mt-6 grid gap-4 md:grid-cols-3">
           {organisers.map((organiser) => (
@@ -147,7 +149,7 @@ import { moreThan } from '@/lib/moreThan.ts';
     <Container>
       <div class="py-10 md:py-14">
         <h2 id="contact-title" class="text-3xl md:text-4xl font-bold tracking-tight">
-          Get in touch
+          Get in touch with London.js
         </h2>
         <p class="mt-4 text-lg max-w-prose">
           Questions about London.js? Message us on LinkedIn or on Meetup.

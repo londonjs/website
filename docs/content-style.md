@@ -48,7 +48,7 @@ These rules keep the site consistent. They apply to every visitor-facing string:
 
 - Sentence case: `Meet the organisers`, not `Meet The Organisers`.
 - Say what the section holds. Avoid fragments such as `Hosted and sponsored by` and labels that say nothing, such as `Things to note`.
-- A question works for a question-and-answer entry: `Does it cost anything?`.
+- A question works for a question-and-answer entry: `Do events cost anything?`.
 - No emoji. No heading used twice on the same page, except event and post titles in a list.
 - The `// label` kickers above headings are decorative. Write them in lower case with underscores, for example `// next_event`.
 - The published Code of Conduct keeps its own headings.
@@ -56,31 +56,38 @@ These rules keep the site consistent. They apply to every visitor-facing string:
 ## 7. Events
 
 - Event title: `London.js @ <host>`. Join two companies with `&`: `London.js @ Tessl & incident.io`. The `@` and `&` match the Meetup listing and are used in event titles only. No emoji **(tested)**.
-- Event description (`description.markdown`) is one sentence that stays true before and after the evening **(tested)**:
+- Event description (`description.markdown`) is one sentence that stays true before and after the event **(tested)**:
   - `London.js hosted by <host> on <Weekday D Month YYYY>, with <number in words> JavaScript talks.`
   - When a sponsor is not the host: `London.js hosted by <host> and sponsored by <sponsor> on ...`.
   - One talk: `with one JavaScript talk.`
   - Before the line-up is set: `with talks to be announced.`
   - The weekday and the number of talks must match the event data **(tested)**.
-- Do not paste the Meetup listing into the description. The Meetup listing is marketing for one evening. The site is the record.
-- Refreshments and "Before you come" notes only make sense before an evening. Event pages hide them once the evening has passed.
+- Do not paste the Meetup listing into the description. The Meetup listing is marketing for one event. The site is the record.
+- Refreshments and "Before you come" notes only make sense before an event. Event pages hide them once the event has passed.
 - Write company and product names the way the company writes them: `incident.io`, `loveholidays`, `Accurx`, `VEED.IO`.
 
 ## 8. Links and calls to action
 
-- Buttons and call-to-action links start with a verb and say what happens: `Join on Meetup`, `See past events`. Navigation, card titles and links inside a sentence name the page they open.
+- Buttons and call-to-action links start with a verb and say what happens: `Join London.js on Meetup`, `Explore our past events`. Navigation, card titles and links inside a sentence name the page they open.
 - Never `click here`, `read more` or a bare URL.
 - The link text matches the page it opens. Do not promise a section the page does not have.
 - External links open in a new tab and carry the hidden text `(opens in a new tab)`.
 - One main call to action per section.
+- Standard calls to action: `Join London.js on Meetup` (the header keeps `Join on Meetup`), `Explore ...` for links round the site, `Read our blog posts`, `View this event on Meetup` and `Get in touch with London.js`.
 
-## 9. Numbers, dates and times
+## 9. Event format
+
+- Events may run in the evening, in the day, at weekends or online. Generic copy says "event" and never "evening", "on the night" or "in-person".
+- Make no claim about how often events run, such as "several times a year".
+- A recap of one event may say "evening" when it was one.
+
+## 10. Numbers, dates and times
 
 - Dates: `Thursday 27 February 2025`. No ordinals such as `27th` **(tested for event descriptions)**.
 - Numbers one to nine in words in sentences, 10 and over in figures. Ratings, page numbers, times, dates, talk titles and the numbers panel use figures.
 - Use commas in thousands: `4,500`.
 
-## 10. Changing copy
+## 11. Changing copy
 
 - Change visitor-facing copy by pull request, and list every changed string as old and new in the description.
 - Check the change against this file before you open the pull request.
