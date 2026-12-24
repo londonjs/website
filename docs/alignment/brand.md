@@ -46,8 +46,10 @@ build` and checking the generated CSS in `dist/`: there is no
   so it was an unused, dead asset.
 - The visible "London.js" brand mark in the header is plain styled text
   (see 1.2), not an image or SVG.
-- `public/favicon.ico` is the only brand image actually wired up, via
-  `src/layouts/Base.astro:34`.
+- `src/layouts/Base.astro` wires up four brand images: `public/favicon.ico`
+  and `public/favicon.svg` (browser icons), `public/apple-touch-icon.png`
+  (home screen icon) and `public/social-card.png` (the image shown when a
+  page is shared).
 
 ### 1.4 Sibling: tokens.css colours
 
