@@ -4,10 +4,13 @@ import { formatInTimeZone } from 'date-fns-tz';
 import Container from '../common/Container.astro';
 import Arrow from '../icons/Arrow.astro';
 import { pickHeroEvents } from '@/lib/homeHero.ts';
+import { links } from '@/data/links.ts';
+import { nextEventCall } from '@/lib/nextEventCall.ts';
 
 const meetups = await getCollection('meetups');
 
 const { upcoming, lastEvent } = pickHeroEvents(meetups);
+const nextCall = nextEventCall(upcoming);
 
 const longDate = (date: Date) => formatInTimeZone(date, 'UTC', 'EEEE d MMMM yyyy');
 
@@ -76,13 +79,8 @@ const secondaryButton =
             {upcomingHostedBy && <p class="kicker mt-4">hosted by {upcomingHostedBy}</p>}
           </div>
           <div class="flex flex-col gap-3 sm:flex-row md:flex-col">
-            <a
-              href={upcoming.data.meetupUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class={primaryButton}
-            >
-              RSVP on Meetup
+            <a href={nextCall.href} target="_blank" rel="noopener noreferrer" class={primaryButton}>
+              {nextCall.label}
               <Arrow />
               <span class="sr-only"> (opens in a new tab)</span>
             </a>
@@ -93,19 +91,32 @@ const secondaryButton =
         </div>
       ) : (
         <div class="mt-8 pt-6 border-t border-brand-rule-on-yellow grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-          <p class="text-lg max-w-prose">We announce new events on Meetup first.</p>
+          <p class="text-lg max-w-prose">We announce every new event on Meetup.com first.</p>
           <div class="flex flex-col gap-3 sm:flex-row md:flex-col">
             <a
-              href="https://www.meetup.com/london-js"
+              href={links.meetupGroup}
               target="_blank"
               rel="noopener noreferrer"
               class={primaryButton}
             >
-              Join London.js on Meetup
+              Join London.js on Meetup.com
               <Arrow />
               <span class="sr-only"> (opens in a new tab)</span>
             </a>
-            <a href="/events" class={secondaryButton}>
+            <a
+              href={nextCall.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={secondaryButton}
+            >
+              {nextCall.label}
+              <Arrow />
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a
+              href="/events"
+              class="inline-flex items-center min-h-11 font-semibold underline underline-offset-4 hover:no-underline"
+            >
               Explore our past events
             </a>
           </div>

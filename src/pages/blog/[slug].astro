@@ -1,7 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
 import Container from '@/components/common/Container.astro';
-import Button from '@/components/common/Button.astro';
+import WithPromo from '@/components/promo/WithPromo.astro';
 import { getCollection, render } from 'astro:content';
 import { formatPostDate, publishedPosts, typeLabel, unsafeBody } from '@/lib/blog';
 import PhotoStrip from '@/components/gallery/PhotoStrip.astro';
@@ -63,55 +63,46 @@ const linkClass =
 ---
 
 <Base title={`${title} | London.js`} description={summary} flush>
-  <section class="border-b border-brand-rule-on-ink" aria-labelledby="post-title">
-    <Container>
-      <div class="py-10 md:py-14">
-        <p class="kicker text-brand-yellow">
-          <time datetime={date}>{formatPostDate(date)}</time> &middot; {typeLabel(type)}
-        </p>
-        <h1 id="post-title" class="mt-2 max-w-3xl text-4xl md:text-5xl font-bold tracking-tight">
-          {title}
-        </h1>
-        <p class="mt-4 text-brand-mute-on-ink">
-          By {author.name}
-          {author.role && <span>, {author.role}</span>}
-        </p>
-        {author.linkedin && (
-          <a href={author.linkedin} target="_blank" rel="noopener noreferrer" class={linkClass}>
-            LinkedIn
-            <span class="sr-only"> profile of {author.name} (opens in a new tab)</span>
-          </a>
-        )}
-        {cover && (
-          <img
-            src={cover.src}
-            alt={cover.alt}
-            loading="lazy"
-            decoding="async"
-            class="mt-6 w-full max-w-3xl rounded-lg"
-          />
-        )}
-      </div>
-    </Container>
-  </section>
-
-  <section aria-label="The post">
-    <Container>
-      <div class="grid gap-6 py-10 md:py-14 lg:grid-cols-3 lg:items-start">
-        <div class="lg:col-span-2 rounded-xl bg-brand-cream text-brand-ink break-words p-6 md:p-10 prose md:prose-lg max-w-none prose-headings:text-brand-ink prose-p:text-brand-ink prose-strong:text-brand-ink prose-a:text-brand-ink prose-a:underline prose-a:underline-offset-4 marker:text-brand-ink-soft">
-          <Content />
+  <WithPromo>
+    <section slot="intro" class="border-b border-brand-rule-on-ink" aria-labelledby="post-title">
+      <Container>
+        <div class="py-10 md:py-14">
+          <p class="kicker text-brand-yellow">
+            <time datetime={date}>{formatPostDate(date)}</time> &middot; {typeLabel(type)}
+          </p>
+          <h1 id="post-title" class="mt-2 max-w-3xl text-4xl md:text-5xl font-bold tracking-tight">
+            {title}
+          </h1>
+          <p class="mt-4 text-brand-mute-on-ink">
+            By {author.name}
+            {author.role && <span>, {author.role}</span>}
+          </p>
+          {author.linkedin && (
+            <a href={author.linkedin} target="_blank" rel="noopener noreferrer" class={linkClass}>
+              LinkedIn
+              <span class="sr-only"> profile of {author.name} (opens in a new tab)</span>
+            </a>
+          )}
+          {cover && (
+            <img
+              src={cover.src}
+              alt={cover.alt}
+              loading="lazy"
+              decoding="async"
+              class="mt-6 w-full max-w-3xl rounded-lg"
+            />
+          )}
         </div>
-        <div class="rounded-xl bg-brand-surface p-6 md:p-8">
-          <h2 class="text-2xl font-bold tracking-tight">Come to the next one</h2>
-          <p class="mt-2 text-brand-mute-on-ink">We announce new events on Meetup first.</p>
-          <Button
-            href="https://www.meetup.com/london-js"
-            external
-            class="mt-4 focus-visible:outline-brand-cream"
-          >
-            Join London.js on Meetup
-          </Button>
-          <div class="mt-6 flex flex-col items-start border-t border-brand-rule-on-ink pt-4">
+      </Container>
+    </section>
+
+    <section aria-label="The post">
+      <Container>
+        <div class="py-10 md:py-14">
+          <div class="rounded-xl bg-brand-cream text-brand-ink break-words p-6 md:p-10 prose md:prose-lg max-w-none prose-headings:text-brand-ink prose-p:text-brand-ink prose-strong:text-brand-ink prose-a:text-brand-ink prose-a:underline prose-a:underline-offset-4 marker:text-brand-ink-soft">
+            <Content />
+          </div>
+          <div class="mt-4 flex flex-wrap gap-x-6">
             {event && (
               <a href={`/events/${event}/`} class={linkClass}>
                 Explore this event
@@ -122,13 +113,13 @@ const linkClass =
             </a>
           </div>
         </div>
-      </div>
-    </Container>
-  </section>
-  {stripPhotos.length > 0 && (
-    <PhotoStrip
-      photos={stripPhotos}
-      total={post.data.photos ? stripPhotos.length : chosen.length}
-    />
-  )}
+      </Container>
+    </section>
+    {stripPhotos.length > 0 && (
+      <PhotoStrip
+        photos={stripPhotos}
+        total={post.data.photos ? stripPhotos.length : chosen.length}
+      />
+    )}
+  </WithPromo>
 </Base>

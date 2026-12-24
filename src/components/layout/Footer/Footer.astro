@@ -2,6 +2,7 @@
 import Container from '../../common/Container.astro';
 import { getCollection } from 'astro:content';
 import { publishedPosts } from '@/lib/blog';
+import { links } from '@/data/links.ts';
 
 const currentYear = new Date().getFullYear();
 const hasPosts = publishedPosts(await getCollection('blog')).length > 0;
@@ -63,13 +64,13 @@ const newTab = { target: '_blank', rel: 'noopener noreferrer' };
             </a>
           </li>
           <li>
-            <a href="https://www.linkedin.com/company/london-js" class={linkClass} {...newTab}>
+            <a href={links.linkedin} class={linkClass} {...newTab}>
               LinkedIn<span class="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
           <li>
-            <a href="https://www.meetup.com/london-js" class={linkClass} {...newTab}>
-              Meetup<span class="sr-only"> (opens in a new tab)</span>
+            <a href={links.meetupGroup} class={linkClass} {...newTab}>
+              Meetup.com<span class="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
         </ul>

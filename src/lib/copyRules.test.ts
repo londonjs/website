@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { links } from '../data/links';
+import { nextEventCall } from './nextEventCall';
 
 // Checks the source of pages and components against docs/content-style.md,
 // sections 1, 8 and 9, and the event line-ups for placeholders. Event
@@ -54,12 +56,17 @@ const banned = [
   /\u2014/,
   /['"`](See|Go to the) /,
   /['"`]All posts['"`]/,
+  /\bMeetup members\b/,
+  /\bRSVPs\b/,
+  // Only nextEventCall() may name this: it must not show when no event is listed.
+  /Register for our next event/i,
 ];
 
 const allowedCalls = [
-  'Join London.js on Meetup',
+  'Join London.js on Meetup.com',
+  'Register for this event on Meetup.com',
   'Read our blog posts',
-  'View this event on Meetup',
+  'View this event on Meetup.com',
   'Get in touch with London.js',
 ];
 
@@ -89,17 +96,33 @@ describe('page and component source', () => {
       it(`${file}: calls to action use the standard wording`, () => {
         for (const text of linkTexts(source)) {
           expect(/^(See |Go to the )/i.test(text) || text === 'All posts', text).toBe(false);
-          if (/^(Join|Explore|Read|Get in touch|View)\b/.test(text)) {
-            const ok =
-              allowedCalls.includes(text) ||
-              text.startsWith('Explore ') ||
-              (text === 'Join on Meetup' && file.endsWith('Navigation.astro'));
+          if (/^(Join|Register|RSVP|Explore|Read|Get in touch|View)\b/.test(text)) {
+            const ok = allowedCalls.includes(text) || text.startsWith('Explore ');
             expect(ok, text).toBe(true);
           }
+          // A link that names Meetup names it in full: Meetup.com.
+          expect(/\bMeetup(?!\.com)\b/.test(text), text).toBe(false);
         }
       });
     }
   }
+});
+
+describe('next event call to action', () => {
+  it('registers for the event when one is listed', () => {
+    const meetupUrl = 'https://www.meetup.com/london-js/events/1/';
+    expect(nextEventCall({ data: { meetupUrl } })).toEqual({
+      label: 'Register for our next event on Meetup.com',
+      href: meetupUrl,
+    });
+  });
+
+  it('explores the events page when none is listed', () => {
+    expect(nextEventCall(undefined)).toEqual({
+      label: 'Explore our events on Meetup.com',
+      href: links.meetupEvents,
+    });
+  });
 });
 
 describe('event line-ups', () => {
@@ -111,6 +134,12 @@ describe('event line-ups', () => {
         expect(talk.title).not.toMatch(/\p{Extended_Pictographic}/u);
         expect(talk.title).toBe(talk.title.trim());
         expect(talk.speaker.name).not.toMatch(/\b(to be announced|tba|tbc)\b/i);
+      }
+    });
+
+    it(`${f}: notes say register on Meetup.com, not RSVP`, () => {
+      for (const item of data.thingsToNote.items) {
+        expect(item).not.toMatch(/\bRSVP|\bMeetup(?!\.com)\b/);
       }
     });
   }
@@ -126,8 +155,8 @@ describe('the checks catch what they should', () => {
     expect(
       linkTexts('<a href="/x">See past events<span class="sr-only"> (opens)</span></a>')
     ).toEqual(['See past events']);
-    expect(linkTexts('<Button href="/x">Join on Meetup <Arrow /></Button>')).toEqual([
-      'Join on Meetup',
+    expect(linkTexts('<Button href="/x">Join London.js on Meetup.com <Arrow /></Button>')).toEqual([
+      'Join London.js on Meetup.com',
     ]);
   });
 });

@@ -47,7 +47,7 @@ vi.mock('astro/runtime/server/index.js', () => ({
                 <div class="flex flex-col">
                   <a href="/" class="text-3xl font-black">London.js</a>
                   <p class="text-sm font-medium" role="status">
-                    <span class="font-semibold">${(props.members as number).toLocaleString()}</span> Meetup members
+                    <span class="font-semibold">${(props.members as number).toLocaleString()}</span> members on Meetup.com
                   </p>
                 </div>
                 <nav class="hidden md:flex">Navigation</nav>
@@ -109,7 +109,7 @@ describe('Header Component', () => {
     const paragraphElement = document.querySelector('p.text-sm');
     expect(paragraphElement).not.toBeNull();
     const fullText = paragraphElement?.textContent?.replace(/\s+/g, ' ').trim();
-    expect(fullText).toBe('12,345 Meetup members');
+    expect(fullText).toBe('12,345 members on Meetup.com');
   });
 
   test('does not render member count when members is undefined', async () => {

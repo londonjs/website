@@ -85,12 +85,12 @@ const refreshmentsHtml = refreshments.markdown
       <div class="mt-8">
         {status === 'upcoming' ? (
           <Button href={meetupUrl} external variant="primary">
-            RSVP on Meetup
+            Register for this event on Meetup.com
             <Arrow />
           </Button>
         ) : (
           <Button href={meetupUrl} external variant="secondary">
-            View this event on Meetup
+            View this event on Meetup.com
             <Arrow />
           </Button>
         )}
@@ -98,6 +98,8 @@ const refreshmentsHtml = refreshments.markdown
     </div>
   </Container>
 </section>
+
+<slot name="after-intro" />
 
 {talks.length > 0 && (
   <EventSection id="talks-title" title="Talks">

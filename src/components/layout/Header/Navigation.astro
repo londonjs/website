@@ -1,9 +1,9 @@
 ---
 import GitHubLogo from '@/components/icons/GitHub.astro';
 import LinkedInLogo from '@/components/icons/LinkedIn.astro';
-import MeetupLogo from '@/components/icons/Meetup.astro';
 import { getCollection } from 'astro:content';
 import { publishedPosts } from '@/lib/blog';
+import { links } from '@/data/links.ts';
 
 interface Props {
   class?: string;
@@ -19,8 +19,8 @@ const linkClass =
 const iconClass = 'inline-flex items-center justify-center min-h-11 min-w-11 rounded-lg';
 ---
 
-<nav aria-label="Main" class={`flex gap-6 lg:items-center ${className}`}>
-  <div class="flex flex-col lg:flex-row gap-2 lg:gap-6">
+<nav aria-label="Main" class={`flex gap-6 lg:items-center lg:gap-3 xl:gap-6 ${className}`}>
+  <div class="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-3 xl:gap-6">
     <a href="/events" class={linkClass}>
       Events
     </a>
@@ -44,12 +44,12 @@ const iconClass = 'inline-flex items-center justify-center min-h-11 min-w-11 rou
       About
     </a>
     <a
-      href="https://www.meetup.com/london-js"
+      href={links.meetupGroup}
       target="_blank"
       rel="noopener noreferrer"
-      class={linkClass}
+      class="inline-flex items-center justify-center min-h-11 rounded-xl bg-brand-yellow text-brand-ink self-start px-4 lg:self-auto lg:bg-brand-ink lg:text-brand-cream lg:px-3 xl:px-4 font-semibold text-lg whitespace-nowrap hover:bg-brand-cream lg:hover:bg-brand-ink-soft transition-colors"
     >
-      Join on Meetup<span class="sr-only"> (opens in a new tab)</span>
+      Join London.js on Meetup.com<span class="sr-only"> (opens in a new tab)</span>
     </a>
   </div>
   <div class="flex gap-2">
@@ -63,22 +63,13 @@ const iconClass = 'inline-flex items-center justify-center min-h-11 min-w-11 rou
       <GitHubLogo class="w-6 h-6" />
     </a>
     <a
-      href="https://www.linkedin.com/company/london-js"
+      href={links.linkedin}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="London.js on LinkedIn (opens in a new tab)"
       class={iconClass}
     >
       <LinkedInLogo class="w-6 h-6" />
-    </a>
-    <a
-      href="https://www.meetup.com/london-js"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="London.js on Meetup (opens in a new tab)"
-      class={iconClass}
-    >
-      <MeetupLogo class="w-6 h-6" />
     </a>
   </div>
 </nav>

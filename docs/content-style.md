@@ -14,6 +14,7 @@ These rules keep the site consistent. They apply to every visitor-facing string:
 - No exclamation marks in page copy, titles or descriptions **(tested for event descriptions and page text)**.
 - No em dashes. Use a full stop, a comma or brackets **(tested for page source)**.
 - Talk titles, speaker names and roles, and the published Code of Conduct appear as their authors wrote them. These rules do not apply to them.
+- Speaker roles may use the comma format, whatever separator the author used: `Senior Engineer, Vercel`.
 
 ## 2. Inclusion
 
@@ -25,8 +26,9 @@ These rules keep the site consistent. They apply to every visitor-facing string:
 ## 3. Facts and figures
 
 - Publish only facts the organisers have confirmed.
-- Counts and statistics (members, RSVPs, events, ratings) live in `src/data/stats.ts`. Never type one into page copy. Round "more than" figures with `moreThan()`.
+- Counts and statistics (members, registrations, events, ratings) live in `src/data/stats.ts`. Never type one into page copy. Round "more than" figures with `moreThan()`.
 - Write the date a figure was read in `stats.asOf`.
+- Name the Meetup figures `members on Meetup.com` and `registrations`, never `Meetup members` or `RSVPs` **(tested for page source)**.
 
 ## 4. Page titles
 
@@ -68,12 +70,25 @@ These rules keep the site consistent. They apply to every visitor-facing string:
 
 ## 8. Links and calls to action
 
-- Buttons and call-to-action links start with a verb and say what happens: `Join London.js on Meetup`, `Explore our past events`. Navigation, card titles and links inside a sentence name the page they open.
+- Buttons and call-to-action links start with a verb and say what happens: `Join London.js on Meetup.com`, `Explore our past events`. Navigation, card titles and links inside a sentence name the page they open.
 - Never `click here`, `read more` or a bare URL **(tested for `click here` and `read more`)**.
 - The link text matches the page it opens. Do not promise a section the page does not have.
 - External links open in a new tab and carry the hidden text `(opens in a new tab)`.
 - One main call to action per section.
-- Standard calls to action: `Join London.js on Meetup` (the header keeps `Join on Meetup`), `Explore ...` for links round the site, `Read our blog posts`, `View this event on Meetup` and `Get in touch with London.js` **(tested)**.
+- Standard calls to action **(tested)**:
+  - `Join London.js on Meetup.com` links to the group, in the header too.
+  - `Register for our next event on Meetup.com` links to the next event's Meetup.com page. Use it only when an event is listed.
+  - `Explore our events on Meetup.com` takes its place when no event is listed, and links to the group's events page. `src/lib/nextEventCall.ts` picks between the two.
+  - `Explore earlier London.js events on Meetup.com` links to the group, from the Events page.
+  - `Register for this event on Meetup.com` is the button on an upcoming event's own page.
+  - `View this event on Meetup.com` is the button on a past event's page.
+  - `Explore ...` for links round the site and `Read our blog posts`.
+  - `Get in touch with London.js` is the contact link and heading on the About page.
+  - `Send us your talk idea` is the contact link and heading on the Speak page.
+  - `Tell us about your venue or sponsorship` is the contact link and heading on the Host page.
+- Write `Meetup.com` in every link that names it **(tested)**. Use "join" for the group and "register" for an event. Do not use "RSVP" in a call to action.
+- Link the first mention of another page or site in each section. Do not send the reader somewhere without a link.
+- The call-to-action panel (`src/components/promo/`) holds calls to action only, in this order: join, register, speak, host or sponsor. A page never shows the block that links to itself.
 
 ## 9. Event format
 
