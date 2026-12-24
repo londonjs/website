@@ -17,6 +17,8 @@ jobs:
           cache: 'npm'
       - run: npm install --global npm@11.21.3
       - run: npm ci
+      - run: npm install --package-lock-only --ignore-scripts
+      - run: git diff --exit-code package-lock.json
       - run: npm audit --audit-level=high
   ci:
     runs-on: ubuntu-latest
