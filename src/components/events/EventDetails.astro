@@ -8,6 +8,7 @@ import Arrow from '../icons/Arrow.astro';
 import Map from '../maps/Map.astro';
 import EventSection from './EventSection.astro';
 import { markdownToHtml } from '../../utils/markdown';
+import { links } from '../../data/links';
 
 interface Props {
   meetup: CollectionEntry<'meetups'>;
@@ -83,14 +84,19 @@ const refreshmentsHtml = refreshments.markdown
         )}
       </dl>
       <div class="mt-8">
-        {status === 'upcoming' ? (
+        {status === 'upcoming' && meetupUrl ? (
           <Button href={meetupUrl} external variant="primary">
             Register for this event on Meetup.com
             <Arrow />
           </Button>
-        ) : (
+        ) : meetupUrl ? (
           <Button href={meetupUrl} external variant="secondary">
             View this event on Meetup.com
+            <Arrow />
+          </Button>
+        ) : (
+          <Button href={links.meetupEvents} external variant="primary">
+            Explore our events on Meetup.com
             <Arrow />
           </Button>
         )}

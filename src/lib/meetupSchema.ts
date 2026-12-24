@@ -22,7 +22,7 @@ export const meetupSchema = z.object({
     mapLink: z.url().optional(),
     coordinates: z.object({ lat: z.number(), lon: z.number() }).optional(),
   }),
-  meetupUrl: z.url(),
+  meetupUrl: z.url().optional(),
   description: z.object({
     markdown: z.string(),
   }),
