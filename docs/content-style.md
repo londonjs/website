@@ -86,7 +86,7 @@ These rules keep the site consistent. They apply to every visitor-facing string:
   - `Get in touch with London.js` is the contact link and heading on the About page.
   - `Send us your talk idea` is the contact link and heading on the Speak page.
   - `Tell us about your venue or sponsorship` is the contact link and heading on the Host page.
-- Write `Meetup.com` in every link that names it **(tested)**. Use "join" for the group and "register" for an event. Do not use "RSVP" in a call to action.
+- Write `Meetup.com` every time you name it, in links and in text **(tested)**. Use "join" for the group and "register" for an event. Never write "RSVP" **(tested)**.
 - Link the first mention of another page or site in each section. Do not send the reader somewhere without a link.
 - The call-to-action panel (`src/components/promo/`) holds calls to action only, in this order: join, register, speak, host or sponsor. A page never shows the block that links to itself.
 
