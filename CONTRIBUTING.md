@@ -8,6 +8,7 @@ Thank you for your interest in contributing to the London.js website! This docum
 
 - **Node.js 22** or later
 - **npm 11** or later (Node.js 22 ships an older one; CI uses npm 11)
+- To change dependencies, run npm 11.21.3 (`npx -y npm@11.21.3 install ...`) so `package-lock.json` matches what CI writes; CI fails a pull request whose lockfile differs.
 - **gitleaks** (for pre-commit secret scanning)
 
 ### Installing gitleaks
