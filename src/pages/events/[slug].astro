@@ -4,6 +4,8 @@ import { formatInTimeZone } from 'date-fns-tz';
 import Base from '../../layouts/Base.astro';
 import EventDetails from '../../components/events/EventDetails.astro';
 import PhotoStrip from '../../components/gallery/PhotoStrip.astro';
+import WithPromo from '../../components/promo/WithPromo.astro';
+import PromoBar from '../../components/promo/PromoBar.astro';
 import { eventLabel, photosForEvent, toGalleryPhoto } from '../../lib/photoGallery';
 
 export async function getStaticPaths() {
@@ -27,9 +29,12 @@ const stripPhotos = await Promise.all(
   description={meetup.data.description.markdown}
   flush
 >
-  <EventDetails meetup={meetup}>
-    {stripPhotos.length > 0 && (
-      <PhotoStrip slot="photos" photos={stripPhotos} total={eventPhotos.length} />
-    )}
-  </EventDetails>
+  <WithPromo currentEvent={meetup.data.slug}>
+    <EventDetails meetup={meetup}>
+      <PromoBar slot="after-intro" currentEvent={meetup.data.slug} />
+      {stripPhotos.length > 0 && (
+        <PhotoStrip slot="photos" photos={stripPhotos} total={eventPhotos.length} />
+      )}
+    </EventDetails>
+  </WithPromo>
 </Base>

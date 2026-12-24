@@ -7,6 +7,15 @@ import OrganiserCard from '@/components/about/OrganiserCard.astro';
 import { organisers } from '@/data/organisers';
 import { stats } from '@/data/stats.ts';
 import { moreThan } from '@/lib/moreThan.ts';
+import WithPromo from '@/components/promo/WithPromo.astro';
+import { links } from '@/data/links.ts';
+import { getCollection } from 'astro:content';
+import { pickHeroEvents } from '@/lib/homeHero.ts';
+import { nextEventCall } from '@/lib/nextEventCall.ts';
+
+const { upcoming } = pickHeroEvents(await getCollection('meetups'));
+const nextCall = nextEventCall(upcoming);
+const inline = 'font-semibold text-brand-yellow underline underline-offset-4';
 ---
 
 <Base
@@ -14,158 +23,184 @@ import { moreThan } from '@/lib/moreThan.ts';
   description="About London.js, a JavaScript meetup in London since 2016. Talks for the tech-curious and anyone working with or learning JavaScript."
   flush
 >
-  <section class="border-b border-brand-rule-on-ink" aria-labelledby="about-title">
-    <Container>
-      <div class="py-10 md:py-14">
-        <p class="kicker text-brand-yellow">// about</p>
-        <h1 id="about-title" class="mt-2 text-4xl md:text-5xl font-bold tracking-tight">
-          A JavaScript meetup in London
-        </h1>
-        <p class="mt-4 text-lg max-w-prose">
-          Learn, Share, Use JavaScript. London.js has brought people working with JavaScript
-          together since 2016.
-        </p>
-        <div class="mt-4 flex flex-wrap gap-x-6">
-          <a
-            href="https://www.meetup.com/london-js"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
-          >
-            Join London.js on Meetup<span class="sr-only"> (opens in a new tab)</span>
-          </a>
+  <WithPromo>
+    <section slot="intro" class="border-b border-brand-rule-on-ink" aria-labelledby="about-title">
+      <Container>
+        <div class="py-10 md:py-14">
+          <p class="kicker text-brand-yellow">// about</p>
+          <h1 id="about-title" class="mt-2 text-4xl md:text-5xl font-bold tracking-tight">
+            A JavaScript meetup in London
+          </h1>
+          <p class="mt-4 text-lg max-w-prose">
+            Learn, Share, Use JavaScript. London.js has brought people working with JavaScript
+            together since 2016.
+          </p>
           <a
             href="#get-in-touch"
-            class="inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
+            class="mt-4 inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
           >
             Get in touch with London.js
           </a>
         </div>
-      </div>
-    </Container>
-  </section>
+      </Container>
+    </section>
 
-  <AboutCard id="what-title" title="What happens at London.js">
-    <p class="max-w-prose">
-      We run events full of talks about JavaScript and the tools and practices around it. Each event
-      has two or more talks of about 20 minutes, with time to ask questions. Events usually take
-      place at a venue provided by our host, with food and drink.
-    </p>
-  </AboutCard>
+    <AboutCard id="what-title" title="What happens at London.js">
+      <p class="max-w-prose">
+        We run events full of talks about JavaScript and the tools and practices around it. Each
+        event has two or more talks of about 20 minutes, with time to ask questions. Events usually
+        take place at a venue provided by our host, with food and drink.
+      </p>
+    </AboutCard>
 
-  <AboutCard id="story-title" title="Our story so far">
-    <p class="max-w-prose">
-      London.js held its first Meetup event in August 2016. The London.js organisers relaunched the
-      meetup in September 2022 and have run {stats.eventsSinceRelaunch} events since.
-    </p>
-    <p class="max-w-prose">
-      Since the relaunch, London.js has received more than {moreThan(stats.rsvpsSinceRelaunch)}{' '}
-      RSVPs. Across all our events, members rate London.js {stats.rating} out of 5 from{' '}
-      {stats.ratings} Meetup ratings.
-    </p>
-    <p class="max-w-prose">
-      When members rate an event on Meetup, the words they pick most often are engaging, welcoming
-      host and met new people.
-    </p>
-    <p class="max-w-prose">
-      <a
-        href="/events/"
-        class="inline-flex items-center min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
-      >
-        Explore our past events and talks
-      </a>
-    </p>
-  </AboutCard>
+    <AboutCard id="story-title" title="The London.js story">
+      <p class="max-w-prose">
+        London.js held its first event at SapientNitro in Spital Square in August 2016. We
+        relaunched it at Netflix, London in September 2022 and have run {stats.eventsSinceRelaunch}{' '}
+        events since.
+      </p>
+      <p class="max-w-prose">
+        Since the relaunch, London.js has received more than {moreThan(stats.rsvpsSinceRelaunch)}{' '}
+        registrations. Across all our events, members rate London.js {stats.rating} out of 5 from{' '}
+        {stats.ratings} ratings on{' '}
+        <a href={links.meetupGroup} target="_blank" rel="noopener noreferrer" class={inline}>
+          Meetup.com<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        .
+      </p>
+      <p class="max-w-prose">
+        When members rate an event, the words they pick most often are engaging, welcoming host and
+        met new people.
+      </p>
+      <p class="max-w-prose">
+        <a
+          href="/events/"
+          class="inline-flex items-center min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
+        >
+          Explore our past events and talks
+        </a>
+      </p>
+    </AboutCard>
 
-  <AboutCard id="who-title" title="Who is London.js for?">
-    <p class="max-w-prose">
-      All levels are welcome, from the tech-curious to seasoned professionals. London.js is for
-      anyone working with or learning JavaScript. Come as you are, and bring your questions, your
-      projects and your curiosity. Our{' '}
-      <a
-        href="/code-of-conduct/"
-        class="font-semibold text-brand-yellow underline underline-offset-4"
-      >
-        Code of Conduct
-      </a>{' '}
-      sets out what we expect from everyone who takes part.
-    </p>
-  </AboutCard>
+    <AboutCard id="who-title" title="Who is London.js for?">
+      <p class="max-w-prose">
+        All levels are welcome, from the tech-curious to seasoned professionals. London.js is for
+        anyone working with or learning JavaScript. Come as you are, and bring your questions, your
+        projects and your curiosity. Our{' '}
+        <a
+          href="/code-of-conduct/"
+          class="font-semibold text-brand-yellow underline underline-offset-4"
+        >
+          Code of Conduct
+        </a>{' '}
+        sets out what we expect from everyone who takes part.
+      </p>
+    </AboutCard>
 
-  <AboutCard id="first-time" title="First time at London.js?">
-    <h3 class="text-xl font-bold">Will I be the only person who is still learning JavaScript?</h3>
-    <p class="max-w-prose">
-      No. London.js draws people at every stage, and all levels are welcome. RSVP on Meetup and come
-      to our next event.
-    </p>
-    <h3 class="text-xl font-bold">What happens at an event?</h3>
-    <p class="max-w-prose">
-      Each event has two or more talks of about 20 minutes, food and drink, and time to meet people.
-      The event page gives the talks, start time and venue address.
-    </p>
-    <h3 class="text-xl font-bold">Do events cost anything?</h3>
-    <p class="max-w-prose">London.js events have been free so far.</p>
-    <h3 class="text-xl font-bold">Do I need to do anything before I come?</h3>
-    <p class="max-w-prose">
-      Please RSVP on Meetup. Places are limited and go to the first people to register.
-    </p>
-    <h3 class="text-xl font-bold">What if something feels wrong at an event?</h3>
-    <p class="max-w-prose">
-      Find a London.js organiser at the event. After the event, message us on LinkedIn or Meetup.
-      Read our{' '}
-      <a
-        href="/code-of-conduct/"
-        class="font-semibold text-brand-yellow underline underline-offset-4"
-      >
-        Code of Conduct
-      </a>
-      , which covers every London.js event.
-    </p>
-  </AboutCard>
+    <AboutCard id="first-time" title="First time at London.js?">
+      <h3 class="text-xl font-bold">Will I be the only person who is still learning JavaScript?</h3>
+      <p class="max-w-prose">
+        No. London.js draws people at every stage, and all levels are welcome.{' '}
+        <a href={nextCall.href} target="_blank" rel="noopener noreferrer" class={inline}>
+          {nextCall.label}
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        .
+      </p>
+      <h3 class="text-xl font-bold">What happens at an event?</h3>
+      <p class="max-w-prose">
+        Each event has two or more talks of about 20 minutes, food and drink, and time to meet
+        people. Each page in{' '}
+        <a href="/events/" class={inline}>
+          our events list
+        </a>{' '}
+        gives the talks, start time and venue address.
+      </p>
+      <h3 class="text-xl font-bold">Do events cost anything?</h3>
+      <p class="max-w-prose">London.js events have been free so far.</p>
+      <h3 class="text-xl font-bold">Do I need to do anything before I come?</h3>
+      <p class="max-w-prose">
+        Yes. Register for each event on{' '}
+        {upcoming ? (
+          <a href={links.meetupEvents} target="_blank" rel="noopener noreferrer" class={inline}>
+            our Meetup.com events page<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        ) : (
+          'our Meetup.com events page'
+        )}
+        . Places are limited and go to the first people to register.
+      </p>
+      <h3 class="text-xl font-bold">What if something feels wrong at an event?</h3>
+      <p class="max-w-prose">
+        Find a London.js organiser at the event. After the event,{' '}
+        <a href="#get-in-touch" class={inline}>
+          send us a message
+        </a>
+        . Read our{' '}
+        <a
+          href="/code-of-conduct/"
+          class="font-semibold text-brand-yellow underline underline-offset-4"
+        >
+          Code of Conduct
+        </a>
+        , which covers every London.js event.
+      </p>
+    </AboutCard>
 
-  <section class="border-b border-brand-rule-on-ink" aria-labelledby="organisers-title">
-    <Container>
-      <div class="py-10 md:py-14">
-        <h2 id="organisers-title" class="text-3xl md:text-4xl font-bold tracking-tight">
-          Meet the organisers
-        </h2>
-        <p class="mt-4 text-lg max-w-prose">
-          The organisers put the line-up together, publish each event on Meetup and run it.
-        </p>
-        <ul class="mt-6 grid gap-4 md:grid-cols-3">
-          {organisers.map((organiser) => (
-            <OrganiserCard organiser={organiser} />
-          ))}
-        </ul>
-      </div>
-    </Container>
-  </section>
-
-  <section
-    id="get-in-touch"
-    class="border-b border-brand-rule-on-ink"
-    aria-labelledby="contact-title"
-  >
-    <Container>
-      <div class="py-10 md:py-14">
-        <h2 id="contact-title" class="text-3xl md:text-4xl font-bold tracking-tight">
-          Get in touch with London.js
-        </h2>
-        <p class="mt-4 text-lg max-w-prose">
-          Questions about London.js? Message us on LinkedIn or on Meetup.
-        </p>
-        <p class="mt-2 text-lg max-w-prose">
-          In a gallery photo and want it removed? Message us and we'll take it down.
-        </p>
-        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-          <Button href="https://www.linkedin.com/company/london-js" external>
-            Message us on LinkedIn
-          </Button>
-          <Button href="https://www.meetup.com/london-js" variant="secondary" external>
-            Message us on Meetup
-          </Button>
+    <section
+      class="border-b border-brand-rule-on-ink"
+      id="organisers"
+      aria-labelledby="organisers-title"
+    >
+      <Container>
+        <div class="py-10 md:py-14">
+          <h2 id="organisers-title" class="text-3xl md:text-4xl font-bold tracking-tight">
+            Meet the organisers
+          </h2>
+          <p class="mt-4 text-lg max-w-prose">
+            We put the line-up together, publish each event on{' '}
+            <a href={links.meetupGroup} target="_blank" rel="noopener noreferrer" class={inline}>
+              Meetup.com<span class="sr-only"> (opens in a new tab)</span>
+            </a>{' '}
+            and run it.
+          </p>
+          <ul class="mt-6 grid gap-4 md:grid-cols-3">
+            {organisers.map((organiser) => (
+              <OrganiserCard organiser={organiser} />
+            ))}
+          </ul>
         </div>
-      </div>
-    </Container>
-  </section>
+      </Container>
+    </section>
+
+    <section
+      id="get-in-touch"
+      class="border-b border-brand-rule-on-ink"
+      aria-labelledby="contact-title"
+    >
+      <Container>
+        <div class="py-10 md:py-14">
+          <h2 id="contact-title" class="text-3xl md:text-4xl font-bold tracking-tight">
+            Get in touch with London.js
+          </h2>
+          <p class="mt-4 text-lg max-w-prose">Questions about London.js? Send us a message.</p>
+          <p class="mt-2 text-lg max-w-prose">
+            In a photo in{' '}
+            <a href="/gallery/" class={inline}>
+              our gallery
+            </a>{' '}
+            and want it removed? Message us and we'll take it down.
+          </p>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Button href={links.linkedin} external>
+              Message us on LinkedIn
+            </Button>
+            <Button href={links.meetupGroup} variant="secondary" external>
+              Message us on Meetup.com
+            </Button>
+          </div>
+        </div>
+      </Container>
+    </section>
+  </WithPromo>
 </Base>

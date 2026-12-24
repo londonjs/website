@@ -16,7 +16,7 @@ const stats = [
     value: members.toLocaleString('en-GB'),
     count: members,
     decimals: 0,
-    label: 'Meetup members',
+    label: 'members on Meetup.com',
   },
   {
     value: String(figures.eventsSinceRelaunch),
@@ -28,7 +28,7 @@ const stats = [
     value: String(figures.rating),
     count: figures.rating,
     decimals: 1,
-    label: `out of 5 from ${figures.ratings} Meetup ratings`,
+    label: `out of 5 from ${figures.ratings} ratings on Meetup.com`,
   },
 ];
 ---
@@ -41,8 +41,8 @@ const stats = [
         London.js by numbers
       </h2>
       <p class="mt-3 text-lg max-w-prose text-brand-mute-on-ink">
-        London.js began in 2016. The London.js organisers relaunched the meetup in September 2022,
-        and London.js has received more than {moreThan(figures.rsvpsSinceRelaunch)} RSVPs since.
+        London.js began in 2016. We relaunched it at Netflix in September 2022, and our events have
+        had more than {moreThan(figures.rsvpsSinceRelaunch)} registrations since.
       </p>
       <dl class="mt-6 grid gap-4 sm:grid-cols-3">
         {stats.map((stat) => (

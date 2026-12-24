@@ -24,4 +24,4 @@ On 23 November 2026 we gathered at Slack's London office in Salesforce Tower for
 
 Thank you to Slack for hosting and sponsoring the evening. Thank you also to Tom Kearsley, Daryl Cecile, Ryan Cormack, and Jason Pope and Megan Maguire for giving their talks.
 
-You can find us on [Meetup](https://www.meetup.com/london-js/).
+[Join London.js on Meetup.com](https://www.meetup.com/london-js/) to hear about our next event first.

@@ -1,0 +1,109 @@
+---
+// Calls to action only, in a fixed order: join on Meetup.com, register for the next event,
+// give a talk, host or sponsor. A page never shows the block that links to itself.
+import { getCollection } from 'astro:content';
+import { formatInTimeZone } from 'date-fns-tz';
+import Button from '@/components/common/Button.astro';
+import Arrow from '@/components/icons/Arrow.astro';
+import { pickHeroEvents } from '@/lib/homeHero.ts';
+import { links } from '@/data/links.ts';
+import { nextEventCall } from '@/lib/nextEventCall.ts';
+
+interface Props {
+  /** The block that would link to the page it is on. */
+  hide?: 'speak' | 'host';
+  /** Slug of the event on this page. Its own register button already sits in the page. */
+  currentEvent?: string;
+  /** The page already says "No date yet", so the panel does not say it again. */
+  noDateShown?: boolean;
+}
+
+const { hide, currentEvent, noDateShown } = Astro.props;
+const { upcoming } = pickHeroEvents(await getCollection('meetups'));
+const showRegister = !upcoming || upcoming.data.slug !== currentEvent;
+const nextCall = nextEventCall(upcoming);
+const longDate = (date: Date) => formatInTimeZone(date, 'UTC', 'EEEE d MMMM yyyy');
+
+// One filled button per panel: the event when there is one to register for, the group when not.
+const eventLeads = Boolean(upcoming);
+const onSurface = 'w-full text-center focus-visible:outline-brand-cream';
+const textLink =
+  'inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4';
+const heading = 'text-xl font-bold tracking-tight';
+const rule = 'border-t border-brand-rule-on-ink pt-4';
+---
+
+<div class="rounded-xl border-t-4 border-brand-yellow bg-brand-surface p-5">
+  <p class="kicker text-brand-yellow">// take_part</p>
+  <h2 id="promo-title" class="sr-only">
+    Take part in London.js
+  </h2>
+
+  <ul class="mt-3 space-y-4">
+    <li>
+      <h3 class={heading}>Hear about events first</h3>
+      <p class="mt-1 text-brand-mute-on-ink">We announce every new event on Meetup.com first.</p>
+      <Button
+        href={links.meetupGroup}
+        external
+        variant={eventLeads ? 'secondary' : 'primary'}
+        class={`mt-3 ${onSurface}`}
+      >
+        Join London.js on Meetup.com
+      </Button>
+    </li>
+
+    {showRegister && (
+      <li class={rule}>
+        {upcoming ? (
+          <>
+            <h3 class={heading}>{upcoming.data.title}</h3>
+            <p class="mt-1 text-brand-mute-on-ink">
+              {longDate(upcoming.data.date)}, {upcoming.data.startTime}.{' '}
+              {upcoming.data.location.venue}.
+            </p>
+          </>
+        ) : (
+          <>
+            <h3 class={heading}>Our next event</h3>
+            {!noDateShown && <p class="mt-1 text-brand-mute-on-ink">No date yet.</p>}
+          </>
+        )}
+        <Button
+          href={nextCall.href}
+          external
+          variant={eventLeads ? 'primary' : 'secondary'}
+          class={`mt-3 ${onSurface}`}
+        >
+          {nextCall.label}
+        </Button>
+      </li>
+    )}
+
+    {hide !== 'speak' && (
+      <li class={rule}>
+        <h3 class={heading}>Speak at an event</h3>
+        <p class="mt-1 text-brand-mute-on-ink">
+          Talks are about 20 minutes. First-time speakers are welcome.
+        </p>
+        <a href="/speak/" class={textLink}>
+          Give a talk at London.js
+          <Arrow />
+        </a>
+      </li>
+    )}
+
+    {hide !== 'host' && (
+      <li class={rule}>
+        <h3 class={heading}>Host or sponsor an event</h3>
+        <p class="mt-1 text-brand-mute-on-ink">
+          Offer a venue, or sponsor an event at someone else's venue.
+        </p>
+        <a href="/host/" class={textLink}>
+          Host or sponsor London.js
+          <Arrow />
+        </a>
+      </li>
+    )}
+  </ul>
+</div>
