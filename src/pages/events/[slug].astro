@@ -7,6 +7,7 @@ import PhotoStrip from '../../components/gallery/PhotoStrip.astro';
 import WithPromo from '../../components/promo/WithPromo.astro';
 import PromoBar from '../../components/promo/PromoBar.astro';
 import { eventLabel, photosForEvent, toGalleryPhoto } from '../../lib/photoGallery';
+import { eventStructuredData, toScriptJson } from '../../lib/eventStructuredData';
 
 export async function getStaticPaths() {
   const meetups = await getCollection('meetups');
@@ -29,6 +30,11 @@ const stripPhotos = await Promise.all(
   description={meetup.data.description.markdown}
   flush
 >
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={toScriptJson(eventStructuredData(meetup.data))}
+  />
   <WithPromo currentEvent={meetup.data.slug}>
     <EventDetails meetup={meetup}>
       <PromoBar slot="after-intro" currentEvent={meetup.data.slug} />
