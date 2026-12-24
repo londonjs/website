@@ -2,6 +2,8 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
+import { satteri } from '@astrojs/markdown-satteri';
+import satteriExternalLinks from './src/utils/satteriExternalLinks';
 
 export default defineConfig({
   site: 'https://london.js.org',
@@ -9,4 +11,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   integrations: [react()],
+  markdown: {
+    processor: satteri({ hastPlugins: [satteriExternalLinks()] }),
+  },
 });

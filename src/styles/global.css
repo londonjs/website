@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* The word filter in the Markdown link plugin is not a class name. */
+@source not '../utils/satteriExternalLinks.ts';
 @plugin '@tailwindcss/typography';
 
 @font-face {

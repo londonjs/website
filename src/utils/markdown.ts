@@ -2,6 +2,7 @@ import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
+import rehypeExternalLinks from './rehypeExternalLinks';
 
 /**
  * Converts a markdown string to HTML
@@ -12,6 +13,7 @@ export async function markdownToHtml(markdown: string): Promise<string> {
   const result = await unified()
     .use(remarkParse)
     .use(remarkRehype)
+    .use(rehypeExternalLinks)
     .use(rehypeStringify)
     .process(markdown);
 
