@@ -77,7 +77,7 @@ These rules keep the site consistent. They apply to every visitor-facing string:
 - One main call to action per section.
 - Standard calls to action **(tested)**:
   - `Join London.js on Meetup.com` links to the group, in the header too.
-  - `Register for our next event on Meetup.com` links to the next event's Meetup.com page. Use it only when an event is listed.
+  - `Register for our next event on Meetup.com` links to the next event's Meetup.com page. Use it only when an event is listed and its file has a `meetupUrl`. An upcoming event file may leave `meetupUrl` out until its Meetup.com listing exists; until then its text must not ask readers to register.
   - `Explore our events on Meetup.com` takes its place when no event is listed, and links to the group's events page. `src/lib/nextEventCall.ts` picks between the two.
   - `Explore earlier London.js events on Meetup.com` links to the group, from the Events page.
   - `Register for this event on Meetup.com` is the button on an upcoming event's own page.

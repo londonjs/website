@@ -52,7 +52,7 @@ export interface Meetup {
   doorsTime?: string;
   host?: Host;
   location: Location;
-  meetupUrl: string;
+  meetupUrl?: string;
   description: {
     markdown: string;
   };
