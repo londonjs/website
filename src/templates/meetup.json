@@ -47,8 +47,7 @@
   },
   "thingsToNote": {
     "items": [
-      "Register for this event on Meetup.com. Places are limited and go to the first people to register.",
-      "Bringing someone? Ask them to join London.js on Meetup.com and register for this event, so they are on the guest list."
+      "Thing to note, for example what to bring. Add the registration lines from a past event file only once meetupUrl holds the event's Meetup.com link."
     ],
     "markdown": false
   },
