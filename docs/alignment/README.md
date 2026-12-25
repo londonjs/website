@@ -85,14 +85,14 @@ Nov 2026).)
    pairs stay AA pass.
    Source: `docs/alignment/brand.md`, section 5, Recommendations, item 2.
 
-6. **Map the RSVP button hover and shadow colours onto ink-soft and
+6. **Map the register button hover and shadow colours onto ink-soft and
    ink-mute tokens.**
    Files: `src/components/events/EventDetails.astro`.
    Change: replace the `#444444` hover shade with `--color-brand-ink-soft`
    and the `#666666` shadow colour with `--color-brand-ink-mute`.
    Risk: low; one component file, contrast stays AA pass.
    Verify: run `docs/alignment/scripts/contrast.mjs` and confirm the
-   white-on-ink-soft pair stays AA pass; check the RSVP button hover state.
+   white-on-ink-soft pair stays AA pass; check the register button hover state.
    Source: `docs/alignment/brand.md`, section 5, Recommendations, item 3.
 
 7. **Fix the Talk 1/2 role strings and the Albany employer mismatch.**
