@@ -191,7 +191,7 @@ AI coding tools and agents are welcome here. If you use one:
 We review by risk, so what we need from you depends on what the change touches.
 
 - **Lower risk:** docs, content, styling, and components that add no dependency, for example a new meetup file or a CSS tweak. We review these on their merits. If the description lacks a statement that you read and tested every line, a maintainer will ask you to include it next time. It does not block the merge.
-- **Higher risk:** changes to `package.json`, any lockfile, `.github/`, build or CI configuration, or anything security-relevant, for example a dependency bump or a workflow edit. The PR description must state that you read and tested every line before we merge.
+- **Higher risk:** changes to `package.json`, any lockfile, `.github/`, build or CI configuration, or anything security-relevant, for example a dependency bump or a workflow edit. The PR description must state that you read and tested every line before we merge. The one exception is a pull request written by a maintainer's own agents: before merging, a maintainer may instead record on the pull request a cold review of its head commit by a separate agent that did not write the change, read every changed line and re-ran the checks. Only a maintainer can record that review, so no other contributor can use this exception.
 
 Maintainers may ask for changes, or close a PR that looks generated without review.
 
