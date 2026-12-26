@@ -109,7 +109,7 @@ Thank attendees, speakers, sponsors. Point to next event. Encourage feedback.
 
 ### Website Copy
 
-- Event pages: use the Meetup.com listing structure above as the base.
+- Event pages: the event description is one sentence, set out in `docs/content-style.md`. Use the Meetup listing structure above for Meetup only.
 - About section: describe the community, not the organisers.
 - Organiser bios: professional, consistent tone. Roles and contributions only.
 - First-timer FAQ: answer the questions people are too nervous to ask out loud.
@@ -117,6 +117,7 @@ Thank attendees, speakers, sponsors. Point to next event. Encourage feedback.
   Q: Is this for experienced developers only?
   A: Absolutely not. London.js is for anyone working with or learning
   JavaScript. Come as you are.
+- Follow `docs/content-style.md` for page titles, descriptions, headings, links and event data.
 
 ---
 
@@ -143,7 +144,7 @@ than the message delivers.
 **Sign-off:** From the organisers, not an individual.
 
 **Promises:** State only what is true. For example, "places go to the
-first to register," never a guarantee a place will be held.
+first people to register," never a guarantee a place will be held.
 
 **Example (placeholders only, no real people, companies, or links):**
 
@@ -153,7 +154,7 @@ Hi everyone 👋
 
 We are excited for this week's session and do not want anyone to miss out.
 
-A quick catch: space is limited, so places go to the first to register.
+A quick catch: space is limited, so places go to the first people to register.
 If you have not confirmed yet, please do so soon.
 
 Confirm your place here by Thursday 6pm: LINK

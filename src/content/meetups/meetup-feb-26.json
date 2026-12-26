@@ -10,7 +10,7 @@
   },
   "meetupUrl": "https://www.meetup.com/london-js/events/313172141/",
   "description": {
-    "markdown": "This is a mega link-up with two of our favourite London based companies - we're absolutely buzzing to have them supporting London.js!"
+    "markdown": "London.js hosted by Tessl and incident.io on Wednesday 25 February 2026, with three JavaScript talks."
   },
   "filename_convention": "meetup-feb-26",
   "talks": [
@@ -24,7 +24,7 @@
     {
       "speaker": {
         "name": "Merlin Mason",
-        "role": "Product Engineer, incident"
+        "role": "Product Engineer, incident.io"
       },
       "title": "Building a modern post-mortem writing experience"
     },
@@ -43,7 +43,7 @@
       "url": "https://tessl.io/"
     },
     {
-      "name": "Incident.io",
+      "name": "incident.io",
       "logo": "/incidentio.png",
       "url": "https://incident.io/"
     }
@@ -51,12 +51,12 @@
   "organizers": [
     {
       "name": "James McLeod",
-      "role": "Open Source Lead at NatWest Group",
+      "role": "Open Source Program Lead, NatWest Group",
       "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
     },
     {
       "name": "Jordan Potts",
-      "role": "Head of Technology at Albany Growth",
+      "role": "Head of Technology, Albany Growth",
       "linkedin": "https://www.linkedin.com/in/jordan-potts-albany/"
     },
     {
@@ -66,17 +66,17 @@
     }
   ],
   "refreshments": {
-    "description": "A variety of food & drink will be served. We will endeavour to cater for allergies & dietary requirements. This won't just be pizza & beer either...",
+    "description": "There will be a range of food and drink. We will do our best to cater for allergies and dietary needs.",
     "markdown": true
   },
   "thingsToNote": {
     "items": [
-      "A desire to explore JavaScript from different points of view is absolutely recommended",
-      "Feel free to bring your JS projects along",
-      "All engineering levels are welcome",
-      "Please RSVP to secure a place",
-      "Please ask plus 1's to sign up to the group & RSVP",
-      "Spaces are limited so techies get priority"
+      "Come curious. Different points of view on JavaScript are welcome.",
+      "Bring your JavaScript projects along if you like.",
+      "All levels are welcome.",
+      "Register for this event on Meetup.com. Places are limited and go to the first people to register.",
+      "Bringing someone? Ask them to join London.js on Meetup.com and register for this event, so they are on the guest list.",
+      "London.js is for everyone, whatever your background or experience."
     ],
     "markdown": false
   },

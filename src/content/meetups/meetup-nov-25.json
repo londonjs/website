@@ -10,21 +10,21 @@
   },
   "meetupUrl": "https://www.meetup.com/london-js/events/311885003/",
   "description": {
-    "markdown": "Our final event of 2025 - come & join us for an amazing end to a busy year!"
+    "markdown": "London.js hosted by Zoopla on Thursday 27 November 2025, with two JavaScript talks."
   },
   "filename_convention": "meetup-nov-25",
   "talks": [
     {
       "speaker": {
         "name": "Craig Aspinall",
-        "role": "Product Engineer at PortSwigger"
+        "role": "Product Engineer, PortSwigger"
       },
       "title": "How Not to Get Hacked by Job Applicants"
     },
     {
       "speaker": {
         "name": "Paweł Bacza",
-        "role": "Senior Software Engineer at Zoopla"
+        "role": "Senior Software Engineer, Zoopla"
       },
       "title": "Let's build an Agent. How hard it could be?"
     }
@@ -39,13 +39,13 @@
   "organizers": [
     {
       "name": "James McLeod",
-      "role": "Open Source Lead @ NatWest Group",
+      "role": "Open Source Program Lead, NatWest Group",
       "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
     },
     {
       "name": "Jordan Potts",
-      "role": "Head of Technology @ Albany Growth",
-      "linkedin": "https://www.linkedin.com/in/jordan-potts-numi/"
+      "role": "Head of Technology, Albany Growth",
+      "linkedin": "https://www.linkedin.com/in/jordan-potts-albany/"
     },
     {
       "name": "Will Laing",
@@ -54,17 +54,17 @@
     }
   ],
   "refreshments": {
-    "description": "A variety of food & drink will be served. We will endeavour to cater for allergies & dietary requirements. This won't just be pizza & beer either...",
+    "description": "There will be a range of food and drink. We will do our best to cater for allergies and dietary needs.",
     "markdown": false
   },
   "thingsToNote": {
     "items": [
-      "A desire to explore JavaScript from different points of view is absolutely recommended",
-      "Feel free to bring your JS projects along",
-      "All engineering levels are welcome",
-      "Please RSVP to secure a place",
-      "Please ask plus 1's to sign up to the group & RSVP",
-      "Spaces are limited so techies get priority"
+      "Come curious. Different points of view on JavaScript are welcome.",
+      "Bring your JavaScript projects along if you like.",
+      "All levels are welcome.",
+      "Register for this event on Meetup.com. Places are limited and go to the first people to register.",
+      "Bringing someone? Ask them to join London.js on Meetup.com and register for this event, so they are on the guest list.",
+      "London.js is for everyone, whatever your background or experience."
     ],
     "markdown": false
   },

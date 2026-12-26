@@ -40,6 +40,12 @@ content:
         type: string
         required: true
 
+      - name: doorsTime
+        label: Doors Open (HH:MM, Optional)
+        type: string
+        required: false
+        description: 'Use 24 hour time, for example 17:30. Shown as "Doors 17:30".'
+
       - name: location
         label: Location
         type: object
@@ -63,15 +69,35 @@ content:
         type: string
         required: true
 
+      - name: host
+        label: Host (Optional)
+        type: object
+        required: false
+        description: 'The company or group hosting the event. When set, its name is shown after "Hosted by" instead of the sponsor names.'
+        fields:
+          - name: name
+            label: Host Name
+            type: string
+            required: true
+          - name: logo
+            label: Host Logo (Optional, not shown yet)
+            type: string
+            required: false
+          - name: url
+            label: Host Website URL (Optional)
+            type: string
+            required: false
+
       - name: description
         label: Event Description
         type: object
         required: true
         fields:
           - name: markdown
-            label: Content
-            type: rich-text
+            label: Summary (one sentence)
+            type: string
             required: true
+            description: 'For example: London.js hosted by Zoopla on Thursday 27 February 2025, with four JavaScript talks. See docs/content-style.md.'
 
       - name: filename_convention
         label: Filename Convention (e.g., meetup-may-25)
@@ -102,6 +128,28 @@ content:
                 required: true
               - name: role
                 label: Speaker Role (Optional)
+                type: string
+                required: false
+              - name: photo
+                label: Speaker Photo (Optional, not shown yet)
+                type: string
+                required: false
+          - name: coSpeakers
+            label: Co-speakers (Optional)
+            type: object
+            list: true
+            required: false
+            fields:
+              - name: name
+                label: Co-speaker Name
+                type: string
+                required: true
+              - name: role
+                label: Co-speaker Role (Optional)
+                type: string
+                required: false
+              - name: photo
+                label: Co-speaker Photo (Optional, not shown yet)
                 type: string
                 required: false
           - name: title
@@ -171,7 +219,7 @@ content:
         type: object
         required: true
         default:
-          description: "A variety of food & drink will be served. We will endeavour to cater for allergies & dietary requirements. This won't just be pizza & beer either..."
+          description: 'There will be a range of food and drink. We will do our best to cater for allergies and dietary needs.'
           markdown: true
         fields:
           - name: description
@@ -189,12 +237,12 @@ content:
         required: true
         default:
           items:
-            - 'A desire to explore JavaScript from different points of view is absolutely recommended'
-            - 'Feel free to bring your JS projects along'
-            - 'All engineering levels are welcome'
-            - 'Please RSVP to secure a place'
-            - "Please ask plus 1's to sign up to the group & RSVP"
-            - 'Spaces are limited so techies get priority'
+            - 'Come curious. Different points of view on JavaScript are welcome.'
+            - 'Bring your JavaScript projects along if you like.'
+            - 'All levels are welcome.'
+            - 'Please RSVP on Meetup. Places are limited and go to the first to register.'
+            - 'Bringing someone? Ask them to join the Meetup group and RSVP too.'
+            - 'London.js is for everyone, whatever your background or experience.'
           markdown: false
         fields:
           - name: items

@@ -1,0 +1,36 @@
+---
+import { typeLabel, type PostType } from '@/lib/blog';
+
+interface Props {
+  types: PostType[];
+  current?: PostType;
+}
+
+const { types, current } = Astro.props;
+
+const linkClass =
+  'inline-flex items-center min-h-11 px-4 rounded-xl border-2 border-brand-cream font-semibold hover:bg-brand-cream hover:text-brand-ink aria-[current=page]:bg-brand-cream aria-[current=page]:text-brand-ink';
+---
+
+{types.length >= 2 && (
+  <nav aria-label="Post types">
+    <ul class="flex flex-wrap gap-2">
+      <li>
+        <a href="/blog/" class={linkClass} aria-current={current ? undefined : 'page'}>
+          All
+        </a>
+      </li>
+      {types.map((type) => (
+        <li>
+          <a
+            href={`/blog/type/${type}/`}
+            class={linkClass}
+            aria-current={current === type ? 'page' : undefined}
+          >
+            {typeLabel(type)}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

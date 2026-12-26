@@ -1,0 +1,50 @@
+---
+// Phones and tablets only: the two Meetup.com buttons, and no other text, after the page intro.
+// From the lg breakpoint the panel on the right does this job, so the bar is not rendered there.
+import { getCollection } from 'astro:content';
+import Button from '@/components/common/Button.astro';
+import Container from '@/components/common/Container.astro';
+import { pickHeroEvents } from '@/lib/homeHero.ts';
+import { links } from '@/data/links.ts';
+import { nextEventCall } from '@/lib/nextEventCall.ts';
+
+interface Props {
+  currentEvent?: string;
+}
+
+const { currentEvent } = Astro.props;
+const { upcoming } = pickHeroEvents(await getCollection('meetups'));
+const showRegister = !upcoming || upcoming.data.slug !== currentEvent;
+const eventLeads = Boolean(upcoming);
+const nextCall = nextEventCall(upcoming);
+---
+
+<section class="lg:hidden border-b border-brand-rule-on-ink" aria-labelledby="promo-bar-title">
+  <Container>
+    <div class="py-6">
+      <h2 id="promo-bar-title" class="sr-only">
+        Join London.js
+      </h2>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <Button
+          href={links.meetupGroup}
+          external
+          variant={eventLeads ? 'secondary' : 'primary'}
+          class="text-center"
+        >
+          Join London.js on Meetup.com
+        </Button>
+        {showRegister && (
+          <Button
+            href={nextCall.href}
+            external
+            variant={eventLeads ? 'primary' : 'secondary'}
+            class="text-center"
+          >
+            {nextCall.label}
+          </Button>
+        )}
+      </div>
+    </div>
+  </Container>
+</section>

@@ -85,14 +85,14 @@ Nov 2026).)
    pairs stay AA pass.
    Source: `docs/alignment/brand.md`, section 5, Recommendations, item 2.
 
-6. **Map the RSVP button hover and shadow colours onto ink-soft and
+6. **Map the register button hover and shadow colours onto ink-soft and
    ink-mute tokens.**
    Files: `src/components/events/EventDetails.astro`.
    Change: replace the `#444444` hover shade with `--color-brand-ink-soft`
    and the `#666666` shadow colour with `--color-brand-ink-mute`.
    Risk: low; one component file, contrast stays AA pass.
    Verify: run `docs/alignment/scripts/contrast.mjs` and confirm the
-   white-on-ink-soft pair stays AA pass; check the RSVP button hover state.
+   white-on-ink-soft pair stays AA pass; check the register button hover state.
    Source: `docs/alignment/brand.md`, section 5, Recommendations, item 3.
 
 7. **Fix the Talk 1/2 role strings and the Albany employer mismatch.**
@@ -121,14 +121,14 @@ Nov 2026).)
   renders acceptably at the existing type scale.
   Source: `docs/alignment/brand.md`, section 5, Recommendations, item 4.
 
-- **Outcome:** adopt the sibling's SVG wordmark and icon as the website's
-  brand mark, replacing the plain text header and the unused `.avif` file.
-  Files: `public/` (new SVG assets), the header component, removal of
-  `public/logo.avif`.
-  Acceptance criteria: a decision is made on which wordmark and icon
-  variant suits the yellow background; the header renders the chosen SVG
-  in place of the plain text wordmark; the unused `logo.avif` is removed; a
-  visual and layout check confirms no regression.
+- **Outcome:** keep the plain text wordmark in the header, set in Inter
+  Tight, and remove the unused `.avif` file. London.js has no logo file;
+  the sibling's SVG wordmark and icon are another organisation's marks
+  and must not be used for London.js.
+  Files: the header component, removal of `public/logo.avif`.
+  Acceptance criteria: the header keeps the text wordmark in Inter Tight;
+  the unused `logo.avif` is removed; no sibling SVG file is added to
+  `public/`; a visual and layout check confirms no regression.
   Source: `docs/alignment/brand.md`, section 5, Recommendations, item 5.
 
 - **Outcome:** fix the yellow-text-on-white nav hover state, which fails

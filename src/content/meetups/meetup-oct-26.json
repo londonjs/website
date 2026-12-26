@@ -1,0 +1,71 @@
+{
+  "title": "London.js @ VEED.IO",
+  "date": "2026-10-28",
+  "startTime": "18:00",
+  "endTime": "20:30",
+  "location": {
+    "venue": "VEED.IO",
+    "address": "17-18 Clere Street, London, EC2A 4LJ"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/316953049/",
+  "description": {
+    "markdown": "London.js hosted by VEED.IO on Wednesday 28 October 2026, with two JavaScript talks."
+  },
+  "filename_convention": "meetup-oct-26",
+  "talks": [
+    {
+      "speaker": {
+        "name": "Joséphine Parquet",
+        "role": "Head of API Products, VEED"
+      },
+      "title": "Prompt to Video: Building a Video-Editing Agent"
+    },
+    {
+      "speaker": {
+        "name": "Sam Starling",
+        "role": "Founding Engineer, Semaloop"
+      },
+      "title": "Using LLMs to punch above my weight"
+    }
+  ],
+  "sponsors": [
+    {
+      "name": "VEED.IO",
+      "logo": "/sponsors/veed.png",
+      "url": "https://www.veed.io/"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    },
+    {
+      "name": "Jordan Potts",
+      "role": "Head of Technology, Albany Growth",
+      "linkedin": "https://www.linkedin.com/in/jordan-potts-albany/"
+    },
+    {
+      "name": "Will Laing",
+      "role": "Co-Founder, Plan:it",
+      "linkedin": "https://www.linkedin.com/in/willhlaing/"
+    }
+  ],
+  "refreshments": {
+    "description": "There will be a range of food and drink. We will do our best to cater for allergies and dietary needs.",
+    "markdown": true
+  },
+  "thingsToNote": {
+    "items": [
+      "Come curious. Different points of view on JavaScript are welcome.",
+      "Bring your JavaScript projects along if you like.",
+      "All levels are welcome.",
+      "Register for this event on Meetup.com. Places are limited and go to the first people to register.",
+      "Bringing someone? Ask them to join London.js on Meetup.com and register for this event, so they are on the guest list.",
+      "London.js is for everyone, whatever your background or experience."
+    ],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

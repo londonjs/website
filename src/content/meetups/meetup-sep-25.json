@@ -4,13 +4,13 @@
   "startTime": "18:00",
   "endTime": "21:00",
   "location": {
-    "venue": "VEED",
+    "venue": "VEED.IO",
     "address": "17-18 Clere St, London EC2A 4LJ",
     "mapLink": "https://maps.app.goo.gl/fX5nME1fF2wLtfHZA"
   },
   "meetupUrl": "https://www.meetup.com/london-js/events/310468158/",
   "description": {
-    "markdown": "Our 6th event of 2025 & first event back after our Summer break 🎉"
+    "markdown": "London.js hosted by VEED.IO on Thursday 4 September 2025, with three JavaScript talks."
   },
   "filename_convention": "meetup-sep-25",
   "talks": [
@@ -33,12 +33,12 @@
         "name": "Khadija Al-Selini & Nkechi Anyanwu",
         "role": "Founding Engineers, Vouchsafe"
       },
-      "title": " How We Built an Agentic Crew in TypeScript"
+      "title": "How We Built an Agentic Crew in TypeScript"
     }
   ],
   "sponsors": [
     {
-      "name": "VEED",
+      "name": "VEED.IO",
       "logo": "/sponsors/veed.png",
       "url": "https://www.veed.io/"
     }
@@ -51,8 +51,8 @@
     },
     {
       "name": "Jordan Potts",
-      "role": "Head of Contract, Albany Growth",
-      "linkedin": "https://www.linkedin.com/in/jordan-potts-numi/"
+      "role": "Head of Technology, Albany Growth",
+      "linkedin": "https://www.linkedin.com/in/jordan-potts-albany/"
     },
     {
       "name": "Will Laing",
@@ -62,17 +62,17 @@
     }
   ],
   "refreshments": {
-    "description": "A variety of food & drink will be served. We will endeavour to cater for allergies & dietary requirements. This won't just be pizza & beer either...",
+    "description": "There will be a range of food and drink. We will do our best to cater for allergies and dietary needs.",
     "markdown": true
   },
   "thingsToNote": {
     "items": [
-      "A desire to explore JavaScript from different points of view is absolutely recommended",
-      "Feel free to bring your JS projects along",
-      "All engineering levels are welcome",
-      "Please RSVP to secure a place",
-      "Please ask plus 1's to sign up to the group & RSVP",
-      "Spaces are limited so techies get priority"
+      "Come curious. Different points of view on JavaScript are welcome.",
+      "Bring your JavaScript projects along if you like.",
+      "All levels are welcome.",
+      "Register for this event on Meetup.com. Places are limited and go to the first people to register.",
+      "Bringing someone? Ask them to join London.js on Meetup.com and register for this event, so they are on the guest list.",
+      "London.js is for everyone, whatever your background or experience."
     ],
     "markdown": false
   },

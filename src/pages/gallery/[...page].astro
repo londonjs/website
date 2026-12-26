@@ -1,0 +1,120 @@
+---
+import Base from '@/layouts/Base.astro';
+import Container from '@/components/common/Container.astro';
+import PhotoTile from '@/components/gallery/PhotoTile.astro';
+import { getCollection } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import { PHOTOS_PER_PAGE } from '@/lib/photos';
+import { toGalleryPhoto } from '@/lib/photoGallery';
+import Lightbox from '@/components/gallery/Lightbox.astro';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const meetups = await getCollection('meetups');
+  const dateOf = new Map(meetups.map((m) => [m.id, m.data.date.getTime()]));
+  const photos = (await getCollection('photos')).sort((a, b) => {
+    const da = a.data.event ? (dateOf.get(a.data.event.id) ?? 0) : 0;
+    const db = b.data.event ? (dateOf.get(b.data.event.id) ?? 0) : 0;
+    return db - da || a.id.localeCompare(b.id);
+  });
+  return paginate(photos, { pageSize: PHOTOS_PER_PAGE });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const eventTitle = new Map(
+  (await getCollection('meetups')).map((m) => [
+    m.id,
+    `${m.data.title}, ${m.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' })}`,
+  ])
+);
+const photos = await Promise.all(
+  page.data.map((entry) =>
+    toGalleryPhoto(entry, entry.data.event ? eventTitle.get(entry.data.event.id) : undefined)
+  )
+);
+const title =
+  page.currentPage === 1
+    ? 'Photos from our events | London.js'
+    : `Photos from our events, page ${page.currentPage} | London.js`;
+const baseDescription = 'Photos from London.js events in London, shared under CC BY 4.0.';
+const description =
+  page.currentPage === 1 ? baseDescription : `${baseDescription} Page ${page.currentPage}.`;
+---
+
+<Base title={title} description={description} flush>
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="gallery-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <p class="kicker text-brand-yellow">// gallery</p>
+        <h1 id="gallery-title" class="mt-2 text-4xl md:text-5xl font-bold tracking-tight">
+          Gallery
+        </h1>
+        <p class="mt-4 max-w-2xl text-lg">
+          Photos from London.js events. Select a photo to see it full size. Each photo is shared
+          under CC BY 4.0, and the photographer is named on it.
+        </p>
+        <p class="mt-2 max-w-2xl text-lg">
+          In a photo and want it removed?{' '}
+          <a
+            href="/about/#get-in-touch"
+            class="font-semibold text-brand-yellow underline underline-offset-4"
+          >
+            Contact us through the About page
+          </a>{' '}
+          and we'll take it down.
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <section aria-label="Photo gallery" class="py-8 md:py-12">
+    <Container>
+      <ul id="gallery" class="photo-grid" data-lightbox>
+        {photos.map((photo) => (
+          <PhotoTile photo={photo} />
+        ))}
+      </ul>
+      <p id="gallery-status" class="sr-only" aria-live="polite"></p>
+      {page.url.next && (
+        <p class="mt-8 text-center">
+          <a
+            id="show-more"
+            href={page.url.next.replace(/\/?$/, '/')}
+            class="inline-flex items-center justify-center min-h-11 px-6 border-2 border-brand-yellow font-semibold hover:bg-brand-yellow hover:text-brand-ink"
+          >
+            Show more photos
+          </a>
+        </p>
+      )}
+    </Container>
+  </section>
+  <Lightbox />
+</Base>
+
+<script>
+  const gallery = document.getElementById('gallery');
+  if (gallery) {
+    const more = document.getElementById('show-more') as HTMLAnchorElement | null;
+    const status = document.getElementById('gallery-status');
+    more?.addEventListener('click', async (event) => {
+      event.preventDefault();
+      more.setAttribute('aria-busy', 'true');
+      try {
+        const html = await (await fetch(more.href)).text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const items = [...doc.querySelectorAll('#gallery > li')];
+        const first = items[0]?.querySelector('a');
+        items.forEach((li) => gallery.append(document.importNode(li, true)));
+        const next = doc.getElementById('show-more') as HTMLAnchorElement | null;
+        if (next) more.href = next.href;
+        else more.parentElement?.remove();
+        if (status) status.textContent = `${items.length} more photos shown.`;
+        const firstHere = first && gallery.querySelector(`a[href="${first.getAttribute('href')}"]`);
+        (firstHere as HTMLElement | null)?.focus();
+      } catch {
+        window.location.href = more.href;
+      } finally {
+        more.removeAttribute('aria-busy');
+      }
+    });
+  }
+</script>
