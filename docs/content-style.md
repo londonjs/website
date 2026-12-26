@@ -106,3 +106,4 @@ These rules keep the site consistent. They apply to every visitor-facing string:
 
 - Change visitor-facing copy by pull request, and list every changed string as old and new in the description.
 - Check the change against this file before you open the pull request.
+- Approved copy is locked by `src/lib/__snapshots__/copy.lock.txt`. When the owner approves a change, update it with `npx vitest run src/lib/copyLock.test.ts -u` in the same pull request; the snapshot diff is the old and new list. Never update it for wording the owner has not approved.

@@ -64,6 +64,8 @@ If you need to bypass hooks (not recommended), use `git commit --no-verify`.
 
 Follow the [content style rules](docs/content-style.md) for any visitor-facing text. `npm test` checks page titles, event titles and descriptions, and the page and component source, against them.
 
+Adding an event or a blog post, or changing any page text, also changes `src/lib/__snapshots__/copy.lock.txt`. Run `npx vitest run src/lib/copyLock.test.ts -u` and commit the updated file with your change, so reviewers see the old and new text.
+
 ### Adding a New Meetup
 
 1. Create a new JSON file in `src/content/meetups/`
