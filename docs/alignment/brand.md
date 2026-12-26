@@ -19,8 +19,8 @@ Source repositories checked:
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `#f0db4e` | `src/styles/global.css:20`, `src/layouts/Base.astro:44`, `src/components/common/Card.astro:20`, `src/components/common/Button.astro:16` (two uses on the line), `src/components/layout/Header/MobileMenu.astro:14`, `src/components/layout/Header/MobileMenu.astro:23`, `src/components/layout/Header/Header.astro:40`, `src/components/layout/Header/Navigation.astro:19`, `:23`, `:26`, `:36`, `:45`, `:54` |
 | `#333333` | widely used as the ink colour, for example `src/layouts/Base.astro:44`, `src/styles/global.css:20`, `src/components/layout/Header/Header.astro:18`, `src/components/events/EventDetails.astro:25,47,58`                                                                                                                                                                                                       |
-| `#666666` | `src/components/events/EventDetails.astro:47` (RSVP button shadow)                                                                                                                                                                                                                                                                                                                                            |
-| `#444444` | `src/components/events/EventDetails.astro:47` (RSVP button hover background)                                                                                                                                                                                                                                                                                                                                  |
+| `#666666` | `src/components/events/EventDetails.astro:47` (register button shadow)                                                                                                                                                                                                                                                                                                                                        |
+| `#444444` | `src/components/events/EventDetails.astro:47` (register button hover background)                                                                                                                                                                                                                                                                                                                              |
 | `#FFF`    | `src/components/icons/LinkedIn.astro:14` (icon glyph fill, not a text colour)                                                                                                                                                                                                                                                                                                                                 |
 
 ### 1.2 Website fonts
@@ -168,13 +168,13 @@ website ink on white (card and header body text)
   fg #333333 / bg #FFFFFF - ratio 12.63:1 - AA normal: PASS - AA large: PASS
 sibling ink on white (same text, token swapped)
   fg #161514 / bg #FFFFFF - ratio 18.24:1 - AA normal: PASS - AA large: PASS
-white on website ink (RSVP button, EventDetails.astro:47)
+white on website ink (register button, EventDetails.astro:47)
   fg #FFFFFF / bg #333333 - ratio 12.63:1 - AA normal: PASS - AA large: PASS
-white on website ink hover shade (RSVP button hover)
+white on website ink hover shade (register button hover)
   fg #FFFFFF / bg #444444 - ratio 9.74:1 - AA normal: PASS - AA large: PASS
-white on sibling ink (RSVP button, token swapped)
+white on sibling ink (register button, token swapped)
   fg #FFFFFF / bg #161514 - ratio 18.24:1 - AA normal: PASS - AA large: PASS
-white on sibling ink-soft (RSVP button hover, token swapped)
+white on sibling ink-soft (register button hover, token swapped)
   fg #FFFFFF / bg #3A3631 - ratio 11.99:1 - AA normal: PASS - AA large: PASS
 sibling accent-ink from tokens.css oklch(0.45 0.14 70) converted to #844200, on sibling cream background
   fg #844200 / bg #F2EEE4 - ratio 6.57:1 - AA normal: PASS - AA large: PASS
@@ -237,7 +237,7 @@ layout or spacing utility needs to change for this.
    across its locations in 1.1. **QUICK WIN**: same shape of change as
    (1), contrast improves and stays AA pass on every pair measured.
 3. Replace the `#444444` hover shade and `#666666` shadow colour on the
-   RSVP button with `--color-brand-ink-soft` and `--color-brand-ink-mute`.
+   register button with `--color-brand-ink-soft` and `--color-brand-ink-mute`.
    **QUICK WIN**: one component file, contrast stays AA pass.
 4. Fix the dead `font-poppins` and `font-arial` utility classes, then
    point body text at `--font-brand-sans` ("Inter Tight") to match the
