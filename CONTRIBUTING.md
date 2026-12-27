@@ -181,7 +181,7 @@ Anyone who appears in a photo and wants it removed can ask through the London.js
 AI coding tools and agents are welcome here. If you use one:
 
 - **Say so in your PR description.** Name the tool and what it did, for example "drafted with an AI agent, reviewed and tested by me".
-- **You are the author.** Read every line, run `npm test` and `npm run build` yourself, and be ready to explain and change the code in review.
+- **You are the author.** Read every line, run `npm test` and `npm run build` yourself, and be ready to explain and change the code in review. The one exception is a pull request written by a maintainer's own agents, which may rely on a recorded cold review instead (see [How we review AI-assisted PRs](#how-we-review-ai-assisted-prs) below).
 - **Keep it small.** One issue per PR. Large generated changes are hard to review and may be closed.
 - **Keep it clean.** Never paste secrets, personal data or code you don't have the right to share into an AI tool or a PR.
 - **Agents follow the same rules.** An agent working for you must follow this guide, the PR template and [AGENTS.md](AGENTS.md).
