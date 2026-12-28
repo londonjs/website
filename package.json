@@ -36,14 +36,14 @@
     ]
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.9",
+    "@astrojs/react": "^7.1.11",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "astro": "^7.4.14",
+    "astro": "^7.5.3",
     "date-fns": "^4.4.0",
     "date-fns-tz": "^3.2.0",
-    "node-html-parser": "^9.0.22",
+    "node-html-parser": "^9.0.23",
     "photoswipe": "5.4.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
