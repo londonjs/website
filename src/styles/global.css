@@ -36,11 +36,14 @@
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
-/* One focus style everywhere: it takes the text colour, so it reads on ink,
-   on yellow and on cream alike. */
-:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 3px;
+/* Default focus ring in the text colour. It sits in the base layer so a
+   component can set its own ring colour with focus-visible:outline-* where
+   the text colour would not reach 3:1 against the background. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
 }
 
 /* Small mono label used above headings. */
