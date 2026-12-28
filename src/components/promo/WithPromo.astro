@@ -1,0 +1,29 @@
+---
+// Page content on the left and the call-to-action panel on the right from the lg breakpoint.
+// The panel is sticky only when the window is tall enough to show all of it. Below lg, a short bar follows the page intro and the full panel follows the content.
+import PromoBar from './PromoBar.astro';
+import PromoPanel from './PromoPanel.astro';
+
+interface Props {
+  hide?: 'speak' | 'host';
+  currentEvent?: string;
+  noDateShown?: boolean;
+}
+
+const { hide, currentEvent, noDateShown } = Astro.props;
+const hasIntro = Astro.slots.has('intro');
+---
+
+<div class="mx-auto w-full max-w-7xl lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-10 lg:px-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+  <div class="min-w-0 lg:[&_.max-w-7xl]:px-0">
+    <slot name="intro" />
+    {hasIntro && <PromoBar currentEvent={currentEvent} />}
+    <slot />
+  </div>
+  <aside
+    aria-labelledby="promo-title"
+    class="px-4 py-10 sm:px-6 md:py-14 lg:top-0 lg:self-start lg:px-0 lg:py-10 lg:[@media(min-height:52rem)]:sticky"
+  >
+    <PromoPanel hide={hide} currentEvent={currentEvent} noDateShown={noDateShown} />
+  </aside>
+</div>

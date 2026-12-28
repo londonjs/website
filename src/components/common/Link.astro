@@ -10,7 +10,7 @@ const { href, external = false, class: className = '', underline = true } = Astr
 
 const externalProps = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 
-const classes = `text-[#333333] font-bold ${underline ? 'hover:underline' : ''} ${className}`;
+const classes = `text-brand-yellow font-bold ${underline ? 'underline underline-offset-4' : ''} ${className}`;
 ---
 
 <a href={href} class={classes} {...externalProps}>

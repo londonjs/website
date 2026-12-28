@@ -1,0 +1,74 @@
+---
+import type { GalleryPhoto } from '@/lib/photoGallery';
+interface Props {
+  photo: GalleryPhoto;
+}
+const { photo } = Astro.props;
+const ratio = photo.width / photo.height;
+---
+
+<li class="photo-tile" style={`--r:${ratio.toFixed(4)};background:${photo.colour}`}>
+  <a
+    href={photo.full}
+    data-pswp-width={photo.width}
+    data-pswp-height={photo.height}
+    data-caption={[photo.event, photo.caption, photo.credit].filter(Boolean).join('. ')}
+    class="block h-full focus-visible:outline-4 focus-visible:outline-brand-yellow focus-visible:outline-offset-2"
+  >
+    <img
+      src={photo.thumb}
+      srcset={photo.thumbSet}
+      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 40vw, 60vw"
+      alt={photo.alt}
+      width={photo.width}
+      height={photo.height}
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover"
+    />
+  </a>
+</li>
+
+<style is:global>
+  .photo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+  }
+  .photo-grid::after {
+    content: '';
+    flex-grow: 999;
+  }
+  .photo-tile {
+    flex-grow: calc(var(--r) * 100);
+    flex-basis: calc(var(--r) * 9rem);
+    height: 9rem;
+    overflow: hidden;
+    border-radius: 0.25rem;
+  }
+  @media (min-width: 768px) {
+    .photo-tile {
+      flex-basis: calc(var(--r) * 13rem);
+      height: 13rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .photo-tile img {
+      animation: photo-in 400ms ease-out both;
+    }
+    .photo-tile a:hover img {
+      transform: scale(1.03);
+      transition: transform 200ms ease-out;
+    }
+  }
+  @keyframes photo-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+</style>

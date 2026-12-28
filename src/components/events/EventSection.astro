@@ -1,0 +1,23 @@
+---
+import Container from '../common/Container.astro';
+
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section class="border-b border-brand-rule-on-ink" aria-labelledby={id}>
+  <Container>
+    <div class="py-10 md:py-14">
+      <h2 id={id} class="text-3xl md:text-4xl font-bold tracking-tight">
+        {title}
+      </h2>
+      <div class="mt-6">
+        <slot />
+      </div>
+    </div>
+  </Container>
+</section>

@@ -1,5 +1,7 @@
 # Shared event data: alignment analysis
 
+**Status, December 2026.** This note records a comparison made on 23 November 2026. Since then the website's event file and schema have changed: the three roles the table quotes from the November file now use the "Role, Company" form, and the schema has optional `doorsTime`, `coSpeakers` and `location.coordinates` fields. The table below is kept as history; read the current values in `src/content/meetups/` and `src/lib/meetupSchema.ts`.
+
 This report compares the website's event data (`src/content/meetups/*.json`, schema in `src/content.config.ts`) with the equivalent facts held in the slides repository (content pack, `AGENTS.md`, and `slides.jsx`). It covers the November 2026 event, a field-by-field map of the website schema against the slides repo, and a recommendation for a single source of truth.
 
 ## Live event drift (23 Nov 2026)

@@ -1,9 +1,9 @@
 import { describe, test, expect } from 'vitest';
 import { generateSlug } from './slug';
 
-// A timestamp without an offset is read as local time, so the formatted
-// date is 2026-11-23 in every time zone (midday UTC is not, from UTC+12).
-const DATE = '2026-11-23T12:00:00';
+// Event files give the date as a day with no time. It is read as midnight
+// UTC and formatted in UTC, so the slug is the same in every time zone.
+const DATE = '2026-11-23';
 
 describe('generateSlug', () => {
   test('prefixes the slug with the event date', () => {

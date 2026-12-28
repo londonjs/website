@@ -11,17 +11,15 @@ const { isOpen } = Astro.props;
 
 <div
   id="mobile-menu"
-  class={`fixed inset-0 bg-brand-yellow transform ${isOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out md:hidden z-100`}
+  class={`fixed inset-0 bg-brand-ink text-brand-cream transform ${isOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out lg:hidden z-100 overflow-y-auto`}
   inert={!isOpen}
 >
-  <div class="bg-white border-4 border-[#333333] rounded-3xl shadow-[4px_4px_0_#333333] p-6 m-4">
+  <div class="p-6">
     <div class="flex justify-between items-center mb-8">
-      <a href="/" class="text-3xl font-black">
-        London.js
-      </a>
+      <p class="kicker text-brand-yellow">// menu</p>
       <button
         id="close-menu"
-        class="p-2 hover:text-brand-yellow transition-colors"
+        class="inline-flex items-center justify-center min-h-11 min-w-11 rounded-lg"
         aria-label="Close menu"
       >
         <Close />

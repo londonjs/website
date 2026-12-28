@@ -1,7 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
+import { formatInTimeZone } from 'date-fns-tz';
 import Base from '../../layouts/Base.astro';
 import EventDetails from '../../components/events/EventDetails.astro';
+import PhotoStrip from '../../components/gallery/PhotoStrip.astro';
+import WithPromo from '../../components/promo/WithPromo.astro';
+import PromoBar from '../../components/promo/PromoBar.astro';
+import { eventLabel, photosForEvent, toGalleryPhoto } from '../../lib/photoGallery';
+import { eventStructuredData, toScriptJson } from '../../lib/eventStructuredData';
 
 export async function getStaticPaths() {
   const meetups = await getCollection('meetups');
@@ -12,8 +18,29 @@ export async function getStaticPaths() {
 }
 
 const { meetup } = Astro.props;
+const eventDate = formatInTimeZone(meetup.data.date, 'UTC', 'd MMMM yyyy');
+const eventPhotos = photosForEvent(await getCollection('photos'), meetup.id);
+const stripPhotos = await Promise.all(
+  eventPhotos.slice(0, 6).map((entry) => toGalleryPhoto(entry, eventLabel(meetup)))
+);
 ---
 
-<Base title={`${meetup.data.title} | London.js`}>
-  <EventDetails meetup={meetup} />
+<Base
+  title={`${meetup.data.title}, ${eventDate} | London.js`}
+  description={meetup.data.description.markdown}
+  flush
+>
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={toScriptJson(eventStructuredData(meetup.data))}
+  />
+  <WithPromo currentEvent={meetup.data.slug}>
+    <EventDetails meetup={meetup}>
+      <PromoBar slot="after-intro" currentEvent={meetup.data.slug} />
+      {stripPhotos.length > 0 && (
+        <PhotoStrip slot="photos" photos={stripPhotos} total={eventPhotos.length} />
+      )}
+    </EventDetails>
+  </WithPromo>
 </Base>

@@ -1,0 +1,84 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { organisers } from '@/data/organisers';
+import { formatPostDate, postHref, typeLabel } from '@/lib/blog';
+import { getCollection } from 'astro:content';
+import { cardThumb, photosForEvent } from '@/lib/photoGallery';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  headingLevel?: 2 | 3;
+}
+
+const { post, headingLevel = 2 } = Astro.props;
+const { title, date, type, summary, author, cover } = post.data;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const isLink = type === 'link';
+const organiser = organisers.find((person) => person.name === author.name);
+let thumb: { src: string; srcSet: string } | undefined;
+if (cover === undefined) {
+  const photos = await getCollection('photos');
+  const meetup = (await getCollection('meetups')).find((m) => m.data.slug === post.data.event);
+  const first = post.data.photos
+    ? photos.find((photo) => photo.id === post.data.photos?.[0])
+    : meetup
+      ? photosForEvent(photos, meetup.id)[0]
+      : undefined;
+  thumb = first ? await cardThumb(first) : undefined;
+}
+---
+
+<article class="rounded-xl bg-brand-surface p-5">
+  {cover && (
+    <img
+      src={cover.src}
+      alt={cover.alt}
+      loading="lazy"
+      decoding="async"
+      class="mb-4 w-full rounded-lg"
+    />
+  )}
+  {thumb && (
+    <img
+      src={thumb.src}
+      srcset={thumb.srcSet}
+      sizes="(min-width: 1024px) 30vw, 90vw"
+      alt=""
+      loading="lazy"
+      decoding="async"
+      class="mb-4 aspect-video w-full rounded-lg object-cover"
+    />
+  )}
+  <p class="kicker text-brand-yellow">
+    <time datetime={date}>{formatPostDate(date)}</time> &middot; {typeLabel(type)}
+  </p>
+  <Heading class="mt-2 text-2xl font-bold tracking-tight">
+    <a
+      href={postHref(post)}
+      target={isLink ? '_blank' : undefined}
+      rel={isLink ? 'noopener noreferrer' : undefined}
+      class="inline-flex items-center min-h-11 underline underline-offset-4 hover:text-brand-yellow"
+    >
+      {title}
+      {isLink && <span class="sr-only"> (opens in a new tab)</span>}
+    </a>
+  </Heading>
+  <p class="mt-2 text-brand-mute-on-ink">{summary}</p>
+  <div class="mt-4 flex items-center gap-3">
+    {organiser && (
+      <img
+        src={organiser.image}
+        alt=""
+        width="40"
+        height="40"
+        loading="lazy"
+        decoding="async"
+        class="h-10 w-10 shrink-0 rounded-full object-cover"
+      />
+    )}
+    <p class="min-w-0">
+      By {author.name}
+      {author.role && <span>, {author.role}</span>}
+    </p>
+  </div>
+</article>

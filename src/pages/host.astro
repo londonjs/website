@@ -1,0 +1,188 @@
+---
+import Base from '@/layouts/Base.astro';
+import Container from '@/components/common/Container.astro';
+import Button from '@/components/common/Button.astro';
+import PastHosts from '@/components/home/PastHosts.astro';
+import { getMeetupMembers } from '@/lib/getMeetupMembers.ts';
+import { stats } from '@/data/stats.ts';
+import { moreThan } from '@/lib/moreThan.ts';
+import WithPromo from '@/components/promo/WithPromo.astro';
+import { links } from '@/data/links.ts';
+
+let members = stats.fallbackMembers;
+try {
+  members = await getMeetupMembers();
+} catch {
+  // Keep the fallback when Meetup cannot be reached at build time.
+}
+
+const inline = 'font-semibold text-brand-yellow underline underline-offset-4';
+---
+
+<Base
+  title="Host or sponsor an event | London.js"
+  description="Host or sponsor a London.js event. Offer a venue for JavaScript talks, or sponsor an event at another venue. We handle the line-up and the listing."
+  flush
+>
+  <WithPromo hide="host">
+    <section slot="intro" class="border-b border-brand-rule-on-ink" aria-labelledby="host-title">
+      <Container>
+        <div class="py-10 md:py-14">
+          <p class="kicker text-brand-yellow">// host</p>
+          <h1 id="host-title" class="mt-2 text-4xl md:text-5xl font-bold tracking-tight">
+            Host or sponsor a London.js event
+          </h1>
+          <div class="mt-4 space-y-4">
+            <p class="text-lg max-w-prose">
+              London.js is a JavaScript meetup in London, with more than {moreThan(members)} members
+              on Meetup.com. Events usually take place at a venue provided by our host.
+            </p>
+            <p class="text-lg max-w-prose">
+              Have a room for 100 or more people? Host an event. Company offices and other suitable
+              venues are welcome. No room?{' '}
+              <a href="#sponsor" class={inline}>
+                Sponsor an event
+              </a>{' '}
+              at another venue.
+            </p>
+          </div>
+          <a
+            href="#get-in-touch"
+            class="mt-4 inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
+          >
+            Tell us about your venue or sponsorship
+          </a>
+        </div>
+      </Container>
+    </section>
+
+    <section class="border-b border-brand-rule-on-ink" aria-labelledby="hosting-title">
+      <Container>
+        <div class="py-10 md:py-14">
+          <h2 id="hosting-title" class="text-3xl md:text-4xl font-bold tracking-tight">
+            What a host usually provides
+          </h2>
+          <div class="mt-6 rounded-xl bg-brand-surface p-6 space-y-4">
+            <ul class="list-disc pl-6 space-y-2 text-lg max-w-prose">
+              <li>A room for 100 or more people.</li>
+              <li>A screen, a microphone and AV for the talks.</li>
+              <li>Food and drink for attendees.</li>
+              <li>Building access and security on the day.</li>
+            </ul>
+            <p class="text-lg max-w-prose">
+              Every event needs food and drink as well as a venue. We prefer one company to provide
+              both, as it keeps organising simple. If that does not suit you, tell us and we can
+              adapt.
+            </p>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section class="border-b border-brand-rule-on-ink" aria-labelledby="handle-title">
+      <Container>
+        <div class="py-10 md:py-14">
+          <h2 id="handle-title" class="text-3xl md:text-4xl font-bold tracking-tight">
+            What we handle
+          </h2>
+          <div class="mt-6 rounded-xl bg-brand-surface p-6">
+            <ul class="list-disc pl-6 space-y-2 text-lg max-w-prose">
+              <li>The line-up of speakers.</li>
+              <li>The event listing on Meetup.com and its promotion.</li>
+              <li>
+                Running the event, under our{' '}
+                <a
+                  href="/code-of-conduct/"
+                  class="font-semibold text-brand-yellow underline underline-offset-4"
+                >
+                  Code of Conduct
+                </a>
+                .
+              </li>
+              <li>The guest list for your building's security.</li>
+            </ul>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section class="border-b border-brand-rule-on-ink" aria-labelledby="benefits-title">
+      <Container>
+        <div class="py-10 md:py-14">
+          <h2 id="benefits-title" class="text-3xl md:text-4xl font-bold tracking-tight">
+            What hosts and sponsors get
+          </h2>
+          <div class="mt-6 rounded-xl bg-brand-surface p-6 space-y-4">
+            <p class="text-lg max-w-prose">
+              Hosts and sponsors appear with their logo and a link on the event page, on{' '}
+              <a href="/events/" class={inline}>
+                our events list
+              </a>{' '}
+              and on{' '}
+              <a href="/" class={inline}>
+                our home page
+              </a>
+              .
+            </p>
+            <p class="text-lg max-w-prose">
+              Hosts often put forward someone from their team to give a talk at the event.
+            </p>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section id="sponsor" class="border-b border-brand-rule-on-ink" aria-labelledby="sponsor-title">
+      <Container>
+        <div class="py-10 md:py-14">
+          <h2 id="sponsor-title" class="text-3xl md:text-4xl font-bold tracking-tight">
+            Sponsor an event without hosting it
+          </h2>
+          <div class="mt-6 rounded-xl bg-brand-surface p-6 space-y-4">
+            <p class="text-lg max-w-prose">
+              You can sponsor a London.js event that someone else hosts. Omnea sponsored{' '}
+              <a href="/events/2026-04-30-londonjs-motorway/" class={inline}>
+                London.js @ Motorway
+              </a>{' '}
+              in April 2026 this way.
+            </p>
+            <p class="text-lg max-w-prose">
+              <a href="#get-in-touch" class={inline}>
+                Tell us what you would like to support
+              </a>
+              , such as the food and drink.
+            </p>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <PastHosts />
+
+    <section
+      id="get-in-touch"
+      class="border-b border-brand-rule-on-ink"
+      aria-labelledby="contact-title"
+    >
+      <Container>
+        <div class="py-10 md:py-14">
+          <h2 id="contact-title" class="text-3xl md:text-4xl font-bold tracking-tight">
+            Tell us about your venue or sponsorship
+          </h2>
+          <p class="mt-4 text-lg max-w-prose">
+            To host, tell us where your venue is and how many people it holds. To sponsor, tell us
+            what you would like to support.
+          </p>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Button href={links.linkedin} external>
+              Message us on LinkedIn
+            </Button>
+            <Button href={links.meetupGroup} variant="secondary" external>
+              Message us on Meetup.com
+            </Button>
+          </div>
+        </div>
+      </Container>
+    </section>
+  </WithPromo>
+</Base>

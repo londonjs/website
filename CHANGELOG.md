@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added - Blog and new pages
+
+- **Blog** - List, post and type pages, an RSS feed, and the latest posts on the home page
+- **Speak and Host pages** - New pages at `/speak/` and `/host/`
+- **Code of Conduct page** - A new page at `/code-of-conduct/`
+- **Sitemap** - A `sitemap.xml` generated at build time
+- **Automated checks in CI** - Accessibility, link, reflow and keyboard checks run in the `a11y` job
+
+### Changed - Redesign
+
+- **Site redesign** - Redesigned in the London.js house style, mobile first, with self-hosted fonts
+
 ### Removed
 
 - **sync-fork.yml workflow** - Work now happens on upstream feature branches, so fork sync is no longer needed

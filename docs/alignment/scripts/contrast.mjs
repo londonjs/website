@@ -118,22 +118,22 @@ const pairs = [
     bg: '#FFFFFF',
   },
   {
-    label: 'white on website ink (RSVP button, EventDetails.astro:47)',
+    label: 'white on website ink (register button, EventDetails.astro:47)',
     fg: '#FFFFFF',
     bg: '#333333',
   },
   {
-    label: 'white on website ink hover shade (RSVP button hover)',
+    label: 'white on website ink hover shade (register button hover)',
     fg: '#FFFFFF',
     bg: '#444444',
   },
   {
-    label: 'white on sibling ink (RSVP button, token swapped)',
+    label: 'white on sibling ink (register button, token swapped)',
     fg: '#FFFFFF',
     bg: '#161514',
   },
   {
-    label: 'white on sibling ink-soft (RSVP button hover, token swapped)',
+    label: 'white on sibling ink-soft (register button hover, token swapped)',
     fg: '#FFFFFF',
     bg: '#3A3631',
   },

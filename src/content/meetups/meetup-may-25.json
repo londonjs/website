@@ -10,7 +10,7 @@
   },
   "meetupUrl": "https://www.meetup.com/london-js/events/307662351/",
   "description": {
-    "markdown": "The fifth meetup of the year! Join London.js for an evening of JavaScript talks, networking, and refreshments!"
+    "markdown": "London.js hosted by Accurx and Flagsmith on Thursday 29 May 2025, with three JavaScript talks."
   },
   "filename_convention": "meetup-may-25",
   "talks": [
@@ -24,14 +24,14 @@
     {
       "speaker": {
         "name": "Rizwana Akmal",
-        "role": "Senior Engineer at Vercel"
+        "role": "Senior Engineer, Vercel"
       },
       "title": "The Ripples From Pebbles"
     },
     {
       "speaker": {
         "name": "Jonathan Ginn",
-        "role": "Senior Product Engineer at Accurx"
+        "role": "Senior Product Engineer, Accurx"
       },
       "title": "Knowing When To Leave"
     }
@@ -56,8 +56,8 @@
     },
     {
       "name": "Jordan Potts",
-      "role": "Head of Contract, Albany Growth",
-      "linkedin": "https://www.linkedin.com/in/jordan-potts-numi/"
+      "role": "Head of Technology, Albany Growth",
+      "linkedin": "https://www.linkedin.com/in/jordan-potts-albany/"
     },
     {
       "name": "Will Laing",
@@ -67,17 +67,17 @@
     }
   ],
   "refreshments": {
-    "description": "A variety of food & drink will be served. We will endeavour to cater for allergies & dietary requirements. This won't just be pizza & beer either...",
+    "description": "There will be a range of food and drink. We will do our best to cater for allergies and dietary needs.",
     "markdown": true
   },
   "thingsToNote": {
     "items": [
-      "A desire to explore JavaScript from different points of view is absolutely recommended",
-      "Feel free to bring your JS projects along",
-      "All engineering levels are welcome",
-      "Please RSVP to secure a place",
-      "Please ask plus 1's to sign up to the group & RSVP",
-      "Spaces are limited so techies get priority"
+      "Come curious. Different points of view on JavaScript are welcome.",
+      "Bring your JavaScript projects along if you like.",
+      "All levels are welcome.",
+      "Register for this event on Meetup.com. Places are limited and go to the first people to register.",
+      "Bringing someone? Ask them to join London.js on Meetup.com and register for this event, so they are on the guest list.",
+      "London.js is for everyone, whatever your background or experience."
     ],
     "markdown": false
   },
