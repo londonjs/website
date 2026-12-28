@@ -7,13 +7,30 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 const script = path.resolve('scripts/check-pr-metadata.sh');
 let repo = '';
 
+// Fixture commits are built with git plumbing (write-tree and commit-tree), which does not run
+// commit hooks. The negative cases below are deliberately rule-breaking commits, and a machine's
+// own commit-msg hook may refuse them. These commits live only in a throwaway repository with no
+// remote and are deleted after the run; the real check is scripts/check-pr-metadata.sh in CI.
 function commit(message: string, name: string, email: string): string {
   fs.appendFileSync(path.join(repo, 'file.txt'), `${message}\n`);
-  const git = (...args: string[]) =>
-    execFileSync('git', args, { cwd: repo, encoding: 'utf8' }).trim();
-  git('add', 'file.txt');
-  git('-c', `user.name=${name}`, '-c', `user.email=${email}`, 'commit', '-q', '-m', message);
-  return git('rev-parse', 'HEAD');
+  const git = (args: string[], env: NodeJS.ProcessEnv = process.env) =>
+    execFileSync('git', args, { cwd: repo, encoding: 'utf8', env }).trim();
+  git(['add', 'file.txt']);
+  const tree = git(['write-tree']);
+  const parent = spawnSync('git', ['rev-parse', '--verify', '-q', 'HEAD'], {
+    cwd: repo,
+    encoding: 'utf8',
+  }).stdout.trim();
+  const env = {
+    ...process.env,
+    GIT_AUTHOR_NAME: name,
+    GIT_AUTHOR_EMAIL: email,
+    GIT_COMMITTER_NAME: name,
+    GIT_COMMITTER_EMAIL: email,
+  };
+  const sha = git(['commit-tree', tree, ...(parent ? ['-p', parent] : []), '-m', message], env);
+  git(['update-ref', 'HEAD', sha]);
+  return sha;
 }
 
 function headSha(): string {
