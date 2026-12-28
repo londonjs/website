@@ -13,6 +13,7 @@ interface Focused {
   outlineStyle: string;
   outlineWidth: number;
   boxShadow: string;
+  ringContrast: number;
 }
 
 async function removeIframes(page: Page): Promise<void> {
@@ -46,11 +47,48 @@ async function readFocused(page: Page): Promise<Focused | null> {
   return page.evaluate(() => {
     const el = document.activeElement;
     if (!el || el === document.body || el === document.documentElement) return null;
+    el.getAnimations().forEach((animation) => animation.finish());
     const style = getComputedStyle(el);
     const raw = el.getAttribute('data-kidx');
     const text = (el.textContent ?? '').replace(/\s+/g, ' ').trim();
     const name = text || el.getAttribute('aria-label') || el.getAttribute('href') || '';
+    const parse = (c: string) => {
+      const m = c.match(/rgba?\(([^)]+)\)/);
+      if (!m) return [255, 255, 255, 1];
+      const p = m[1]
+        .split(/[\s,/]+/)
+        .filter(Boolean)
+        .map(Number);
+      return [p[0], p[1], p[2], p[3] ?? 1];
+    };
+    const lum = (rgb: number[]) => {
+      const [r, g, b] = rgb.slice(0, 3).map((v) => {
+        const c = v / 255;
+        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    let bg = [255, 255, 255, 1];
+    const box = el.getBoundingClientRect();
+    const reach = parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth);
+    for (let up = el.parentElement; up; up = up.parentElement) {
+      const r = up.getBoundingClientRect();
+      const covers =
+        r.left <= box.left - reach &&
+        r.top <= box.top - reach &&
+        r.right >= box.right + reach &&
+        r.bottom >= box.bottom + reach;
+      const c = parse(getComputedStyle(up).backgroundColor);
+      if (covers && c[3] > 0.5) {
+        bg = c;
+        break;
+      }
+    }
+    const l1 = lum(parse(style.outlineColor));
+    const l2 = lum(bg);
+    const ringContrast = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
     return {
+      ringContrast,
       idx: raw === null ? -1 : Number(raw),
       label: `${el.tagName.toLowerCase()} "${name.slice(0, 40)}"`,
       href: el.getAttribute('href') ?? '',
@@ -98,6 +136,14 @@ for (const url of builtPages()) {
           `${url}: ${focused.label} shows no visible focus (outline ${focused.outlineStyle} ${focused.outlineWidth}px, box-shadow ${focused.boxShadow})`
         )
         .toBe(true);
+      if (hasOutline) {
+        expect
+          .soft(
+            focused.ringContrast,
+            `${url}: ${focused.label} focus ring contrast ${focused.ringContrast.toFixed(2)}:1 is under 3:1`
+          )
+          .toBeGreaterThanOrEqual(3);
+      }
 
       if (focused.idx >= 0 && !visited.has(focused.idx)) {
         visited.add(focused.idx);

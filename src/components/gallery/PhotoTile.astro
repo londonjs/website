@@ -45,8 +45,11 @@ const ratio = photo.width / photo.height;
     flex-grow: calc(var(--r) * 100);
     flex-basis: calc(var(--r) * 9rem);
     height: 9rem;
-    overflow: hidden;
     border-radius: 0.25rem;
+  }
+  .photo-tile a {
+    overflow: hidden;
+    border-radius: inherit;
   }
   @media (min-width: 768px) {
     .photo-tile {
