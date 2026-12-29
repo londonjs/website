@@ -98,6 +98,13 @@ for (const url of builtPages()) {
         continue;
       }
 
+      expect
+        .soft(
+          /\/$|\.[a-z0-9]+$/i.test(target.pathname),
+          `${where} has no trailing slash, so GitHub Pages redirects it`
+        )
+        .toBe(true);
+
       const fragment = decode(target.hash.slice(1));
       target.hash = '';
       const address = target.href;
