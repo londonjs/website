@@ -1,11 +1,14 @@
 name: CI
 on:
   push:
-    branches: [main, redesign/2027]
+    branches: [main]
   pull_request:
-    branches: [main, redesign/2027]
+    branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -68,27 +71,37 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    outputs:
-      has-license: ${{ steps.check-license.outputs.has-license }}
+    env:
+      GITLEAKS_VERSION: '8.30.1'
+      GITLEAKS_SHA256: '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb'
     steps:
-      - name: Check for gitleaks license
-        id: check-license
-        run: |
-          if [ -n "${{ secrets.GITLEAKS_LICENSE }}" ]; then
-            echo "has-license=true" >> $GITHUB_OUTPUT
-            echo "✅ GITLEAKS_LICENSE found, proceeding with secret scan"
-          else
-            echo "has-license=false" >> $GITHUB_OUTPUT
-            echo "ℹ️ GITLEAKS_LICENSE not set, skipping secret scan"
-            echo "To enable: request free license at https://gitleaks.io and add as GITLEAKS_LICENSE secret"
-          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: steps.check-license.outputs.has-license == 'true'
         with:
           fetch-depth: 0
-      - name: Run gitleaks secret scan
-        if: steps.check-license.outputs.has-license == 'true'
-        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+      - name: Install gitleaks (pinned and checksum-verified)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tar.gz" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" version
+      - name: Scan the new commits for secrets
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            if git rev-parse -q --verify HEAD~1 >/dev/null; then RANGE="HEAD~1..HEAD"; else RANGE="-1"; fi
+          else
+            RANGE="${BASE_SHA}..HEAD"
+          fi
+          echo "Scanning commits: $RANGE"
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner --exit-code 1 --log-opts="$RANGE" .
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high

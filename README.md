@@ -103,8 +103,8 @@ Run the same checks locally before you open a pull request. Build the site, then
 ## House style for contributors
 
 - Design mobile first. Utilities without a breakpoint prefix are the phone layout; add `sm:`, `md:` or `lg:` for larger screens.
-- Take colours from the theme tokens in `src/styles/global.css`: `brand-yellow`, `brand-ink`, `brand-ink-soft`, `brand-ink-mute`, `brand-paper`, `brand-cream`, `brand-surface`, `brand-mute-on-ink`, `brand-rule-on-ink` and `brand-rule-on-yellow`. Do not write hex values in components.
-- Two literals are allowed: the `theme-color` meta tag in `src/layouts/Base.astro`, which cannot read a CSS variable, and the white fill in `src/components/icons/LinkedIn.astro`. `brand-ink-mute` and `brand-paper` are reserved and not used yet.
+- Take colours from the theme tokens in `src/styles/global.css`: `brand-yellow`, `brand-ink`, `brand-ink-soft`, `brand-cream`, `brand-surface`, `brand-mute-on-ink`, `brand-rule-on-ink` and `brand-rule-on-yellow`. Do not write hex values in components.
+- Two literals are allowed: the `theme-color` meta tag in `src/layouts/Base.astro`, which cannot read a CSS variable, and the white fill in `src/components/icons/LinkedIn.astro`.
 - Use the self-hosted fonts in `public/fonts/`: Inter Tight and JetBrains Mono. Do not load fonts from another site.
 - Keep one visible focus style. It is the `:focus-visible` rule in `src/styles/global.css`; do not override it per component.
 - Make links and buttons at least 44 px high. The components use `min-h-11`.

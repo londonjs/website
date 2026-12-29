@@ -1,8 +1,8 @@
 # Default — upstream maintainer
-* @faisalagood
+* @faisalagood @mcleo-d
 
 # Workflow and config files require maintainer review
-.github/ @faisalagood
-astro.config.mjs @faisalagood
-package.json @faisalagood
-tsconfig.json @faisalagood
+.github/ @faisalagood @mcleo-d
+astro.config.mjs @faisalagood @mcleo-d
+package.json @faisalagood @mcleo-d
+tsconfig.json @faisalagood @mcleo-d

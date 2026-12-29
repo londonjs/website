@@ -3,11 +3,14 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, redesign/2027]
+    branches: [main]
   schedule:
     - cron: '0 6 * * 1'
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
 jobs:
   analyze:
     runs-on: ubuntu-latest

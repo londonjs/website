@@ -176,6 +176,12 @@ Anyone who appears in a photo and wants it removed can ask through the London.js
 - [ ] Code follows existing style (enforced by pre-commit hooks)
 - [ ] Commit messages are clear and descriptive
 
+### Protected `main`
+
+`main` is protected. Every change reaches it through a pull request, and a pull request can merge only when its checks pass, including `ci`, `audit`, `a11y`, `secret-scan`, `dependency-review`, `pr-metadata` and CodeQL. Formatting is checked, not fixed for you: if `npm run format:check` fails, run `npx prettier --write .` and push again.
+
+To edit content in Pages CMS, switch to a new branch in Pages CMS before you edit, save your changes there, then open a pull request from that branch into `main`.
+
 ## AI-Assisted Contributions
 
 AI coding tools and agents are welcome here. If you use one:

@@ -1,7 +1,7 @@
 name: Hygiene
 on:
   pull_request:
-    branches: [redesign/2027]
+    branches: [main]
     types: [opened, edited, synchronize, reopened]
 
 permissions:
