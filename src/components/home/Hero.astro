@@ -84,13 +84,13 @@ const secondaryButton =
               <Arrow />
               <span class="sr-only"> (opens in a new tab)</span>
             </a>
-            <a href={`/events/${upcoming.data.slug}`} class={secondaryButton}>
+            <a href={`/events/${upcoming.data.slug}/`} class={secondaryButton}>
               Event details
             </a>
           </div>
         </div>
       ) : (
-        <div class="mt-8 pt-6 border-t border-brand-rule-on-yellow grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+        <div class="mt-8 pt-6 border-t border-brand-rule-on-yellow grid gap-6 md:grid-cols-[1fr_auto] md:items-start">
           <p class="text-lg max-w-prose">We announce every new event on Meetup.com first.</p>
           <div class="flex flex-col gap-3 sm:flex-row md:flex-col">
             <a
@@ -114,7 +114,7 @@ const secondaryButton =
               <span class="sr-only"> (opens in a new tab)</span>
             </a>
             <a
-              href="/events"
+              href="/events/"
               class="inline-flex items-center min-h-11 font-semibold underline underline-offset-4 hover:no-underline"
             >
               Explore our past events
@@ -155,7 +155,7 @@ const secondaryButton =
           ))}
         </ul>
         <a
-          href={`/events/${lastEvent.data.slug}`}
+          href={`/events/${lastEvent.data.slug}/`}
           class="mt-6 inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
         >
           Explore this event

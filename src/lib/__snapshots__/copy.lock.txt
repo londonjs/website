@@ -299,6 +299,7 @@ Code of Conduct
 No events to show yet.
 ## src/components/events/EventSection.astro
 ## src/components/gallery/Lightbox.astro
+Photo viewer
 ## src/components/gallery/PhotoStrip.astro
 // photos
 Photos

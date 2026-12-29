@@ -27,6 +27,9 @@
         },
       });
     });
+    lightbox.on('afterInit', () => {
+      lightbox.pswp?.element?.setAttribute('aria-label', 'Photo viewer');
+    });
     lightbox.init();
   });
 </script>
@@ -39,8 +42,8 @@
     transform: translateX(-50%);
     max-width: 90%;
     padding: 0.5rem 0.75rem;
-    background: rgb(22 21 20 / 0.8);
-    color: #fff;
+    background: color-mix(in srgb, var(--color-brand-ink) 80%, transparent);
+    color: var(--color-brand-cream);
     font-size: 0.9rem;
     border-radius: 0.25rem;
   }
