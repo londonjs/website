@@ -4,7 +4,7 @@ import Container from '@/components/common/Container.astro';
 import PhotoTile from '@/components/gallery/PhotoTile.astro';
 import { getCollection } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
-import { PHOTOS_PER_PAGE } from '@/lib/photos';
+import { PHOTOS_PER_PAGE, photoTime } from '@/lib/photos';
 import { toGalleryPhoto } from '@/lib/photoGallery';
 import Lightbox from '@/components/gallery/Lightbox.astro';
 
@@ -12,9 +12,7 @@ export const getStaticPaths = (async ({ paginate }) => {
   const meetups = await getCollection('meetups');
   const dateOf = new Map(meetups.map((m) => [m.id, m.data.date.getTime()]));
   const photos = (await getCollection('photos')).sort((a, b) => {
-    const da = a.data.event ? (dateOf.get(a.data.event.id) ?? 0) : 0;
-    const db = b.data.event ? (dateOf.get(b.data.event.id) ?? 0) : 0;
-    return db - da || a.id.localeCompare(b.id);
+    return photoTime(b.data, dateOf) - photoTime(a.data, dateOf) || a.id.localeCompare(b.id);
   });
   return paginate(photos, { pageSize: PHOTOS_PER_PAGE });
 }) satisfies GetStaticPaths;
@@ -49,8 +47,9 @@ const description =
           Gallery
         </h1>
         <p class="mt-4 max-w-2xl text-lg">
-          Photos from London.js events. Select a photo to see it full size. Each photo is shared
-          under CC BY 4.0, and the photographer is named on it.
+          Photos from London.js events, going back to 2016, when the meetup was called React London
+          BYOP. Select a photo to see it full size. Each photo is shared under CC BY 4.0, and the
+          photographer is named on it.
         </p>
         <p class="mt-2 max-w-2xl text-lg">
           In a photo and want it removed?{' '}

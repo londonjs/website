@@ -1,0 +1,53 @@
+{
+  "title": "React London BYOP @ HomeAway",
+  "date": "2019-02-05",
+  "startTime": "18:30",
+  "endTime": "21:00",
+  "location": {
+    "venue": "HomeAway",
+    "address": "Portland House, Bressenden Place, London SW1E 5BH"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/258129947",
+  "description": {
+    "markdown": "React London BYOP (now London.js), hosted by HomeAway on Tuesday 5 February 2019, with three JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Csaba Palfi",
+        "role": "Software Engineer, HomeAway (Expedia Group)"
+      },
+      "title": "Is your HTML bloated? A flamegraph can tell you why"
+    },
+    {
+      "speaker": {
+        "name": "Balram Singh",
+        "role": "Software Engineer, Sapient"
+      },
+      "title": "Gatsby with contentful"
+    },
+    {
+      "speaker": {
+        "name": "Jakub Dziwoki",
+        "role": "Head of Engineering, Powster"
+      },
+      "title": "Powster Tech: Behind the scenes"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

@@ -1,0 +1,53 @@
+{
+  "title": "React London BYOP @ SapientNitro",
+  "date": "2016-09-14",
+  "startTime": "18:30",
+  "endTime": "21:30",
+  "location": {
+    "venue": "SapientNitro",
+    "address": "Eden House, 8 Spital Square, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/233533754",
+  "description": {
+    "markdown": "React London BYOP (now London.js), hosted by SapientNitro on Wednesday 14 September 2016, with three JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Peter Wailes",
+        "role": "Builtvisible"
+      },
+      "title": "Search Considerations for React Based Content"
+    },
+    {
+      "speaker": {
+        "name": "Konstantin Raev",
+        "role": "React Native Core Team, Facebook"
+      },
+      "title": "Submitting a Successful Pull Request to Facebook"
+    },
+    {
+      "speaker": {
+        "name": "Connor McEwen",
+        "role": "Lead Engineer Emerging Products, GoDaddy"
+      },
+      "title": "React Native promises \"learn once, write anywhere\""
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

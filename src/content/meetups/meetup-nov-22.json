@@ -1,0 +1,70 @@
+{
+  "title": "London.js @ PwC",
+  "date": "2022-11-24",
+  "startTime": "18:00",
+  "endTime": "20:00",
+  "location": {
+    "venue": "PwC",
+    "address": "7 More London Place, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/289254273",
+  "description": {
+    "markdown": "London.js hosted by PwC on Thursday 24 November 2022, with four JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Emma Britnor",
+        "role": "Senior Software Engineer"
+      },
+      "title": "Levelling up by teaching others"
+    },
+    {
+      "speaker": {
+        "name": "Akash Kumar",
+        "role": "Frontend Developer"
+      },
+      "title": "How Block Element and Modifier Accelerates CSS and Website Development"
+    },
+    {
+      "speaker": {
+        "name": "Samuel Larsen-Disney",
+        "role": "Senior Engineer"
+      },
+      "title": "The Hackathon Survival Guide - Make Your Hack Stand Out From The Crowd"
+    },
+    {
+      "speaker": {
+        "name": "Sanjay Patel",
+        "role": "Software Architect, PwC"
+      },
+      "title": "App to Full Stack Developer"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    },
+    {
+      "name": "Jordan Potts",
+      "role": "Head of Technology, Albany Growth",
+      "linkedin": "https://www.linkedin.com/in/jordan-potts-albany/"
+    },
+    {
+      "name": "Will Laing",
+      "role": "Co-Founder, Plan:it",
+      "linkedin": "https://www.linkedin.com/in/willhlaing/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

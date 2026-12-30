@@ -17,14 +17,14 @@ done
 machine='mac-mini|mac-primary|claude-code-mac'
 while IFS=$'\t' read -r sha author email; do
   if printf '%s %s\n' "$author" "$email" | grep -qiE "$machine|noreply@anthropic\.com|\.local$"; then
-    echo "commit $sha: author '$author <$email>' is a machine identity; use the team's bot identity"
+    echo "commit $sha: author '$author <$email>' looks like an unset or machine identity. Set a real email with git config user.email, then rewrite the commit (see CONTRIBUTING.md, 'Commit and title rules')"
     fail=1
   fi
 done < <(git log --no-merges --format='%h%x09%an%x09%ae' "$base..$head")
 while IFS= read -r sha; do
   if git log -1 --format='%B' "$sha" |
     grep -qiE "\b(ST|GL)-[0-9]+\b|co-authored-by: *claude|claude-session:|noreply@anthropic\.com|$machine|\[[^]]*\|[^]]*\|"; then
-    echo "commit $sha: message carries a work-item ID, machine name, stamp or AI trailer"
+    echo "commit $sha: message carries a work-item ID, machine name, attribution stamp or AI co-author trailer. Remove it and rewrite the commit (see CONTRIBUTING.md, 'Commit and title rules')"
     fail=1
   fi
 done < <(git log --no-merges --format='%h' "$base..$head")
@@ -33,7 +33,7 @@ if [ "$rest" != "$title" ]; then
   rest="$(printf '%s' "$rest" | sed -E 's/^[0-9]+\] //')"
 fi
 if printf '%s' "$rest" | grep -qiE "\b(ST|GL)-[0-9]+\b|$machine"; then
-  echo "pull request title carries an internal reference beyond its [ST-n] prefix"
+  echo "pull request title carries a work-item ID or machine name. Edit the title (see CONTRIBUTING.md, 'Commit and title rules')"
   fail=1
 fi
 if [ "$fail" -eq 0 ]; then echo "PR metadata clean."; fi

@@ -1,0 +1,71 @@
+{
+  "title": "London.js @ incident.io",
+  "date": "2025-01-30",
+  "startTime": "18:00",
+  "endTime": "21:00",
+  "location": {
+    "venue": "incident.io",
+    "address": "66 City Rd, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/305112068",
+  "description": {
+    "markdown": "London.js hosted by incident.io on Thursday 30 January 2025, with four JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Tsotne Gvadzabia",
+        "role": "Senior Software Engineer, Lawhive"
+      },
+      "title": "React + Security: Dynamic Web, Static Security?"
+    },
+    {
+      "speaker": {
+        "name": "Leo Sjöberg",
+        "role": "Product Engineer, incident.io"
+      },
+      "title": "How We Designed a Resilient Switchboard"
+    },
+    {
+      "speaker": {
+        "name": "Nishi Ajmera",
+        "role": "Architect, Publicis Sapient"
+      },
+      "title": "Building AI agents using Langgraph"
+    },
+    {
+      "speaker": {
+        "name": "Praveen Kumar",
+        "role": "Associate Director - UI Core Architecture, Fitch Group"
+      },
+      "title": "Harnessing the Power of React JS: Building Dynamic Platforms Without a Backend"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    },
+    {
+      "name": "Jordan Potts",
+      "role": "Head of Technology, Albany Growth",
+      "linkedin": "https://www.linkedin.com/in/jordan-potts-albany/"
+    },
+    {
+      "name": "Will Laing",
+      "role": "Co-Founder, Plan:it",
+      "linkedin": "https://www.linkedin.com/in/willhlaing/",
+      "website": "https://weareplanit.com/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

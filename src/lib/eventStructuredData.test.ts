@@ -35,6 +35,27 @@ describe('event structured data', () => {
     expect(data.url).toBe('https://london.js.org/events/2026-07-30-londonjs-example/');
   });
 
+  it('describes an online-only night with a virtual location', () => {
+    const data = eventStructuredData({
+      ...event,
+      location: { venue: 'Online', address: 'Online event' },
+      meetupUrl: 'https://www.meetup.com/london-js/events/1',
+    });
+    expect(data.eventAttendanceMode).toBe('https://schema.org/OnlineEventAttendanceMode');
+    expect(data.location).toEqual({
+      '@type': 'VirtualLocation',
+      url: 'https://www.meetup.com/london-js/events/1',
+    });
+  });
+
+  it('falls back to the event page for an online night with no Meetup.com link', () => {
+    const data = eventStructuredData({ ...event, location: { venue: 'Online', address: '' } });
+    expect(data.location).toEqual({
+      '@type': 'VirtualLocation',
+      url: 'https://london.js.org/events/2026-07-30-londonjs-example/',
+    });
+  });
+
   it('gives London times with the summer offset', () => {
     const data = eventStructuredData(event);
     expect(data.startDate).toBe('2026-07-30T18:00:00+01:00');

@@ -89,12 +89,7 @@ To add a blog post, see [Adding a blog post](CONTRIBUTING.md#adding-a-blog-post)
 
 ## How changes are checked
 
-Every pull request runs the CI workflow in `.github/workflows/ci.yml`. It has four jobs:
-
-- `audit`: runs `npm audit` and fails on high-severity issues.
-- `ci`: runs ESLint, the Prettier check (pull requests only), markdownlint, the unit tests, `astro check` and the build, then generates and uploads an SBOM.
-- `a11y`: builds the site and runs axe on every built page against WCAG 2.2 AA. Any violation fails the a11y check. The screen widths are set in `playwright.config.ts`.
-- `secret-scan`: runs gitleaks, but only when the repository has a gitleaks licence configured.
+Every pull request runs `.github/workflows/ci.yml` (`audit`, `ci`, `a11y`, `secret-scan`, `dependency-review`), `.github/workflows/hygiene.yml` (`pr-metadata`) and `.github/workflows/codeql.yml`. [What your pull request needs to merge](CONTRIBUTING.md#what-your-pull-request-needs-to-merge) lists what each check needs and how to run it locally.
 
 The CodeQL workflow in `.github/workflows/codeql.yml` analyses the JavaScript and TypeScript code separately.
 

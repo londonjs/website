@@ -1,0 +1,60 @@
+{
+  "title": "React London BYOP @ Vrbo",
+  "date": "2020-01-28",
+  "startTime": "18:30",
+  "endTime": "21:00",
+  "location": {
+    "venue": "Portland House",
+    "address": "Bressenden Place, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/266463640",
+  "description": {
+    "markdown": "React London BYOP (now London.js), hosted by Vrbo on Tuesday 28 January 2020, with four JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Michel Weststrate",
+        "role": "Software Engineer, Facebook"
+      },
+      "title": "Talk title not recorded"
+    },
+    {
+      "speaker": {
+        "name": "Richard Ng",
+        "role": "Software Engineering Coach, WhiteHat"
+      },
+      "title": "Redux-Leaves: 'write once, reduce anywhere'"
+    },
+    {
+      "speaker": {
+        "name": "Petyo Ivanov",
+        "role": "Glue42 Product Manager, Tick42"
+      },
+      "title": "An exploration of Progressive Web Apps and their role in delivering Chromium containers to the desktop"
+    },
+    {
+      "speaker": {
+        "name": "James McLeod",
+        "role": "Director of Community, FINOS"
+      },
+      "title": "Introducing Docusaurus"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

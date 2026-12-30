@@ -176,9 +176,44 @@ Anyone who appears in a photo and wants it removed can ask through the London.js
 - [ ] Code follows existing style (enforced by pre-commit hooks)
 - [ ] Commit messages are clear and descriptive
 
-### Protected `main`
+### What your pull request needs to merge
 
-`main` is protected. Every change reaches it through a pull request, and a pull request can merge only when its checks pass, including `ci`, `audit`, `a11y`, `secret-scan`, `dependency-review`, `pr-metadata` and CodeQL. Formatting is checked, not fixed for you: if `npm run format:check` fails, run `npx prettier --write .` and push again.
+`main` is protected. Every change reaches it through a pull request; nobody can push to `main` directly. Pull requests are squash-merged by a maintainer. No approving review is required by the repository rules, but a maintainer reviews every pull request before merging it.
+
+If this is your first contribution, a maintainer has to approve the workflow runs on your pull request before the checks start. Until then the checks show as waiting; you do not need to do anything.
+
+A pull request can merge only when all eight checks below pass. You can run most of them locally before you push.
+
+| Check                                          | What it checks                                                                                                                   | Run it locally                                                                                                                                        |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ci`                                           | Lint, formatting, Markdown lint, unit tests (including the copy lock and the brand colour lock), Astro type checks and the build | `npm run lint`, `npm run format:check`, `npm run lint:md`, `npm test`, `npx astro check`, `npm run build`                                             |
+| `audit`                                        | `package-lock.json` matches what npm 11.21.3 writes, and no dependency has a known high or critical vulnerability                | `npx -y npm@11.21.3 install --package-lock-only --ignore-scripts`, then `git diff --exit-code package-lock.json`, then `npm audit --audit-level=high` |
+| `a11y`                                         | Accessibility (axe), keyboard use, links, the Content Security Policy and reflow, at the screen widths in `playwright.config.ts` | `npm run build`, then `npx playwright install --with-deps chromium`, then `A11Y_ENFORCE=true npm run test:a11y`                                       |
+| `secret-scan`                                  | No secrets in the commits your pull request adds (gitleaks, with its default rules plus `.gitleaks.toml`)                        | `gitleaks git --redact --log-opts="<the main branch you started from>..HEAD" .`, for example `origin/main..HEAD`                                      |
+| `dependency-review`                            | No dependency your pull request adds or changes has a high or critical vulnerability                                             | Runs on pull requests only; `npm audit --audit-level=high` catches most of the same problems                                                          |
+| `pr-metadata`                                  | Your commits and pull request title carry none of the internal references listed below                                           | Read the rules below before you push                                                                                                                  |
+| `analyze (javascript-typescript)` and `CodeQL` | CodeQL code scanning; an alert of high severity or above blocks the merge                                                        | Runs on GitHub only                                                                                                                                   |
+
+**Formatting** is checked, not fixed for you. If `npm run format:check` fails, run `npx prettier --write .` and push again.
+
+**Secrets.** The pre-commit hook runs gitleaks on the files you stage, with the same rules as `secret-scan`. If it flags something that is not a secret, say so in your pull request; a maintainer can add it to the allowlist in `.gitleaks.toml`.
+
+**Dependencies.** Dependabot proposes dependency updates every Monday. If you add or change a dependency yourself, use npm 11.21.3 (`npx -y npm@11.21.3 install <package>`) so the lockfile matches, and expect `audit` and `dependency-review` to check it.
+
+**Workflow changes.** Every `uses:` line in `.github/workflows/` must pin an action to a full 40-character commit SHA, with the version in a comment, for example `uses: actions/checkout@<40-character SHA> # v7.0.1`. The repository refuses to run actions pinned any other way.
+
+#### Commit and title rules (`pr-metadata`)
+
+Public history on this repository carries no internal tracking references. The `pr-metadata` check fails a pull request when any commit in it, or its title, has one of these:
+
+- **A work-item ID**: `ST-` or `GL-` followed by a number, in any letter case, in a commit message or the title. Maintainer pull requests may start the title with one tracking prefix; contributors do not need one.
+- **An AI co-author trailer or session line**: a co-author trailer that names Claude, a `claude-session:` line, or an `@anthropic.com` noreply address anywhere in a commit message. Some AI coding tools add these by default: turn them off in the tool's settings. Say which tool you used, and what it did, in the pull request description instead, as the AI-assisted contributions section below asks.
+- **An author identity that is unset or not a person's**: an author email ending in `.local` (git's default when you have not set one), an `@anthropic.com` noreply address, or a maintainer machine name. Run `git config --global user.email "you@example.com"` with a real address, or your GitHub noreply address.
+- **A machine name or stamp**: one of the maintainers' machine names listed in `scripts/check-pr-metadata.sh`, or a square-bracketed stamp of several `|`-separated fields. Outside contributors rarely hit this.
+
+To fix a commit that fails, rewrite it, for example with `git commit --amend --reset-author` for the last commit, or an interactive rebase for older ones. Then push your branch again with `git push --force-with-lease`. Force-pushing your own branch is fine; only `main` is protected. The check runs again when you push or edit the title.
+
+### Editing in Pages CMS
 
 To edit content in Pages CMS, switch to a new branch in Pages CMS before you edit, save your changes there, then open a pull request from that branch into `main`.
 
@@ -203,7 +238,7 @@ Maintainers may ask for changes, or close a PR that looks generated without revi
 
 ## Code Review
 
-All PRs require review before merging. Maintainers will review your changes and may request modifications.
+A maintainer reviews every pull request before merging it, and may ask for changes.
 
 ## Questions?
 

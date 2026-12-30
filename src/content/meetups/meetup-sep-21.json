@@ -1,0 +1,46 @@
+{
+  "title": "React London BYOP @ Juice Plus+",
+  "date": "2021-09-02",
+  "startTime": "18:30",
+  "endTime": "20:30",
+  "location": {
+    "venue": "The Juice Plus+ Company UK EMEA Office",
+    "address": "Manbre Road, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/280030526",
+  "description": {
+    "markdown": "React London BYOP (now London.js), hosted by Juice Plus+ on Thursday 2 September 2021, with two JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Leland Richardson",
+        "role": "Software Engineer, Google"
+      },
+      "title": "Jetpack Compose"
+    },
+    {
+      "speaker": {
+        "name": "James McLeod",
+        "role": "Director of Community, FINOS, Linux Foundation"
+      },
+      "title": "How to create and configure an open source project microsite from your GitHub repository using Docusaurus v2.0 and Netlify"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

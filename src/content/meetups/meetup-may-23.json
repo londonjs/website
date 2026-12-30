@@ -1,0 +1,70 @@
+{
+  "title": "London.js @ NewDay",
+  "date": "2023-05-25",
+  "startTime": "18:00",
+  "endTime": "20:30",
+  "location": {
+    "venue": "NewDay",
+    "address": "7 Handyside Street, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/292984079",
+  "description": {
+    "markdown": "London.js hosted by NewDay on Thursday 25 May 2023, with four JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Alex Dollery",
+        "role": "Founder, ModularRocks"
+      },
+      "title": "Simplifying and securing your architecture with ModularRocks"
+    },
+    {
+      "speaker": {
+        "name": "Janine Luk",
+        "role": "Solutions Engineer, R3 & Code First Girls Ambassador"
+      },
+      "title": "From Yacht Marketing to Enterprise Blockchain: Harnessing Technology's New Wave"
+    },
+    {
+      "speaker": {
+        "name": "Viktor Charypar",
+        "role": "Tech Director, Red Badger"
+      },
+      "title": "Raise your hand if you like your CI pipeline"
+    },
+    {
+      "speaker": {
+        "name": "Paul Hammond",
+        "role": "Full Stack Developer, NewDay"
+      },
+      "title": "TDD and React: A hands-on demonstration"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    },
+    {
+      "name": "Jordan Potts",
+      "role": "Head of Technology, Albany Growth",
+      "linkedin": "https://www.linkedin.com/in/jordan-potts-albany/"
+    },
+    {
+      "name": "Will Laing",
+      "role": "Co-Founder, Plan:it",
+      "linkedin": "https://www.linkedin.com/in/willhlaing/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

@@ -1,0 +1,39 @@
+{
+  "title": "React London BYOP @ SapientNitro",
+  "date": "2016-08-03",
+  "startTime": "18:45",
+  "endTime": "21:00",
+  "location": {
+    "venue": "SapientNitro",
+    "address": "Eden House, 8 Spital Square, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/232441606",
+  "description": {
+    "markdown": "React London BYOP (now London.js), hosted by SapientNitro on Wednesday 3 August 2016, with one JavaScript talk."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "James McLeod",
+        "role": "Senior Manager of Experience Technology, SapientNitro"
+      },
+      "title": "Component Styling with Radium and React-Styling"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

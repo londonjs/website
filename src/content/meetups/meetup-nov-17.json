@@ -1,0 +1,53 @@
+{
+  "title": "React London BYOP @ HomeAway",
+  "date": "2017-11-06",
+  "startTime": "18:30",
+  "endTime": "21:30",
+  "location": {
+    "venue": "HomeAway",
+    "address": "Portland House, Bressenden Place, London SW1E 5BH"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/243961050",
+  "description": {
+    "markdown": "React London BYOP (now London.js), hosted by HomeAway on Monday 6 November 2017, with three JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Joel Almeida",
+        "role": "Software Engineer, HomeAway"
+      },
+      "title": "What if we just reduced page size?"
+    },
+    {
+      "speaker": {
+        "name": "Dominic Adams",
+        "role": "Software Engineering Lead, Lloyds Banking Group"
+      },
+      "title": "Using Fastlane to automate deployments to the Apple App Store"
+    },
+    {
+      "speaker": {
+        "name": "Csaba Palfi",
+        "role": "Software Consultant, HomeAway"
+      },
+      "title": "What is render-blocking and how to avoid it?"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

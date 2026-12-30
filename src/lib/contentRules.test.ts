@@ -75,7 +75,10 @@ describe('events', () => {
           : count === 1
             ? 'one JavaScript talk'
             : `${words[count - 1]} JavaScript talks`;
-      expect(text).toMatch(/^London\.js hosted by [^!&]+ on /);
+      // Nights before the 2022 rename open with the meetup's name at the time.
+      expect(text).toMatch(
+        /^(London\.js hosted by [^!&]+|React London BYOP \(now London\.js\), (hosted by [^!&]+|held online)) on /
+      );
       expect(text.endsWith(` on ${when}, with ${talks}.`)).toBe(true);
       expect(text.length).toBeGreaterThanOrEqual(50);
       expect(text.length).toBeLessThanOrEqual(160);

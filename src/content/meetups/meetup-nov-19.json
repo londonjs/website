@@ -1,0 +1,73 @@
+{
+  "title": "React London BYOP @ Adaptive",
+  "date": "2019-11-28",
+  "startTime": "18:15",
+  "endTime": "21:00",
+  "location": {
+    "venue": "Fora - Spitalfields",
+    "address": "35-41 Folgate Street, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/264340217",
+  "description": {
+    "markdown": "React London BYOP (now London.js), hosted by Adaptive on Thursday 28 November 2019, with five JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Bhavesh Desai",
+        "role": "Head of UI Development, Adaptive"
+      },
+      "title": "A deep-dive of Reactive Trader"
+    },
+    {
+      "speaker": {
+        "name": "Danese Cooper",
+        "role": "Head of Special Initiatives, NearForm"
+      },
+      "title": "Getting the most out of InnerSource in a regulated industry"
+    },
+    {
+      "speaker": {
+        "name": "Tim Dinsdale",
+        "role": "European CTO, OpenFin"
+      },
+      "title": "A lightning fast and technical introduction to OpenFin"
+    },
+    {
+      "speaker": {
+        "name": "Mark Jose",
+        "role": "Technical Principal, Scott Logic"
+      },
+      "coSpeakers": [
+        {
+          "name": "Dean Kerr",
+          "role": "Senior Developer, Scott Logic"
+        }
+      ],
+      "title": "Introducing: React Hooks for OpenFin"
+    },
+    {
+      "speaker": {
+        "name": "John Kottis",
+        "role": "Software Engineering Lead, Lloyds Banking Group"
+      },
+      "title": "JavaScript Invaders"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

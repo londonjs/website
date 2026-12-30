@@ -1,0 +1,45 @@
+{
+  "title": "React London BYOP @ SapientRazorfish",
+  "date": "2017-05-31",
+  "startTime": "18:30",
+  "endTime": "21:30",
+  "location": {
+    "venue": "SapientRazorfish",
+    "address": "Eden House, 8 Spital Square, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/240068591",
+  "description": {
+    "markdown": "React London BYOP (now London.js), hosted by SapientRazorfish on Wednesday 31 May 2017, with two JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Phil Pluckthun",
+        "role": "React and Open Source Developer, Formidable Labs"
+      },
+      "title": "Styled Components"
+    },
+    {
+      "speaker": {
+        "name": "Christian-Peter"
+      },
+      "title": "Actioncy.io - The Marketing Requirement Search"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

@@ -1,0 +1,39 @@
+{
+  "title": "React London BYOP @ Sapient",
+  "date": "2017-02-22",
+  "startTime": "18:30",
+  "endTime": "21:30",
+  "location": {
+    "venue": "SapientNitro",
+    "address": "Eden House, 8 Spital Square, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/237518132",
+  "description": {
+    "markdown": "React London BYOP (now London.js), hosted by Sapient on Wednesday 22 February 2017, with one JavaScript talk."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "James McLeod",
+        "role": "Senior Manager of Experience Technology, Sapient"
+      },
+      "title": "Have you heard of MobX?"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}
