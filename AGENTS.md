@@ -27,15 +27,28 @@ judgement.
 
 ## Checks
 
-Before committing, run:
+Before you commit, run every check that `main` requires, and fix anything that fails:
 
 - `npm run format:check`
 - `npm run lint`
 - `npm run lint:md`
 - `npm test`
 - `npx astro check`
-- `npm audit --audit-level=high`
 - `npm run build`
+- `npm audit --audit-level=high`
+- `A11Y_ENFORCE=true npm run test:a11y` (after `npm run build` and `npx playwright install --with-deps chromium`)
+- `gitleaks git --redact --log-opts="origin/main..HEAD" .`
+
+`CONTRIBUTING.md`, section "What your pull request needs to merge", lists all eight required checks and what each one needs.
+
+## Pull requests
+
+- **Never push to `main`.** It is protected. Work on a branch or a fork, and open a pull request into `main`.
+- **Keep commits and the title free of internal references:** no work-item IDs (`ST-` or `GL-` followed by a number), no machine names, no attribution stamps and no AI co-author trailers. The `pr-metadata` check fails any of these. Commit with a real author email, never one ending in `.local`.
+- **Say you are an agent in the pull request description.** Name the tool and model, and what you did, as `CONTRIBUTING.md` asks. That replaces a co-author trailer.
+- **Pin every GitHub Action to a full 40-character commit SHA,** with the version in a comment. The repository refuses to run anything else.
+- **Never weaken a check to make it pass.** That means turning a test off, adding to the gitleaks allowlist, or editing `scripts/check-pr-metadata.sh`. If a check fails and you believe it is wrong, say so in the pull request and leave the decision to a maintainer.
+- **Keep it small:** one change per pull request.
 
 ## See also
 

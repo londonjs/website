@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
-import { MAX_PHOTO_BYTES, MAX_PHOTO_EDGE } from './photos';
+import { MAX_PHOTO_BYTES, MAX_PHOTO_EDGE, photoFields, photoTime } from './photos';
 
 const root = path.resolve('src/content/photos');
 const files = fs.existsSync(root)
@@ -42,5 +42,41 @@ describe('photos', () => {
     expect(m.exif).toBeUndefined();
     expect(m.xmp).toBeUndefined();
     expect(m.iptc).toBeUndefined();
+  });
+});
+
+describe('photoTime', () => {
+  const dates = new Map([['meetup-may-25', Date.parse('2025-05-29T00:00:00Z')]]);
+
+  it('uses the event date when the photo has an event', () => {
+    expect(photoTime({ event: { id: 'meetup-may-25' }, taken: '2016-01-01' }, dates)).toBe(
+      Date.parse('2025-05-29T00:00:00Z')
+    );
+  });
+
+  it('falls back to the taken date', () => {
+    expect(photoTime({ taken: '2016-08-03' }, dates)).toBe(Date.parse('2016-08-03T00:00:00Z'));
+  });
+
+  it('falls back to the taken date when the event has no date', () => {
+    expect(photoTime({ event: { id: 'missing' }, taken: '2016-08-03' }, dates)).toBe(
+      Date.parse('2016-08-03T00:00:00Z')
+    );
+  });
+
+  it('sorts a photo with neither last', () => {
+    expect(photoTime({}, dates)).toBe(0);
+  });
+});
+
+describe('taken date', () => {
+  const base = { alt: 'A room of people.', photographer: 'Someone', licence: 'CC-BY-4.0' };
+
+  it('accepts a real date', () => {
+    expect(photoFields.safeParse({ ...base, taken: '2016-08-03' }).success).toBe(true);
+  });
+
+  it.each(['2016-13-45', '2017-02-30', '16-08-03'])('rejects %s', (taken) => {
+    expect(photoFields.safeParse({ ...base, taken }).success).toBe(false);
   });
 });

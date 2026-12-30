@@ -5,16 +5,17 @@ import EventCard from './EventCard.astro';
 interface Props {
   events: CollectionEntry<'meetups'>[];
   emptyMessage?: string;
+  level?: 3 | 4;
 }
 
-const { events, emptyMessage = 'No events to show yet.' } = Astro.props;
+const { events, emptyMessage = 'No events to show yet.', level = 3 } = Astro.props;
 ---
 
 {events.length > 0 ? (
   <ul class="grid grid-cols-1 gap-6 lg:grid-cols-2">
     {events.map((meetup) => (
       <li>
-        <EventCard meetup={meetup} />
+        <EventCard meetup={meetup} level={level} />
       </li>
     ))}
   </ul>

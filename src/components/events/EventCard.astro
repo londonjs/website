@@ -7,9 +7,12 @@ import { cardThumb, photosForEvent } from '../../lib/photoGallery';
 
 interface Props {
   meetup: CollectionEntry<'meetups'>;
+  /** Heading level for the title: 4 when the card sits under a year heading. */
+  level?: 3 | 4;
 }
 
-const { meetup } = Astro.props;
+const { meetup, level = 3 } = Astro.props;
+const Heading = level === 4 ? 'h4' : 'h3';
 const { title, date, location, talks, sponsors, host, description, slug } = meetup.data;
 const hosts = sponsors ?? [];
 const hostedBy = host
@@ -39,14 +42,14 @@ const thumb = first ? await cardThumb(first) : undefined;
     </time>
     &middot; {location.venue}
   </p>
-  <h3 class="mt-2 text-2xl font-bold tracking-tight">
+  <Heading class="mt-2 text-2xl font-bold tracking-tight">
     <a
       href={`/events/${slug}/`}
       class="inline-flex items-center min-h-11 underline underline-offset-4 hover:text-brand-yellow"
     >
       {title}
     </a>
-  </h3>
+  </Heading>
 
   {hostedBy && <p class="mt-2 text-brand-mute-on-ink">Hosted by {hostedBy}</p>}
   {hosts.length > 0 && <Sponsors sponsors={hosts} class="mt-3" />}

@@ -1,0 +1,46 @@
+{
+  "title": "React London BYOP @ SapientRazorfish",
+  "date": "2017-07-26",
+  "startTime": "18:30",
+  "endTime": "21:30",
+  "location": {
+    "venue": "SapientRazorfish",
+    "address": "Eden House, 8 Spital Square, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/241741762",
+  "description": {
+    "markdown": "React London BYOP (now London.js), hosted by SapientRazorfish on Wednesday 26 July 2017, with two JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Jonathan Webster",
+        "role": "Partner and Managing Director, Boston Consulting Group"
+      },
+      "title": "Architecture - The Art of Correct Reasoning from Incorrect Pictures"
+    },
+    {
+      "speaker": {
+        "name": "James McLeod",
+        "role": "Software Engineering Lead, Lloyds Banking Group"
+      },
+      "title": "The Importance of Performance and Big O Notation in Community Development"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

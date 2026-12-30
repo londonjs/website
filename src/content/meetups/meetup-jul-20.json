@@ -1,0 +1,60 @@
+{
+  "title": "React London BYOP, online",
+  "date": "2020-07-02",
+  "startTime": "18:30",
+  "endTime": "19:30",
+  "location": {
+    "venue": "Online",
+    "address": "Online event"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/271130318",
+  "description": {
+    "markdown": "React London BYOP (now London.js), held online on Thursday 2 July 2020, with three JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Art Deineka",
+        "role": "UI Lead"
+      },
+      "title": "Enforcing JSON type safety at compile and runtime"
+    },
+    {
+      "speaker": {
+        "name": "Helen Kent"
+      },
+      "coSpeakers": [
+        {
+          "name": "Jodie Neville"
+        },
+        {
+          "name": "Mell Russon"
+        }
+      ],
+      "title": "ReactJS Bootcamp Final Project - a networking app in React"
+    },
+    {
+      "speaker": {
+        "name": "Johannes Bernhard Goslar",
+        "role": "Software Engineer and Founder/CTO, Kronberger Spiele"
+      },
+      "title": "Using React to help Archaeologists"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

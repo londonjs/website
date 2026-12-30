@@ -1,0 +1,60 @@
+{
+  "title": "React London BYOP @ HomeAway",
+  "date": "2018-01-30",
+  "startTime": "18:30",
+  "endTime": "21:30",
+  "location": {
+    "venue": "HomeAway",
+    "address": "Portland House, Bressenden Place, London SW1E 5BH"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/245419841",
+  "description": {
+    "markdown": "React London BYOP (now London.js), hosted by HomeAway on Tuesday 30 January 2018, with four JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Graham Clapham",
+        "role": "Front-End Engineer, BuildIt"
+      },
+      "title": "Why Redux? - Simplifying web apps by understanding the what and why for using Redux"
+    },
+    {
+      "speaker": {
+        "name": "Ben Hall",
+        "role": "Software Engineer, Lloyds Banking Group"
+      },
+      "title": "An introduction to using redux-saga to make async operations easy to understand and test in your React applications"
+    },
+    {
+      "speaker": {
+        "name": "Phil Bland",
+        "role": "Founder, Bigbuild"
+      },
+      "title": "Uber meets McKinsey, the gig-economy 2.0 - Using react and nodejs to build the future of work"
+    },
+    {
+      "speaker": {
+        "name": "Carlos Baraza Haro",
+        "role": "Software Engineer, HomeAway"
+      },
+      "title": "Avoiding UI regressions with React Tree Snapshot Testing"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

@@ -1,0 +1,67 @@
+{
+  "title": "React London BYOP @ LendInvest",
+  "date": "2018-08-16",
+  "startTime": "18:30",
+  "endTime": "21:00",
+  "location": {
+    "venue": "LendInvest",
+    "address": "8 Mortimer Street, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/253075472",
+  "description": {
+    "markdown": "React London BYOP (now London.js), hosted by LendInvest on Thursday 16 August 2018, with five JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "James McLeod",
+        "role": "Software Engineering Lead, Lloyds Banking Group"
+      },
+      "title": "InnerSource at Lloyds with GitHub Enterprise"
+    },
+    {
+      "speaker": {
+        "name": "Pádraig Flood",
+        "role": "Software Engineer, LendInvest"
+      },
+      "title": "Atomic Design as part of a Global Experience Language"
+    },
+    {
+      "speaker": {
+        "name": "Alex Chittock",
+        "role": "Software Engineering Lead, Lloyds Banking Group"
+      },
+      "title": "Distributed State - Pushing redux beyond the boundaries of the browser"
+    },
+    {
+      "speaker": {
+        "name": "Eduard Schikurski",
+        "role": "Software Engineer, Monzo"
+      },
+      "title": "Scale with Micro Front-Ends"
+    },
+    {
+      "speaker": {
+        "name": "Holly Jones",
+        "role": "JS Recruiter and Women in Tech Evangelist, Venturi"
+      },
+      "title": "Our Journey into Code"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

@@ -1,0 +1,73 @@
+{
+  "title": "React London BYOP @ Lloyds Banking Group",
+  "date": "2019-06-13",
+  "startTime": "18:30",
+  "endTime": "21:00",
+  "location": {
+    "venue": "Lloyds Banking Group",
+    "address": "33 Old Broad Street, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/260945372",
+  "description": {
+    "markdown": "React London BYOP (now London.js), hosted by Lloyds Banking Group on Thursday 13 June 2019, with five JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "James McLeod",
+        "role": "Software Engineering Lead, Lloyds Banking Group"
+      },
+      "title": "From Zero to Everything in 15 Minutes"
+    },
+    {
+      "speaker": {
+        "name": "Alexander Cannon",
+        "role": "CEO, Farpoint Labs"
+      },
+      "title": "Managing Risk in Financial ReactJS Applications"
+    },
+    {
+      "speaker": {
+        "name": "Sophie Koonin",
+        "role": "Web Engineer, Monzo Bank"
+      },
+      "title": "React + GraphQL at Monzo"
+    },
+    {
+      "speaker": {
+        "name": "Jonny Wolfson",
+        "role": "CTO, Adaptable Tools"
+      },
+      "title": "Reacting to Finance’s Data Challenge with Adaptable Blotter"
+    },
+    {
+      "speaker": {
+        "name": "Neil Slinger",
+        "role": "Exec Director, JP Morgan"
+      },
+      "coSpeakers": [
+        {
+          "name": "Colin Eberhardt",
+          "role": "Tech Director, Scott Logic"
+        }
+      ],
+      "title": "Perspective and D3FC, A Collaboration Success Story"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

@@ -151,8 +151,9 @@ The Code of Conduct
 ## src/pages/events/[slug].astro
 ## src/pages/events/index.astro
 Events
-London.js events since February 2025, with their talks, speakers and hosts.
-Explore earlier London.js events on Meetup.com
+London.js events since August 2016, when the meetup was React London BYOP, with their
+talks, speakers and hosts.
+Join London.js on Meetup.com
 (opens in a new tab)
 // next_event
 Next event
@@ -162,13 +163,14 @@ No date yet.
 // past_events
 Past events
 Upcoming and past events | London.js
-London.js events since February 2025, with their talks, speakers and hosts. London.js is a JavaScript meetup in London.
+London.js events since August 2016, when the meetup was React London BYOP, with their talks, speakers and hosts.
 No past events to show yet.
 ## src/pages/gallery/[...page].astro
 // gallery
 Gallery
-Photos from London.js events. Select a photo to see it full size. Each photo is shared
-under CC BY 4.0, and the photographer is named on it.
+Photos from London.js events, going back to 2016, when the meetup was called React London
+BYOP. Select a photo to see it full size. Each photo is shared under CC BY 4.0, and the
+photographer is named on it.
 In a photo and want it removed?
 Contact us through the About page
 and we'll take it down.
@@ -449,6 +451,9 @@ On 23 November 2026 we gathered at Slack's London office in Salesforce Tower for
 ## Thank you
 Thank you to Slack for hosting and sponsoring the evening. Thank you also to Tom Kearsley, Daryl Cecile, Ryan Cormack, and Jason Pope and Megan Maguire for giving their talks.
 [Join London.js on Meetup.com](https://www.meetup.com/london-js/) to hear about our next event first.
+## src/content/meetups/meetup-apr-24.json
+London.js @ loveholidays
+London.js hosted by loveholidays on Thursday 25 April 2024, with three JavaScript talks.
 ## src/content/meetups/meetup-apr-25.json
 London.js @ Checkatrade
 London.js hosted by Checkatrade on Tuesday 29 April 2025, with three JavaScript talks.
@@ -469,6 +474,21 @@ All levels are welcome.
 Register for this event on Meetup.com. Places are limited and go to the first people to register.
 Bringing someone? Ask them to join London.js on Meetup.com and register for this event, so they are on the guest list.
 London.js is for everyone, whatever your background or experience.
+## src/content/meetups/meetup-aug-16.json
+React London BYOP @ SapientNitro
+React London BYOP (now London.js), hosted by SapientNitro on Wednesday 3 August 2016, with one JavaScript talk.
+## src/content/meetups/meetup-aug-18.json
+React London BYOP @ LendInvest
+React London BYOP (now London.js), hosted by LendInvest on Thursday 16 August 2018, with five JavaScript talks.
+## src/content/meetups/meetup-feb-17.json
+React London BYOP @ Sapient
+React London BYOP (now London.js), hosted by Sapient on Wednesday 22 February 2017, with one JavaScript talk.
+## src/content/meetups/meetup-feb-19.json
+React London BYOP @ HomeAway
+React London BYOP (now London.js), hosted by HomeAway on Tuesday 5 February 2019, with three JavaScript talks.
+## src/content/meetups/meetup-feb-24.json
+London.js @ Blink
+London.js hosted by Blink on Thursday 15 February 2024, with four JavaScript talks.
 ## src/content/meetups/meetup-feb-25.json
 London.js @ Zoopla
 London.js hosted by Zoopla on Thursday 27 February 2025, with four JavaScript talks.
@@ -489,6 +509,18 @@ All levels are welcome.
 Register for this event on Meetup.com. Places are limited and go to the first people to register.
 Bringing someone? Ask them to join London.js on Meetup.com and register for this event, so they are on the guest list.
 London.js is for everyone, whatever your background or experience.
+## src/content/meetups/meetup-jan-18.json
+React London BYOP @ HomeAway
+React London BYOP (now London.js), hosted by HomeAway on Tuesday 30 January 2018, with four JavaScript talks.
+## src/content/meetups/meetup-jan-20.json
+React London BYOP @ Vrbo
+React London BYOP (now London.js), hosted by Vrbo on Tuesday 28 January 2020, with four JavaScript talks.
+## src/content/meetups/meetup-jan-23.json
+London.js @ Birdie
+London.js hosted by Birdie on Thursday 26 January 2023, with four JavaScript talks.
+## src/content/meetups/meetup-jan-25.json
+London.js @ incident.io
+London.js hosted by incident.io on Thursday 30 January 2025, with four JavaScript talks.
 ## src/content/meetups/meetup-jan-26.json
 London.js @ Accurx & Flagsmith
 London.js hosted by Accurx and Flagsmith on Wednesday 28 January 2026, with three JavaScript talks.
@@ -499,6 +531,12 @@ All levels are welcome.
 Register for this event on Meetup.com. Places are limited and go to the first people to register.
 Bringing someone? Ask them to join London.js on Meetup.com and register for this event, so they are on the guest list.
 London.js is for everyone, whatever your background or experience.
+## src/content/meetups/meetup-jul-17.json
+React London BYOP @ SapientRazorfish
+React London BYOP (now London.js), hosted by SapientRazorfish on Wednesday 26 July 2017, with two JavaScript talks.
+## src/content/meetups/meetup-jul-20.json
+React London BYOP, online
+React London BYOP (now London.js), held online on Thursday 2 July 2020, with three JavaScript talks.
 ## src/content/meetups/meetup-july-26.json
 London.js @ incident.io
 London.js hosted by incident.io on Thursday 30 July 2026, with three JavaScript talks.
@@ -509,6 +547,21 @@ All levels are welcome.
 Register for this event on Meetup.com. Places are limited and go to the first people to register.
 Bringing someone? Ask them to join London.js on Meetup.com and register for this event, so they are on the guest list.
 London.js is for everyone, whatever your background or experience.
+## src/content/meetups/meetup-jun-18.json
+React London BYOP @ HomeAway
+React London BYOP (now London.js), hosted by HomeAway on Monday 18 June 2018, with three JavaScript talks.
+## src/content/meetups/meetup-jun-19.json
+React London BYOP @ Lloyds Banking Group
+React London BYOP (now London.js), hosted by Lloyds Banking Group on Thursday 13 June 2019, with five JavaScript talks.
+## src/content/meetups/meetup-jun-24.json
+London.js @ Rightmove
+London.js hosted by Rightmove on Thursday 20 June 2024, with three JavaScript talks.
+## src/content/meetups/meetup-mar-17.json
+React London BYOP @ Sapient
+React London BYOP (now London.js), hosted by Sapient on Wednesday 29 March 2017, with two JavaScript talks.
+## src/content/meetups/meetup-mar-24.json
+London.js @ incident.io
+London.js hosted by incident.io on Thursday 28 March 2024, with four JavaScript talks.
 ## src/content/meetups/meetup-march-25.json
 London.js @ Attio
 London.js hosted by Attio on Thursday 27 March 2025, with three JavaScript talks.
@@ -519,6 +572,12 @@ All levels are welcome.
 Register for this event on Meetup.com. Places are limited and go to the first people to register.
 Bringing someone? Ask them to join London.js on Meetup.com and register for this event, so they are on the guest list.
 London.js is for everyone, whatever your background or experience.
+## src/content/meetups/meetup-may-17.json
+React London BYOP @ SapientRazorfish
+React London BYOP (now London.js), hosted by SapientRazorfish on Wednesday 31 May 2017, with two JavaScript talks.
+## src/content/meetups/meetup-may-23.json
+London.js @ NewDay
+London.js hosted by NewDay on Thursday 25 May 2023, with four JavaScript talks.
 ## src/content/meetups/meetup-may-25.json
 London.js @ Accurx & Flagsmith
 London.js hosted by Accurx and Flagsmith on Thursday 29 May 2025, with three JavaScript talks.
@@ -529,6 +588,15 @@ All levels are welcome.
 Register for this event on Meetup.com. Places are limited and go to the first people to register.
 Bringing someone? Ask them to join London.js on Meetup.com and register for this event, so they are on the guest list.
 London.js is for everyone, whatever your background or experience.
+## src/content/meetups/meetup-nov-17.json
+React London BYOP @ HomeAway
+React London BYOP (now London.js), hosted by HomeAway on Monday 6 November 2017, with three JavaScript talks.
+## src/content/meetups/meetup-nov-19.json
+React London BYOP @ Adaptive
+React London BYOP (now London.js), hosted by Adaptive on Thursday 28 November 2019, with five JavaScript talks.
+## src/content/meetups/meetup-nov-22.json
+London.js @ PwC
+London.js hosted by PwC on Thursday 24 November 2022, with four JavaScript talks.
 ## src/content/meetups/meetup-nov-25.json
 London.js @ Zoopla
 London.js hosted by Zoopla on Thursday 27 November 2025, with two JavaScript talks.
@@ -549,6 +617,9 @@ All levels are welcome.
 Register for this event on Meetup.com. Places are limited and go to the first people to register.
 Bringing someone? Ask them to join London.js on Meetup.com and register for this event, so they are on the guest list.
 London.js is for everyone, whatever your background or experience.
+## src/content/meetups/meetup-oct-16.json
+React London BYOP @ SapientNitro
+React London BYOP (now London.js), hosted by SapientNitro on Wednesday 26 October 2016, with two JavaScript talks.
 ## src/content/meetups/meetup-oct-25.json
 London.js @ loveholidays
 London.js hosted by loveholidays on Thursday 30 October 2025, with three JavaScript talks.
@@ -569,6 +640,18 @@ All levels are welcome.
 Register for this event on Meetup.com. Places are limited and go to the first people to register.
 Bringing someone? Ask them to join London.js on Meetup.com and register for this event, so they are on the guest list.
 London.js is for everyone, whatever your background or experience.
+## src/content/meetups/meetup-sep-16.json
+React London BYOP @ SapientNitro
+React London BYOP (now London.js), hosted by SapientNitro on Wednesday 14 September 2016, with three JavaScript talks.
+## src/content/meetups/meetup-sep-21.json
+React London BYOP @ Juice Plus+
+React London BYOP (now London.js), hosted by Juice Plus+ on Thursday 2 September 2021, with two JavaScript talks.
+## src/content/meetups/meetup-sep-22.json
+London.js @ Netflix
+London.js hosted by Netflix on Thursday 29 September 2022, with three JavaScript talks.
+## src/content/meetups/meetup-sep-24.json
+London.js @ Civo
+London.js hosted by Civo on Tuesday 3 September 2024, with five JavaScript talks.
 ## src/content/meetups/meetup-sep-25.json
 London.js @ VEED.IO
 London.js hosted by VEED.IO on Thursday 4 September 2025, with three JavaScript talks.

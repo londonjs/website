@@ -13,11 +13,12 @@ const upcomingMeetups = allMeetups
 const pastMeetups = allMeetups
   .filter((meetup) => meetup.data.status === 'past')
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const pastYears = [...new Set(pastMeetups.map((m) => m.data.date.getUTCFullYear()))];
 ---
 
 <Base
   title="Upcoming and past events | London.js"
-  description="London.js events since February 2025, with their talks, speakers and hosts. London.js is a JavaScript meetup in London."
+  description="London.js events since August 2016, when the meetup was React London BYOP, with their talks, speakers and hosts."
   flush
 >
   <WithPromo noDateShown={upcomingMeetups.length === 0}>
@@ -28,7 +29,8 @@ const pastMeetups = allMeetups
             Events
           </h1>
           <p class="mt-4 text-lg max-w-prose">
-            London.js events since February 2025, with their talks, speakers and hosts.
+            London.js events since August 2016, when the meetup was React London BYOP, with their
+            talks, speakers and hosts.
           </p>
           <a
             href={links.meetupGroup}
@@ -36,7 +38,7 @@ const pastMeetups = allMeetups
             rel="noopener noreferrer"
             class="mt-4 inline-flex items-center gap-2 min-h-11 font-semibold text-brand-yellow underline underline-offset-4"
           >
-            Explore earlier London.js events on Meetup.com
+            Join London.js on Meetup.com
             <span class="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
@@ -78,9 +80,25 @@ const pastMeetups = allMeetups
           <h2 id="past-events-title" class="mt-2 text-3xl md:text-4xl font-bold tracking-tight">
             Past events
           </h2>
-          <div class="mt-6">
-            <EventList events={pastMeetups} emptyMessage="No past events to show yet." />
-          </div>
+          {pastYears.length === 0 ? (
+            <div class="mt-6">
+              <EventList events={pastMeetups} emptyMessage="No past events to show yet." />
+            </div>
+          ) : (
+            pastYears.map((year) => (
+              <section class="mt-10" aria-labelledby={`past-${year}`}>
+                <h3 id={`past-${year}`} class="text-2xl font-bold tracking-tight">
+                  {year}
+                </h3>
+                <div class="mt-4">
+                  <EventList
+                    events={pastMeetups.filter((m) => m.data.date.getUTCFullYear() === year)}
+                    level={4}
+                  />
+                </div>
+              </section>
+            ))
+          )}
         </div>
       </Container>
     </section>

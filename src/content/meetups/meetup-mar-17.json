@@ -1,0 +1,46 @@
+{
+  "title": "React London BYOP @ Sapient",
+  "date": "2017-03-29",
+  "startTime": "18:30",
+  "endTime": "21:30",
+  "location": {
+    "venue": "SapientNitro",
+    "address": "Eden House, 8 Spital Square, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/238313859",
+  "description": {
+    "markdown": "React London BYOP (now London.js), hosted by Sapient on Wednesday 29 March 2017, with two JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Konstantin Raev",
+        "role": "Engineer, JavaScript Tools team, Facebook"
+      },
+      "title": "Yarn experiences"
+    },
+    {
+      "speaker": {
+        "name": "Shaun Wallace",
+        "role": "Senior JavaScript and React Engineer, SapientRazorfish"
+      },
+      "title": "Exploration of Prettier"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

@@ -1,0 +1,69 @@
+{
+  "title": "London.js @ Birdie",
+  "date": "2023-01-26",
+  "startTime": "18:00",
+  "endTime": "20:30",
+  "location": {
+    "venue": "x+why, People's Mission Hall",
+    "address": "20-30 Whitechapel Road, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/290420760",
+  "description": {
+    "markdown": "London.js hosted by Birdie on Thursday 26 January 2023, with four JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Shane Osbourne",
+        "role": "Software Engineer, DuckDuckGo"
+      },
+      "title": "Web Components: The Worst Thing to Happen to Front-End Development Since Table Layouts"
+    },
+    {
+      "speaker": {
+        "name": "Nishi Ajmera",
+        "role": "Senior Associate of Technology, Publicis Sapient"
+      },
+      "title": "Building lightweight apps the svelte way"
+    },
+    {
+      "speaker": {
+        "name": "Stephen Heyes"
+      },
+      "title": "Break it down now: Birdie's journey with micro frontends"
+    },
+    {
+      "speaker": {
+        "name": "Raman Rai",
+        "role": "Product Manager, PwC UK"
+      },
+      "title": "Leading with empathy to create inclusive design"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    },
+    {
+      "name": "Jordan Potts",
+      "role": "Head of Technology, Albany Growth",
+      "linkedin": "https://www.linkedin.com/in/jordan-potts-albany/"
+    },
+    {
+      "name": "Will Laing",
+      "role": "Co-Founder, Plan:it",
+      "linkedin": "https://www.linkedin.com/in/willhlaing/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

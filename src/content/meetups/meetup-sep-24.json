@@ -1,0 +1,78 @@
+{
+  "title": "London.js @ Civo",
+  "date": "2024-09-03",
+  "startTime": "18:00",
+  "endTime": "21:00",
+  "location": {
+    "venue": "Civo Tech Junction",
+    "address": "32-37 Cowper Street, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/302516278",
+  "description": {
+    "markdown": "London.js hosted by Civo on Tuesday 3 September 2024, with five JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Kyle Johnson",
+        "role": "CoFounder, Flagsmith"
+      },
+      "title": "Releasing Faster and Safer as Frontend Developers with Feature Flags"
+    },
+    {
+      "speaker": {
+        "name": "Ellie Tahmasebi",
+        "role": "Developer, NatWest"
+      },
+      "title": "An Introduction to TypeScript for Early Years Developers and Everyone"
+    },
+    {
+      "speaker": {
+        "name": "Eddie Jaoude",
+        "role": "Open Source Expert"
+      },
+      "title": "Why do developers hate writing tests? And are they right?"
+    },
+    {
+      "speaker": {
+        "name": "Carly Richmond",
+        "role": "Principal Developer Advocate, Elastic"
+      },
+      "title": "Synthetic Monitoring and E2E Testing: 2 Sides of the Same Coin"
+    },
+    {
+      "speaker": {
+        "name": "Sam Stepanyan",
+        "role": "Global Board Member, OWASP"
+      },
+      "title": "API Hacking and Securing"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    },
+    {
+      "name": "Jordan Potts",
+      "role": "Head of Technology, Albany Growth",
+      "linkedin": "https://www.linkedin.com/in/jordan-potts-albany/"
+    },
+    {
+      "name": "Will Laing",
+      "role": "Co-Founder, Plan:it",
+      "linkedin": "https://www.linkedin.com/in/willhlaing/",
+      "website": "https://weareplanit.com/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

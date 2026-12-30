@@ -1,0 +1,64 @@
+{
+  "title": "London.js @ Rightmove",
+  "date": "2024-06-20",
+  "startTime": "18:00",
+  "endTime": "20:30",
+  "location": {
+    "venue": "33 Soho Square",
+    "address": "33 Soho Square, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/301170882",
+  "description": {
+    "markdown": "London.js hosted by Rightmove on Thursday 20 June 2024, with three JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Tay Bencardino",
+        "role": "Software Engineer, Rightmove"
+      },
+      "title": "The 5 React Testing Library best practices you need to know"
+    },
+    {
+      "speaker": {
+        "name": "Jim Fisher",
+        "role": "Founding Engineer, Granola"
+      },
+      "title": "Evolving your product through natural selection"
+    },
+    {
+      "speaker": {
+        "name": "Luke Barrow",
+        "role": "Founder, Two Pints Deep"
+      },
+      "title": "Mental Health: From awareness to action"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    },
+    {
+      "name": "Jordan Potts",
+      "role": "Head of Technology, Albany Growth",
+      "linkedin": "https://www.linkedin.com/in/jordan-potts-albany/"
+    },
+    {
+      "name": "Will Laing",
+      "role": "Co-Founder, Plan:it",
+      "linkedin": "https://www.linkedin.com/in/willhlaing/",
+      "website": "https://weareplanit.com/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}

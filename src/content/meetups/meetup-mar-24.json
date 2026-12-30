@@ -1,0 +1,70 @@
+{
+  "title": "London.js @ incident.io",
+  "date": "2024-03-28",
+  "startTime": "18:00",
+  "endTime": "20:30",
+  "location": {
+    "venue": "incident.io",
+    "address": "145 City Road, London"
+  },
+  "meetupUrl": "https://www.meetup.com/london-js/events/299749443",
+  "description": {
+    "markdown": "London.js hosted by incident.io on Thursday 28 March 2024, with four JavaScript talks."
+  },
+  "talks": [
+    {
+      "speaker": {
+        "name": "Ed Stephinson",
+        "role": "Product Engineer, incident.io"
+      },
+      "title": "Network Mocking for Speedy Frontend Development"
+    },
+    {
+      "speaker": {
+        "name": "Eddie Jaoude",
+        "role": "Founder, BioDrop & EddieHub"
+      },
+      "title": "Accelerate your career with Open Source"
+    },
+    {
+      "speaker": {
+        "name": "Salmen Hichri",
+        "role": "Software Engineer, AG Grid"
+      },
+      "title": "Building Context-Aware Conversational AI Interfaces With Javascript"
+    },
+    {
+      "speaker": {
+        "name": "Sarah Persov",
+        "role": "Engineering Team Lead, Dojo"
+      },
+      "title": "Retention of Women in Tech"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "James McLeod",
+      "role": "Open Source Program Lead, NatWest Group",
+      "linkedin": "https://www.linkedin.com/in/jamesmcleod/"
+    },
+    {
+      "name": "Jordan Potts",
+      "role": "Head of Technology, Albany Growth",
+      "linkedin": "https://www.linkedin.com/in/jordan-potts-albany/"
+    },
+    {
+      "name": "Will Laing",
+      "role": "Co-Founder, Plan:it",
+      "linkedin": "https://www.linkedin.com/in/willhlaing/"
+    }
+  ],
+  "refreshments": {
+    "description": "",
+    "markdown": false
+  },
+  "thingsToNote": {
+    "items": [],
+    "markdown": false
+  },
+  "codeOfConductUrl": "https://confcodeofconduct.com"
+}
