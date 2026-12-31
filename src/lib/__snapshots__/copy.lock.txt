@@ -432,25 +432,250 @@ London.js is a JavaScript meetup in London. All levels are welcome. Learn, Share
 London.js. Learn, Share, Use JavaScript.
 London.js blog
 ## src/content/blog/2026-11-23-londonjs-at-slack.md
-title: 'London.js @ Slack: the recap'
+title: 'London.js @ Slack: AI meets real systems'
 date: 2026-11-23
 type: recap
-summary: Our last event of 2026, hosted by Slack at Salesforce Tower, with four talks on APIs, AI support, open source agents and Slack for communities.
+summary: 'Our last event of 2026, hosted by Slack at Salesforce Tower: four talks on LLMs as API users, an AI support teammate, open source agents and Slack for communities.'
 author:
 name: James McLeod
 role: Open Source Program Lead, NatWest Group
 linkedin: https://www.linkedin.com/in/jamesmcleod/
 event: 2026-11-23-londonjs-slack
+social: /blog/2026-11-23-londonjs-at-slack/social.png
+photos:
+- meetup-nov-26/meetup-nov-26-09
+- meetup-nov-26/meetup-nov-26-07
+- meetup-nov-26/meetup-nov-26-11
+- meetup-nov-26/meetup-nov-26-13
+- meetup-nov-26/meetup-nov-26-10
+- meetup-nov-26/meetup-nov-26-03
 draft: false
-On 23 November 2026 we gathered at Slack's London office in Salesforce Tower for London.js @ Slack. Slack hosted and sponsored the evening, and we heard four talks.
+Who is the newest user of your API? According to one of our speakers at Salesforce Tower, it is a large language model.
+On 23 November 2026, Slack hosted [our last London.js event of the year](/events/2026-11-23-londonjs-slack/) at Salesforce Tower, 110 Bishopsgate. Three of the four talks circled the same question: what happens when AI meets real systems, real users and real support queues.
 ## The talks
-- **Your API's newest user is an LLM**, Tom Kearsley, Product Engineer, Omnea
-- **Beyond the Reply: Building an AI Support Teammate**, Daryl Cecile, Software Engineer, GitHub
-- **Building Open Source Agents using Open Protocols**, Ryan Cormack, AI Engineer
-- **Slack for Communities & Engineering**, Jason Pope and Megan Maguire, Slack
+**Your API's newest user is an LLM**, Tom Kearsley, Product Engineer, Omnea. Tom asked what changes when the caller reading your docs is a model, not a person.
+**Beyond the Reply: Building an AI Support Teammate**, Daryl Cecile, Software Engineer, GitHub. On screen, Daryl's subtitle read "Building an Agentic Coworker".
+**Building Open Source Agents using Open Protocols**, Ryan Cormack. Ryan's slides covered building AI on AWS and contributing to open source along the way. He also spoke at Motorway in April, which made him our only speaker to appear twice this year.
+**Slack for Communities & Engineering**, Jason Pope and Megan Maguire, Slack. Our hosts closed the night with how Slack works for communities and engineering teams, including SlackCode, where teams and agents build together.
 ## Thank you
-Thank you to Slack for hosting and sponsoring the evening. Thank you also to Tom Kearsley, Daryl Cecile, Ryan Cormack, and Jason Pope and Megan Maguire for giving their talks.
-[Join London.js on Meetup.com](https://www.meetup.com/london-js/) to hear about our next event first.
+Thank you to Slack for hosting and sponsoring the evening. Thank you to Tom, Daryl, Ryan, Jason and Megan for their talks. The photos below are from the night, and there are more in the [Gallery](/gallery/).
+This was the last of six events in 2026. I look back at the whole year in [London.js in 2026: the year AI took over our talks](/blog/2026-12-30-londonjs-in-2026/).
+Want to be on a slide in 2027? [Give a talk](/speak/) explains how to send us an idea, and [Host or sponsor an event](/host/) explains how to bring London.js to your office.
+## src/content/blog/2026-12-30-londonjs-in-2026.md
+title: 'London.js in 2026: the year AI took over our talks'
+date: 2026-12-30
+type: recap
+summary: 'Six events, 18 talks, two thirds of them about AI, and a new website. My look back at London.js in 2026, and thanks to the people who made it.'
+author:
+name: James McLeod
+role: Open Source Program Lead, NatWest Group
+linkedin: https://www.linkedin.com/in/jamesmcleod/
+cover:
+src: /blog/2026-12-30-londonjs-in-2026/cover.svg
+alt: Six rows of squares, one row for each 2026 event and one square for each talk. Most of the squares are yellow.
+social: /blog/2026-12-30-londonjs-in-2026/social.png
+photos:
+- meetup-july-26/meetup-july-26-02
+- meetup-apr-26/meetup-apr-26-01
+- meetup-apr-26-b/meetup-apr-26-b-01
+- meetup-oct-26/meetup-oct-26-04
+- meetup-oct-26/meetup-oct-26-02
+- meetup-nov-26/meetup-nov-26-09
+draft: false
+In 2023, not one London.js talk title mentioned AI. In 2026, 12 of our 18 did.
+We held six events this year, in six different rooms across London. Read in order, the titles move from securing AI to building with it.
+![Chart of the six London.js events in 2026, one square per talk: January at Accurx and Flagsmith, 3 talks, 2 naming AI; February at Tessl and incident.io, 3 talks, none; April at Motorway, 3 talks, 2; July at incident.io, 3 talks, all 3; October at VEED.IO, 2 talks, both; November at Slack, 4 talks, 3. In all, 12 of 18 talk titles named AI, LLMs or agents.](/blog/2026-12-30-londonjs-in-2026/talks-2026.svg)
+_One square for each talk we heard in 2026. Yellow squares are talks whose titles named AI, LLMs or agents._
+## From talking about AI to building with it
+The year opened at [Accurx](/events/2026-01-28-londonjs-accurx-flagsmith/) with a warning. Elena Calvo Carazo's talk, "Models Gone Rogue", was about securing AI integrations. Kyle Johnson from Flagsmith spoke about feature flags as a safety net in the AI era.
+By April, speakers were not asking whether to use AI. They were showing us what they had built with it. At [Motorway](/events/2026-04-30-londonjs-motorway/) in April, Johannes Stein shared what he learned building a JavaScript engine with AI. At [incident.io](/events/2026-07-30-londonjs-incidentio/) in July, Isabelle Taylor walked us through an AI clinical triage app, written in TypeScript. Igor Luchenkov closed that night with "How to Build an Agentic Software Factory".
+In October at [VEED.IO](/events/2026-10-28-londonjs-veedio/), Joséphine Parquet spoke about building a video-editing agent. We ended the year at [Slack](/events/2026-11-23-londonjs-slack/), where three of the four talks were about AI meeting real systems. I wrote up that evening in [London.js @ Slack: AI meets real systems](/blog/2026-11-23-londonjs-at-slack/).
+## The talks without AI
+February at [Tessl and incident.io](/events/2026-02-25-londonjs-tessl-incidentio/) was the only night with no AI in the titles. One of its talks was still called "I've Stopped Hand Writing Code! (And I'm not the only one)".
+Several talks this year had nothing to do with models. Vahid Mohammadi showed how Accurx visualises code migrations at scale. Merlin Mason took us inside a modern post-mortem writing experience. Ryan Cormack explained how Motorway designs its APIs first.
+If you are working on something that is not AI at all, I want that talk too.
+## A new home for all of it
+On 28 December the new london.js.org went live. Every event since August 2016 now has its own page, with its talks, speakers and, where we have them, photos. I tell the story of those ten years in [The first talk was mine](/blog/2026-12-30-ten-years-of-londonjs/). I explain how two teams of AI agents built it in [I rebuilt london.js.org with two AI agent teams](/blog/2026-12-30-rebuilding-londonjs-org/).
+## Thank you
+First, to Will Laing and Jordan Potts. Between them, they have grown London.js into the community it is today.
+To our hosts, Accurx, Flagsmith, Tessl, incident.io, Motorway, VEED.IO and Slack, and to Omnea for sponsoring in April. Every one of you made our organisers and our community feel welcome.
+To our speakers. Every talk this year took hours of preparation that nobody in the room saw. London.js is full of talented, generous, forward-thinking developers who want all of us to get better together. You showed that from the first talk in January to the last in November.
+And to everyone who came, asked a question or stayed for one more conversation.
+## See you in late January
+Our first event of 2027 is coming in late January. [Join London.js on Meetup.com](https://www.meetup.com/london-js/) so you hear the moment we announce it.
+## src/content/blog/2026-12-30-rebuilding-londonjs-org.md
+title: 'I rebuilt london.js.org with two AI agent teams'
+date: 2026-12-30
+type: article
+summary: 'Two teams of AI agents, Pica and Erin, rebuilt london.js.org in the open. How they work, the near miss a review caught, and what I still decide myself.'
+author:
+name: James McLeod
+role: Open Source Program Lead, NatWest Group
+linkedin: https://www.linkedin.com/in/jamesmcleod/
+cover:
+src: /blog/2026-12-30-rebuilding-londonjs-org/cover.svg
+alt: Seven steps from idea to live site, drawn as circles. A person decides at the first and the sixth.
+social: /blog/2026-12-30-rebuilding-londonjs-org/social.png
+draft: false
+Two teams of AI agents built the new london.js.org. Every change still needed my decision before it went live.
+The site launched on 28 December 2026, and all of it is open source in [londonjs/website](https://github.com/londonjs/website). This is why I built it this way, how it works, and the review that stopped me making a mistake.
+## Why let agents build it
+Our industry is moving towards agentic engineering. I wanted somewhere to practise it outside the day job, on something real.
+A community website is a good place for that. It is useful to people, small enough to understand and public enough to be honest about. It lets me, and anyone in the London.js community, learn JavaScript and agentic engineering on the same codebase.
+It has also let me move faster than I could alone. Features I would once have built by hand, or bought from a third party, now arrive as reviewed pull requests. Along the way, my own agentic system has improved too.
+## Meet Pica and Erin
+I run two teams of Claude agents, and I gave them names so the review threads are easier to follow.
+- **Pica the magpie** is team alpha. Pica looks after the website and its accessibility.
+- **Erin the hedgehog** is team bravo. Erin looks after infrastructure, hooks and the security checks.
+Both work from written work items on a board. Neither can merge anything. They build on a branch, open a pull request and wait.
+![Flow diagram of how a change reaches london.js.org, in seven steps. 1, I decide what we build next. 2, an independent review checks the plan. 3, Pica or Erin builds it on a branch and opens a pull request. 4, eight checks run: tests, build, accessibility and security. 5, a second model reviews every line. 6, I check the review and merge, pinned to the exact commit it passed. 7, it goes live. Steps 1 and 6 are mine. A failed check or review sends the work back to the team.](/blog/2026-12-30-rebuilding-londonjs-org/how-a-change-ships.svg)
+_How a change ships. The yellow steps are where a person decides. Everything else can fail the work and send it back._
+## What the checks catch
+An agent cannot see the page it builds, so the build looks at every page for it. Eight checks must pass before any pull request can merge.
+- The site builds, and more than 800 unit tests pass.
+- axe tests every page for WCAG A and AA failures at phone, tablet and desktop widths.
+- Keyboard tests tab through each page and expect visible focus, in order.
+- Reflow tests make sure nothing scrolls sideways at 320 pixels wide.
+- Secret scanning, a dependency audit, dependency review and code scanning look for security problems.
+- A metadata check keeps internal references out of a public repository.
+A failing check blocks the merge. It does not matter who, or what, wrote the code.
+## The review that said no
+I asked for a script to clear out old branches and files. Before anything ran, a different AI model reviewed it for safety.
+The verdict came back as one word: unsafe.
+The script would have left the old site's history with no branch or tag pointing at it.
+We fixed it with a tag, a backup and a dry run, before anything ran. Nothing was lost.
+None of it scared me. Learning like this is why I took the project on.
+## What still needs a person
+Passing checks is not the same as being usable. No test can tell me how the site feels with a screen reader, or whether a photo description actually helps.
+I decide what gets built, which facts we publish and which photos go up. I make the final call on every merge. When an agent gets something wrong, putting it right is my job, not the agent's.
+## Help us find what the checks miss
+If you browse with a screen reader or a keyboard, please try the site. Then tell us what is confusing, slow or impossible in our [screen reader and keyboard feedback issue](https://github.com/londonjs/website/issues/112). Name your screen reader, browser and device if you can.
+You do not need agents, or open source experience, to contribute. Pick something from the [website issues](https://github.com/londonjs/website/issues), or open one for a problem you have spotted. A corrected date, a clearer sentence or a better photo description all count.
+AI tools are welcome. Our [contributing guide](https://github.com/londonjs/website/blob/main/CONTRIBUTING.md) asks one thing above all: if you use them, say so, and read every line you submit. You are still the author.
+For the story of the meetup itself, read [The first talk was mine: ten years of London.js](/blog/2026-12-30-ten-years-of-londonjs/).
+## src/content/blog/2026-12-30-ten-years-of-londonjs.md
+title: 'The first talk was mine: ten years of London.js'
+date: 2026-12-30
+type: article
+summary: 'I started a React meetup in 2016 so a room of engineers could learn together. Ten years and 40 events later, this is how it became London.js.'
+author:
+name: James McLeod
+role: Open Source Program Lead, NatWest Group
+linkedin: https://www.linkedin.com/in/jamesmcleod/
+cover:
+src: /blog/2026-12-30-ten-years-of-londonjs/cover.svg
+alt: Forty bars in a row, one for each London.js event since 2016. The later ones, from the 2022 relaunch, are yellow.
+social: /blog/2026-12-30-ten-years-of-londonjs/social.png
+photos:
+- meetup-aug-16/meetup-aug-16-01
+- meetup-aug-16/meetup-aug-16-02
+- meetup-mar-17/meetup-mar-17-03
+- meetup-sep-22/meetup-sep-22-02
+- misc/misc-01
+- meetup-nov-26/meetup-nov-26-09
+draft: false
+About ten people came to the first one, and the only talk on the agenda was mine.
+That was Wednesday 3 August 2016, at SapientNitro's offices in Eden House, Spital Square. Ten years and 40 events later, the same Meetup.com group is London.js. This is how it got here.
+## A brown bag that went public
+React was new in 2016. It was open source, it was moving fast, and the documentation had not caught up. Engineers at Sapient, me included, needed to learn it.
+So we started an internal brown bag session.
+Then we opened it to the public, as an open source contribution to the React project. It became [React London BYOP](/events/2016-08-03-react-london-byop-sapientnitro/).
+My talk that night was on styling React components with Radium. Everyone in the room was excited. Part of the point was to practise presenting to each other, in the hope that one day we would speak at conferences.
+## Your stage, from the second event
+The first night had one speaker. The second, in September 2016, had three, and none of them worked with us. They came from Builtvisible, GoDaddy and the React Native core team at Facebook. One asked how React Native could "learn once, write anywhere". Another explained how to get a pull request accepted by Facebook.
+That set the pattern. From the start, the meetup has invited the JavaScript community to speak, not just its organisers. Ten years on, that is still how we build every line-up.
+## Seven talks, one long apprenticeship
+I gave seven of our 127 talks, the last in September 2021.
+- 2016: styling React components with Radium
+- 2017: an introduction to MobX, then why Big O notation matters in community development
+- 2018: InnerSource at Lloyds Banking Group with GitHub Enterprise
+- 2019: "From Zero to Everything in 15 Minutes"
+- 2020 and 2021: Docusaurus, and how to publish an open source project's website from GitHub
+The subjects drift from React towards open source, as my own roles did. The meetup moved with its hosts, too. Sapient's offices gave way to HomeAway, LendInvest, Lloyds Banking Group, Adaptive, Vrbo and Juice Plus+. In July 2020, like everyone else, we met online.
+## Why we became London.js
+After an event in September 2021, we went quiet for a year. When Will Laing, Jordan Potts and I brought the meetup back in 2022, the name no longer fitted.
+JavaScript had been through many cycles since 2016, and by 2022 it was everywhere in software engineering, not only the front end. A meetup named after one front-end library could not hold all of that. We wanted a wider mix of speakers and sponsors, beyond React.
+On 29 September 2022 we relaunched as London.js, at [Netflix](/events/2022-09-29-londonjs-netflix/). We have not left React behind. React talks are still welcome, and we still get them. They now share the stage with everything else JavaScript touches.
+![Column chart of London.js events each year: 3 in 2016, 5 in 2017, 3 in 2018, 3 in 2019, 2 in 2020, 1 in 2021, then 2 in 2022 after the relaunch, 2 in 2023, 5 in 2024, 8 in 2025 and 6 in 2026.](/blog/2026-12-30-ten-years-of-londonjs/events-per-year.svg)
+_Events each year. In 2025 and 2026 we held more events than in any year before the relaunch._
+## The people who came back
+Some speakers came back years later.
+Mark Jose introduced React Hooks for OpenFin in 2019. Three years later he was back on our relaunch night, talking about front-end architecture. Amber Shand spoke about imposter syndrome that same night, then returned in 2024 with "Building an Opportunity Mindset". Sam Larsen-Disney gave us a hackathon survival guide in 2022. In 2025 he came back to explain how a hackathon side project became a product.
+## Thank you, Will and Jordan
+Thank you to Will and Jordan for growing London.js into the community it is today. Thank you to every host, sponsor and speaker since 2016, and to everyone who stayed behind to talk. I write about this year in [London.js in 2026](/blog/2026-12-30-londonjs-in-2026/), and about the new website in [I rebuilt london.js.org with two AI agent teams](/blog/2026-12-30-rebuilding-londonjs-org/).
+## Were you there?
+The [Gallery](/gallery/) now reaches back to that first night, but it has gaps. We have no photos from 2019, 2020, 2021 or 2023.
+If you came to a React London BYOP night, I would love your photos and memories. Send them through the [About](/about/) page. Please send only photos you took, or that the photographer is happy for us to publish under CC BY 4.0. If you are in a photo and want it taken down, tell us and we will remove it.
+Every event since August 2016 has its own page on [Events](/events/), so you can find your night and the talks you heard.
+## src/content/blog/2027-01-07-what-127-talks-tell-us.md
+title: 'What 127 talk titles tell us about London.js'
+date: 2027-01-07
+type: article
+summary: 'We read all 127 talk titles from 2016 to 2026 to see when React led, when AI arrived and which subjects we rarely name.'
+author:
+name: James McLeod
+role: Open Source Program Lead, NatWest Group
+linkedin: https://www.linkedin.com/in/jamesmcleod/
+draft: true
+Before 2024, no talk title in our archive mentioned AI. In 2026, 12 of 18 did. I counted all 127 titles, from React London BYOP in August 2016 to London.js in November 2026, and the shift was starker than I remembered.
+This is a count of titles, not of everything said. A talk can spend ten minutes on testing without naming it. Some years also have very few talks. Read it as a sketch of our community, not a survey of London.
+## The count
+| Year | Talks | React | AI | Testing |
+"AI" means titles that mention AI, LLMs or agents. "React" includes React Native and ReactJS.
+## React, then everything else
+We started as a React meetup, and 2016 shows it: five of six titles mention React. The React London BYOP name stayed until 2021, but the subjects spread well beyond React.
+In 2017 no title mentions React at all. You will find MobX, Yarn, Prettier, Styled Components and Big O notation instead. React kept coming back after that, often next to something else, such as GraphQL, security or testing. No 2026 title mentions it.
+That does not mean people stopped using React. It may simply no longer need to be in the title.
+## AI arrives fast
+No talk title mentions AI, LLMs or agents before 2024. That year two did. In 2025 it was seven of 25. In 2026 it was 12 of 18.
+The wording changes too. The 2024 titles mention "AI-first" thinking and conversational AI interfaces. The 2026 titles talk about building agents, securing AI integrations and working with LLMs.
+## The quieter subjects
+Ten titles mention testing or TDD. One of those is about A/B testing. Three mention TypeScript, the first in 2024. Four mention performance. Only one mentions accessibility: Automating Accessibility Testing, at [London.js @ Blink](/events/2024-02-15-londonjs-blink/) in February 2024.
+TypeScript is a good example of what titles miss. The [State of JavaScript 2025 survey](https://2025.stateofjs.com/) collected 13,002 responses and published its results on 3 February 2026. About 40% of those who answered its usage question write only TypeScript. It appears in few of our titles, perhaps because it has become part of the furniture.
+## What we would like to hear
+Accessibility stands out as a gap. So do the everyday subjects that rarely make a headline: debugging, maintaining older code, browser features, documentation and how teams learn.
+AI talks are welcome. So is a talk with no AI in it at all. You do not need to be an expert, and first-time speakers are welcome. [Give a talk](/speak/) explains how to send us an idea.
+You can check our counting. Every talk is listed on [Events](/events/). If you would classify a title differently, tell us through the [About](/about/) page.
+[Join London.js on Meetup.com](https://www.meetup.com/london-js/) and help shape what next year's titles say.
+## src/content/blog/2027-01-14-your-first-talk.md
+title: 'Your first talk at London.js: from idea to 20 minutes'
+date: 2027-01-14
+type: article
+summary: 'A practical guide to giving your first talk at London.js, from finding an idea to shaping 20 minutes and sending it to us.'
+author:
+name: James McLeod
+role: Open Source Program Lead, NatWest Group
+linkedin: https://www.linkedin.com/in/jamesmcleod/
+draft: true
+Have you learned something about JavaScript that you wish you had known sooner? That could be your first talk.
+Talks at London.js are about 20 minutes, and first-time speakers are welcome. You do not need a job title or a certain number of years behind you.
+## Find one idea
+Pick a single thing you want people to take away. Try finishing this sentence: "After this talk, you will be able to..." or "After this talk, you will understand why..."
+Good ideas are often close to home:
+- a bug that took you far too long to find
+- something you built, at work or for fun
+- a tool you tried, and whether you would use it again
+- a subject you found hard, explained the way you now understand it
+You do not need to be the leading expert. You need to have looked closely and be honest about what you know.
+## Tell a story
+A simple shape works well. Say where you started, what went wrong, what you tried and what you learned.
+As a rough plan for 20 minutes, spend a few minutes on the problem and most of the time on what you did. Finish with what you would do differently. Leave out anything that does not serve your one idea.
+People in the room work with JavaScript or are learning it, at every level. Explain your terms the first time you use them. Nobody minds a quick reminder.
+## Plan a demo you can recover from
+A demo can bring an idea to life. It can also fail in front of everyone.
+Keep it small. Record a short video or take screenshots as a backup. Make the text large enough to read from the back, and say aloud what is on screen for anyone who cannot see it. If something breaks, say what should have happened, show the backup and carry on.
+## Practise out loud
+Read your talk aloud with a timer. Speaking takes longer than reading in your head. If you run over, cut a section rather than talk faster.
+Then try it on a friend or colleague. Ask them to tell you the main point. If their answer is not yours, you know what to fix.
+If a question stumps you, it is fine to say you do not know. You can find out afterwards, or someone in the room may offer an answer.
+## Send us your idea
+Message us with a title, a two-line summary and a line about you. You can do that on LinkedIn or Meetup.com, using the buttons on [Give a talk](/speak/).
+You can ask us for help before you have a finished idea. We can help you shape it, and we can give feedback on your slides or a run-through. If a full talk feels like a lot, ask about a shorter slot.
+## How an event runs
+Each event has two or more talks, with time for questions, plus food and drink and time to meet people. Events usually take place at a venue provided by our host.
+The organisers put the line-up together, publish the event on Meetup.com and run it. Our [Code of Conduct](/code-of-conduct/) covers every London.js event.
+For a feel of what others have spoken about, browse [Events](/events/). Your subject does not need to look like theirs.
+[Join London.js on Meetup.com](https://www.meetup.com/london-js/) and come to an event before, or after, you send your idea.
 ## src/content/meetups/meetup-apr-24.json
 London.js @ loveholidays
 London.js hosted by loveholidays on Thursday 25 April 2024, with three JavaScript talks.

@@ -9,7 +9,7 @@ interface Props {
 const { types, current } = Astro.props;
 
 const linkClass =
-  'inline-flex items-center min-h-11 px-4 rounded-xl border-2 border-brand-cream font-semibold hover:bg-brand-cream hover:text-brand-ink aria-[current=page]:bg-brand-cream aria-[current=page]:text-brand-ink';
+  'inline-flex items-center min-h-11 px-4 rounded-xl border-2 border-brand-cream font-semibold hover:bg-brand-cream hover:text-brand-ink aria-[current=page]:bg-brand-cream aria-[current=page]:text-brand-ink focus-visible:outline-brand-cream';
 ---
 
 {types.length >= 2 && (

@@ -35,6 +35,12 @@ export const blogSchema = z
         alt: z.string().min(1),
       })
       .optional(),
+    social: z
+      .string()
+      .regex(/^\/blog\/[a-z0-9-]+\/social\.png$/, {
+        message: 'The social image must be /blog/<slug>/social.png',
+      })
+      .optional(),
     externalUrl: z
       .string()
       .refine((v) => v.startsWith('https://'), {

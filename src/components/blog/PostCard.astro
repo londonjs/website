@@ -32,10 +32,12 @@ if (cover === undefined) {
   {cover && (
     <img
       src={cover.src}
-      alt={cover.alt}
+      alt=""
+      width="1600"
+      height="900"
       loading="lazy"
       decoding="async"
-      class="mb-4 w-full rounded-lg"
+      class="mb-4 aspect-video w-full rounded-lg object-cover"
     />
   )}
   {thumb && (
