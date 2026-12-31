@@ -38,7 +38,7 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { title, date, type, summary, author, cover, event } = post.data;
+const { title, date, type, summary, author, cover, event, social } = post.data;
 const { Content } = await render(post);
 
 const [meetups, allPhotos] = await Promise.all([getCollection('meetups'), getCollection('photos')]);
@@ -62,7 +62,14 @@ const linkClass =
   'inline-flex items-center min-h-11 font-semibold text-brand-yellow underline underline-offset-4';
 ---
 
-<Base title={`${title} | London.js`} description={summary} flush>
+<Base
+  title={`${title} | London.js`}
+  description={summary}
+  flush
+  image={social}
+  imageAlt={social ? `${title}. London.js` : undefined}
+  article={{ publishedTime: date, author: author.linkedin ?? author.name }}
+>
   <WithPromo>
     <section slot="intro" class="border-b border-brand-rule-on-ink" aria-labelledby="post-title">
       <Container>
@@ -87,9 +94,12 @@ const linkClass =
             <img
               src={cover.src}
               alt={cover.alt}
-              loading="lazy"
+              width="1600"
+              height="900"
+              loading="eager"
+              fetchpriority="high"
               decoding="async"
-              class="mt-6 w-full max-w-3xl rounded-lg"
+              class="mt-6 aspect-video w-full max-w-3xl rounded-lg object-cover"
             />
           )}
         </div>
@@ -99,7 +109,7 @@ const linkClass =
     <section aria-label="The post">
       <Container>
         <div class="pt-6 pb-10 md:pt-8 md:pb-14">
-          <div class="rounded-xl bg-brand-cream text-brand-ink break-words p-6 md:p-10 prose md:prose-lg max-w-none prose-headings:text-brand-ink prose-p:text-brand-ink prose-strong:text-brand-ink prose-a:text-brand-ink prose-a:underline prose-a:underline-offset-4 marker:text-brand-ink-soft">
+          <div class="max-w-3xl rounded-xl bg-brand-cream text-brand-ink break-words p-6 md:p-10 prose md:prose-lg prose-headings:text-brand-ink prose-p:text-brand-ink prose-li:text-brand-ink prose-strong:text-brand-ink prose-em:text-brand-ink-soft prose-a:text-brand-ink prose-a:underline prose-a:underline-offset-4 prose-th:text-brand-ink prose-td:text-brand-ink prose-td:tabular-nums prose-img:rounded-xl prose-img:w-full prose-figcaption:text-brand-ink-soft marker:text-brand-ink-soft">
             <Content />
           </div>
           <div class="mt-4 flex flex-wrap gap-x-6">
