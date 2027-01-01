@@ -1,0 +1,65 @@
+---
+interface Props {
+  idPrefix: string;
+  label?: string;
+  url?: string;
+  class?: string;
+}
+
+const { idPrefix, label = 'Share', url, class: className } = Astro.props;
+---
+
+<div class={className} data-share data-share-url={url} hidden>
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <button
+      type="button"
+      id={`${idPrefix}-button`}
+      data-share-button
+      class="inline-flex items-center gap-2 min-h-11 px-4 rounded-xl border-2 border-current font-semibold underline-offset-4 hover:underline"
+    >
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="18" cy="5" r="3"></circle>
+        <circle cx="6" cy="12" r="3"></circle>
+        <circle cx="18" cy="19" r="3"></circle>
+        <path d="m8.6 13.5 6.8 4"></path>
+        <path d="m15.4 6.5-6.8 4"></path>
+      </svg>
+      <span>{label}</span>
+    </button>
+    <p
+      id={`${idPrefix}-status`}
+      role="status"
+      aria-live="polite"
+      data-share-status
+      class="text-sm"
+    ></p>
+  </div>
+  <div data-share-manual hidden class="mt-2">
+    <label for={`${idPrefix}-input`} class="block text-sm font-semibold">
+      Copy this link
+    </label>
+    <input
+      id={`${idPrefix}-input`}
+      type="text"
+      readonly
+      data-share-input
+      class="mt-1 w-full max-w-md min-h-11 rounded-lg border-2 border-current bg-transparent px-3"
+    />
+  </div>
+</div>
+
+<script>
+  import { bindShare } from '../../lib/share';
+
+  document.querySelectorAll<HTMLElement>('[data-share]').forEach((root) => bindShare(root));
+</script>

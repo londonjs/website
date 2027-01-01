@@ -178,6 +178,19 @@ Show more photos
 Photos from our events | London.js
 Photos from London.js events in London, shared under CC BY 4.0.
 Photo gallery
+## src/pages/gallery/photo/[name].astro
+// photo
+Photographer: . Licence:
+CC BY 4.0
+(opens in a new tab)
+To reuse this photo, copy this attribution line:
+In this photo and want it removed?
+Contact us through the About page
+and we will take it down.
+Previous photo
+Next photo
+Back to the gallery
+Photo navigation
 ## src/pages/host.astro
 // host
 Host or sponsor a London.js event
@@ -274,6 +287,8 @@ All
 ## src/components/common/CardSection.astro
 ## src/components/common/Container.astro
 ## src/components/common/Link.astro
+## src/components/common/ShareButton.astro
+Copy this link
 ## src/components/events/EventCard.astro
 &middot;
 Hosted by
@@ -301,6 +316,8 @@ Code of Conduct
 No events to show yet.
 ## src/components/events/EventSection.astro
 ## src/components/gallery/Lightbox.astro
+A photo from London.js
+Open this photo's page
 Photo viewer
 ## src/components/gallery/PhotoStrip.astro
 // photos
@@ -385,6 +402,7 @@ LinkedIn
 (opens in a new tab)
 Meetup.com
 (opens in a new tab)
+Share this page
 ## src/components/layout/Header/Header.astro
 London.js
 members on Meetup.com

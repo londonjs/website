@@ -1,5 +1,6 @@
 ---
 import type { GalleryPhoto } from '@/lib/photoGallery';
+import { photoPath } from '@/lib/photoPages';
 interface Props {
   photo: GalleryPhoto;
 }
@@ -13,6 +14,7 @@ const ratio = photo.width / photo.height;
     data-pswp-width={photo.width}
     data-pswp-height={photo.height}
     data-caption={[photo.event, photo.caption, photo.credit].filter(Boolean).join('. ')}
+    data-page={photoPath(photo.id)}
     class="block h-full focus-visible:outline-4 focus-visible:outline-brand-yellow focus-visible:outline-offset-2"
   >
     <img
