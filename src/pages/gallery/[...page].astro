@@ -5,7 +5,7 @@ import PhotoTile from '@/components/gallery/PhotoTile.astro';
 import { getCollection } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import { PHOTOS_PER_PAGE, photoTime } from '@/lib/photos';
-import { toGalleryPhoto } from '@/lib/photoGallery';
+import { socialImageProps, toGalleryPhoto } from '@/lib/photoGallery';
 import Lightbox from '@/components/gallery/Lightbox.astro';
 
 export const getStaticPaths = (async ({ paginate }) => {
@@ -36,9 +36,10 @@ const title =
 const baseDescription = 'Photos from London.js events in London, shared under CC BY 4.0.';
 const description =
   page.currentPage === 1 ? baseDescription : `${baseDescription} Page ${page.currentPage}.`;
+const social = await socialImageProps({ kind: 'gallery' }, page.data, title);
 ---
 
-<Base title={title} description={description} flush>
+<Base title={title} description={description} flush {...social}>
   <section class="border-b border-brand-rule-on-ink" aria-labelledby="gallery-title">
     <Container>
       <div class="py-10 md:py-14">

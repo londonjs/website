@@ -37,10 +37,13 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",
+    "@astrojs/sitemap": "3.7.8",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "astro": "^7.5.3",
+    "astro-og-canvas": "0.13.3",
+    "astro-seo": "1.2.0",
     "date-fns": "^4.4.0",
     "date-fns-tz": "^3.2.0",
     "node-html-parser": "^9.0.23",
