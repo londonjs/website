@@ -6,7 +6,12 @@ import EventDetails from '../../components/events/EventDetails.astro';
 import PhotoStrip from '../../components/gallery/PhotoStrip.astro';
 import WithPromo from '../../components/promo/WithPromo.astro';
 import PromoBar from '../../components/promo/PromoBar.astro';
-import { eventLabel, photosForEvent, toGalleryPhoto } from '../../lib/photoGallery';
+import {
+  eventLabel,
+  photosForEvent,
+  socialImageProps,
+  toGalleryPhoto,
+} from '../../lib/photoGallery';
 import { eventStructuredData, toScriptJson } from '../../lib/eventStructuredData';
 
 export async function getStaticPaths() {
@@ -23,13 +28,15 @@ const eventPhotos = photosForEvent(await getCollection('photos'), meetup.id);
 const stripPhotos = await Promise.all(
   eventPhotos.slice(0, 6).map((entry) => toGalleryPhoto(entry, eventLabel(meetup)))
 );
+const title = `${meetup.data.title}, ${eventDate} | London.js`;
+const social = await socialImageProps(
+  { kind: 'event', key: `events/${meetup.data.slug}` },
+  eventPhotos,
+  title
+);
 ---
 
-<Base
-  title={`${meetup.data.title}, ${eventDate} | London.js`}
-  description={meetup.data.description.markdown}
-  flush
->
+<Base title={title} description={meetup.data.description.markdown} flush {...social}>
   <script
     type="application/ld+json"
     is:inline

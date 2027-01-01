@@ -5,7 +5,7 @@ import WithPromo from '@/components/promo/WithPromo.astro';
 import { getCollection, render } from 'astro:content';
 import { formatPostDate, publishedPosts, typeLabel, unsafeBody } from '@/lib/blog';
 import PhotoStrip from '@/components/gallery/PhotoStrip.astro';
-import { eventLabel, photosForEvent, toGalleryPhoto } from '@/lib/photoGallery';
+import { eventLabel, photosForPost, socialImageProps, toGalleryPhoto } from '@/lib/photoGallery';
 
 export async function getStaticPaths() {
   const [allPosts, meetups, photos] = await Promise.all([
@@ -42,20 +42,19 @@ const { title, date, type, summary, author, cover, event, social } = post.data;
 const { Content } = await render(post);
 
 const [meetups, allPhotos] = await Promise.all([getCollection('meetups'), getCollection('photos')]);
-const meetup = meetups.find((m) => m.data.slug === event);
-const chosen = post.data.photos
-  ? post.data.photos
-      .map((id) => allPhotos.find((photo) => photo.id === id))
-      .filter((p) => p !== undefined)
-  : meetup
-    ? photosForEvent(allPhotos, meetup.id)
-    : [];
+const chosen = photosForPost(post.data, meetups, allPhotos);
 const label = (entry: (typeof allPhotos)[number]) => {
   const m = meetups.find((x) => x.id === entry.data.event?.id);
   return m ? eventLabel(m) : undefined;
 };
 const stripPhotos = await Promise.all(
   chosen.slice(0, 6).map((entry) => toGalleryPhoto(entry, label(entry)))
+);
+
+const socialProps = await socialImageProps(
+  { kind: 'post', key: `blog/${post.id}`, social },
+  chosen,
+  title
 );
 
 const linkClass =
@@ -66,8 +65,7 @@ const linkClass =
   title={`${title} | London.js`}
   description={summary}
   flush
-  image={social}
-  imageAlt={social ? `${title}. London.js` : undefined}
+  {...socialProps}
   article={{ publishedTime: date, author: author.linkedin ?? author.name }}
 >
   <WithPromo>

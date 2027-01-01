@@ -428,8 +428,6 @@ EEEE d MMMM yyyy
 (opens in a new tab)
 ## src/layouts/Base.astro
 Skip to content
-London.js is a JavaScript meetup in London. All levels are welcome. Learn, Share, Use JavaScript.
-London.js. Learn, Share, Use JavaScript.
 London.js blog
 ## src/content/blog/2026-11-23-londonjs-at-slack.md
 title: 'London.js @ Slack: AI meets real systems'

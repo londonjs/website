@@ -2,6 +2,13 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import {
+  SOCIAL_HEIGHT,
+  SOCIAL_WIDTH,
+  chooseSocialImage,
+  type PhotoSize,
+  type SocialContext,
+} from './socialImage';
 
 export interface GalleryPhoto {
   id: string;
@@ -69,6 +76,79 @@ export function eventLabel(meetup: CollectionEntry<'meetups'>): string {
     timeZone: 'Europe/London',
   });
   return `${meetup.data.title}, ${date}`;
+}
+
+/** The photos a blog post shows: the ones it lists, otherwise those of the event it recaps. */
+export function photosForPost(
+  data: { photos?: string[]; event?: string },
+  meetups: CollectionEntry<'meetups'>[],
+  photos: CollectionEntry<'photos'>[]
+): CollectionEntry<'photos'>[] {
+  const meetup = meetups.find((m) => m.data.slug === data.event);
+  if (data.photos) {
+    return data.photos
+      .map((id) => photos.find((photo) => photo.id === id))
+      .filter((photo) => photo !== undefined);
+  }
+  return meetup ? photosForEvent(photos, meetup.id) : [];
+}
+
+export function photoSizes(entries: CollectionEntry<'photos'>[]): PhotoSize[] {
+  return entries.map((entry) => ({
+    id: entry.id,
+    width: entry.data.image.width,
+    height: entry.data.image.height,
+  }));
+}
+
+export interface SocialProps {
+  image: string;
+  imageAlt: string;
+  imageInfo: { width: number; height: number; type: string };
+}
+
+/** The Base props for a page's social image: a file in public/, a 1200 by 630 JPEG of a photo, or a card. */
+export async function socialImageProps(
+  context: SocialContext,
+  entries: CollectionEntry<'photos'>[],
+  title: string
+): Promise<SocialProps> {
+  const choice = chooseSocialImage(context, photoSizes(entries));
+  if (choice.kind === 'file') {
+    const { width, height, format } = await sharp(
+      path.resolve('public', choice.src.replace(/^\//, ''))
+    ).metadata();
+    return {
+      image: choice.src,
+      imageAlt: `${title}. London.js`,
+      imageInfo: { width: width ?? 0, height: height ?? 0, type: `image/${format}` },
+    };
+  }
+  if (choice.kind === 'photo') {
+    const entry = entries.find((e) => e.id === choice.id)!;
+    const photo = await getImage({
+      src: entry.data.image,
+      width: SOCIAL_WIDTH,
+      height: SOCIAL_HEIGHT,
+      fit: 'cover',
+      format: 'jpeg',
+      quality: 80,
+    });
+    return {
+      image: photo.src,
+      imageAlt: entry.data.alt,
+      imageInfo: {
+        width: Number(photo.options.width),
+        height: Number(photo.options.height),
+        type: `image/${photo.options.format}`,
+      },
+    };
+  }
+  return {
+    image: `/og/${choice.key}.png`,
+    imageAlt: `Social card for ${title}`,
+    imageInfo: { width: SOCIAL_WIDTH, height: SOCIAL_HEIGHT, type: 'image/png' },
+  };
 }
 
 /** A decorative thumbnail for a card: WebP at 400 and 800 px. */
