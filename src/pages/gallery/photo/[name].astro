@@ -1,0 +1,145 @@
+---
+import Base from '@/layouts/Base.astro';
+import Container from '@/components/common/Container.astro';
+import ShareButton from '@/components/common/ShareButton.astro';
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import type { GetStaticPaths } from 'astro';
+import { photosForEvent, socialImageProps } from '@/lib/photoGallery';
+import { buildPhotoPages, photoDescription } from '@/lib/photoPages';
+
+export const getStaticPaths = (async () => {
+  const [meetups, photos] = await Promise.all([getCollection('meetups'), getCollection('photos')]);
+  const pages = buildPhotoPages(
+    photos.map((p) => ({
+      id: p.id,
+      event: p.data.event?.id,
+      cover: p.data.cover,
+      taken: p.data.taken,
+    })),
+    meetups.map((m) => ({
+      id: m.id,
+      title: m.data.title,
+      date: m.data.date.toISOString().slice(0, 10),
+    }))
+  );
+  return pages.map((info) => {
+    const entry = photos.find((p) => p.id === info.id)!;
+    const meetup = meetups.find((m) => m.id === info.eventId);
+    const eventPhotos = meetup ? photosForEvent(photos, meetup.id) : [];
+    return { params: { name: info.name }, props: { entry, info, meetup, eventPhotos } };
+  });
+}) satisfies GetStaticPaths;
+
+const { entry, info, meetup, eventPhotos } = Astro.props;
+const { alt, caption, photographer } = entry.data;
+const { width, height } = entry.data.image;
+
+const image = await getImage({
+  src: entry.data.image,
+  widths: [480, 800, 1200, 1600],
+  format: 'webp',
+  quality: 80,
+});
+const description = photoDescription(alt);
+const social = meetup
+  ? await socialImageProps(
+      { kind: 'event', key: `events/${meetup.data.slug}` },
+      [entry, ...eventPhotos],
+      info.title
+    )
+  : await socialImageProps({ kind: 'gallery' }, [entry], info.title);
+
+const pageUrl = new URL(info.path, Astro.site).href;
+const attribution = `Photo by ${photographer} for London.js, CC BY 4.0, ${pageUrl}`;
+const heading = info.eventTitle
+  ? `Photo ${info.n} of ${info.m} from ${info.eventTitle}`
+  : `Photo ${info.n} of ${info.m} from the London.js gallery`;
+const linkClass = 'font-semibold text-brand-yellow underline underline-offset-4';
+const navClass = `inline-flex items-center min-h-11 ${linkClass}`;
+---
+
+<Base title={info.title} description={description} flush {...social}>
+  <section class="border-b border-brand-rule-on-ink" aria-labelledby="photo-title">
+    <Container>
+      <div class="py-10 md:py-14">
+        <p class="kicker text-brand-yellow">// photo</p>
+        <h1 id="photo-title" class="mt-2 max-w-3xl text-3xl md:text-5xl font-bold tracking-tight">
+          {heading}
+        </h1>
+        <ShareButton idPrefix="photo-share" class="mt-4" />
+      </div>
+    </Container>
+  </section>
+
+  <section aria-label="The photo" class="py-8 md:py-12">
+    <Container>
+      <figure>
+        <img
+          src={image.src}
+          srcset={image.srcSet.attribute}
+          sizes="(min-width: 1024px) 960px, 100vw"
+          alt={alt}
+          width={width}
+          height={height}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="h-auto w-full max-w-5xl rounded-lg"
+        />
+        <figcaption class="mt-4 max-w-3xl text-lg">
+          {meetup && (
+            <a href={`/events/${meetup.data.slug}/`} class={linkClass}>
+              {info.eventTitle}
+            </a>
+          )}
+          {meetup && info.dateLabel && ', '}
+          {info.dateLabel && <span>{info.dateLabel}</span>}
+          {caption && <span class="block text-brand-mute-on-ink">{caption}</span>}
+        </figcaption>
+      </figure>
+
+      <div class="mt-8 max-w-3xl space-y-4">
+        <p>
+          Photographer: {photographer}. Licence:{' '}
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class={linkClass}
+          >
+            CC BY 4.0<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          .
+        </p>
+        <p>
+          To reuse this photo, copy this attribution line:
+          <span class="mt-1 block select-all break-words font-mono text-sm">{attribution}</span>
+        </p>
+        <p>
+          In this photo and want it removed?{' '}
+          <a href="/about/#get-in-touch" class={linkClass}>
+            Contact us through the About page
+          </a>{' '}
+          and we will take it down.
+        </p>
+      </div>
+
+      <nav aria-label="Photo navigation" class="mt-8 flex flex-wrap gap-x-8 gap-y-1">
+        {info.previous && (
+          <a href={info.previous} rel="prev" class={navClass}>
+            Previous photo
+          </a>
+        )}
+        {info.next && (
+          <a href={info.next} rel="next" class={navClass}>
+            Next photo
+          </a>
+        )}
+        <a href={info.galleryPath} class={navClass}>
+          Back to the gallery
+        </a>
+      </nav>
+    </Container>
+  </section>
+</Base>

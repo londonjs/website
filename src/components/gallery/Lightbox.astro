@@ -5,6 +5,15 @@
 <script>
   import PhotoSwipeLightbox from 'photoswipe/lightbox';
   import 'photoswipe/style.css';
+  import { SITE_ORIGIN, bindShare, createShareControl } from '../../lib/share';
+
+  const SHARE_TITLE = 'A photo from London.js';
+
+  function stopTaps(node: Element) {
+    for (const type of ['pointerdown', 'click']) {
+      node.addEventListener(type, (event) => event.stopPropagation());
+    }
+  }
 
   document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((list) => {
     const lightbox = new PhotoSwipeLightbox({
@@ -21,8 +30,33 @@
         appendTo: 'root',
         onInit: (el, pswp) => {
           el.className = 'pswp__custom-caption';
+          const text = document.createElement('p');
+          const actions = document.createElement('div');
+          actions.className = 'pswp__caption-actions';
+          const link = document.createElement('a');
+          link.textContent = "Open this photo's page";
+          const share = createShareControl(document, 'lightbox-share', 'Share');
+          actions.append(link, share);
+          el.append(text, actions);
+
+          const manual = share.querySelector<HTMLElement>('[data-share-manual]')!;
+          const status = share.querySelector<HTMLElement>('[data-share-status]')!;
+          let photoUrl: string | undefined;
+          bindShare(share, { getUrl: () => photoUrl, getTitle: () => SHARE_TITLE });
+          [link, ...share.querySelectorAll('button, input')].forEach(stopTaps);
+
           pswp.on('change', () => {
-            el.textContent = pswp.currSlide?.data.element?.getAttribute('data-caption') ?? '';
+            const element = pswp.currSlide?.data.element;
+            const page = element?.getAttribute('data-page');
+            text.textContent = element?.getAttribute('data-caption') ?? '';
+            link.hidden = !page;
+            share.hidden = !page;
+            if (page) {
+              link.href = page;
+              photoUrl = new URL(page, SITE_ORIGIN).href;
+            }
+            manual.hidden = true;
+            status.textContent = '';
           });
         },
       });
@@ -46,5 +80,54 @@
     color: var(--color-brand-cream);
     font-size: 0.9rem;
     border-radius: 0.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  .pswp__custom-caption p {
+    margin: 0;
+  }
+  .pswp__custom-caption .pswp__caption-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+  }
+  .pswp__custom-caption .pswp__share-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 0.75rem;
+  }
+  .pswp .pswp__custom-caption a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .pswp .pswp__custom-caption button {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 2px solid currentColor;
+    border-radius: 0.75rem;
+    color: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pswp .pswp__custom-caption input {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    margin-top: 0.25rem;
+    padding: 0 0.75rem;
+    border: 2px solid currentColor;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: inherit;
   }
 </style>

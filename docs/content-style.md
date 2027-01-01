@@ -53,6 +53,10 @@ These rules keep the site consistent. They apply to every visitor-facing string:
 
 Every page shares with its own title, description and image. A blog post uses its `social` PNG, then its first photo of at least 1200 by 630, then its own card. An event page uses its first such photo, then its own card. A gallery page uses the first such photo on that page, then the site card. Every other page uses its own card. Every description is stripped of Markdown and HTML and cut at a word boundary to 155 characters, by `plainDescription` in `src/lib/socialImage.ts`. The tags come from astro-seo 1.2.0, the cards from astro-og-canvas 0.13.3 and the sitemap from @astrojs/sitemap 3.7.8. The social tags are checked by `e2e/social.e2e.ts` **(tested)**.
 
+### Sharing
+
+The share button shares the page's canonical link, with no query, or the site address on the 404 page. It uses the browser's own share sheet where there is one, and otherwise copies the link and says so in words. We use no share widgets, because they add third-party scripts, trackers and share counts that visitors did not ask for. Each photo has its own page, titled `Photo N of M from <event title>, <D Month YYYY> | London.js`, or `Photo N of M from the London.js gallery | London.js` when it has no event. Keep that format, because every page title must stay unique **(tested)**.
+
 ## 6. Headings
 
 - Sentence case: `Meet the organisers`, not `Meet The Organisers`.

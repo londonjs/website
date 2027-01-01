@@ -4,6 +4,7 @@ import { formatInTimeZone } from 'date-fns-tz';
 import Sponsors from '../sponsors/Sponsors.astro';
 import Container from '../common/Container.astro';
 import Button from '../common/Button.astro';
+import ShareButton from '../common/ShareButton.astro';
 import Arrow from '../icons/Arrow.astro';
 import Map from '../maps/Map.astro';
 import EventSection from './EventSection.astro';
@@ -49,6 +50,7 @@ const refreshmentsHtml = refreshments.markdown
       <h1 id="event-title" class="mt-2 text-4xl md:text-5xl font-bold tracking-tight">
         {title}
       </h1>
+      <ShareButton idPrefix="event-share" class="mt-4" />
       <dl class="mt-6 grid gap-1 text-lg">
         <div>
           <dt class="sr-only">Date</dt>

@@ -1,6 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
 import Container from '@/components/common/Container.astro';
+import ShareButton from '@/components/common/ShareButton.astro';
 import WithPromo from '@/components/promo/WithPromo.astro';
 import { getCollection, render } from 'astro:content';
 import { formatPostDate, publishedPosts, typeLabel, unsafeBody } from '@/lib/blog';
@@ -78,6 +79,7 @@ const linkClass =
           <h1 id="post-title" class="mt-2 max-w-3xl text-4xl md:text-5xl font-bold tracking-tight">
             {title}
           </h1>
+          <ShareButton idPrefix="post-share" class="mt-4" />
           <p class="mt-4 text-brand-mute-on-ink">
             By {author.name}
             {author.role && <span>, {author.role}</span>}

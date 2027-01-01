@@ -1,5 +1,6 @@
 ---
 import Container from '../../common/Container.astro';
+import ShareButton from '../../common/ShareButton.astro';
 import { getCollection } from 'astro:content';
 import { publishedPosts } from '@/lib/blog';
 import { links } from '@/data/links.ts';
@@ -16,7 +17,10 @@ const newTab = { target: '_blank', rel: 'noopener noreferrer' };
 <footer class="mt-16 border-t border-brand-rule-on-ink">
   <Container>
     <div class="py-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-      <p class="kicker text-brand-mute-on-ink">&copy; {currentYear} London.js</p>
+      <div class="flex flex-col items-start gap-4">
+        <p class="kicker text-brand-mute-on-ink">&copy; {currentYear} London.js</p>
+        <ShareButton idPrefix="footer-share" label="Share this page" />
+      </div>
       <nav aria-label="Footer">
         <ul class="flex flex-wrap gap-x-6 gap-y-1">
           <li>
